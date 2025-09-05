@@ -1,0 +1,36 @@
+{
+    "name": "DYCI LEARNED",
+    "short_name": "LEARNED",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "background_color": "#131117",
+    "theme_color": "#131117",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/image/logo144.png",
+            "sizes": "144X144",
+            "type": "image/png"
+        },
+        {
+            "src": "/image/logo512.png",
+            "sizes": "512X512",
+            "type": "image/png"
+        }
+    ],
+    "description": "DYCI LEARNED",
+    "screenshots": [
+        {
+            "src": "/image/logo320.png",
+            "sizes": "320X320",
+            "type": "image/png",
+            "form_factor": "narrow"
+        },
+        {
+            "src": "/image/logo512.png",
+            "sizes": "512X512",
+            "type": "image/png",
+            "form_factor": "wide"
+        }
+    ]
+}

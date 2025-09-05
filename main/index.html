@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0">
+    <title>LEARNED</title>
+    <link rel="icon" type="image/x-icon" href="/image/logo320.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="stylesheet.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js">
+    </script>
+    <link rel="manifest" href="../manifest.json">
+    <!-- ios support -->
+    <link rel="apple-touch-icon" href="/image/logo320.png">
+    <meta name="apple-mobile-web-app-status-bar" content="#131117">
+    <meta name="theme-color" content="#131117">
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+    rel="stylesheet">
+</head>
+<style>
+    /* font */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    label,
+    a,
+    input,
+    button,
+    div {
+        font-family: "Roboto", sans-serif !important;
+    }
+</style>
+<body>
+    <!-- Upper Body -->
+    <div id="mainConInd" class="m-0 p-0 h-100 w-100" style="display: none;">
+        <div class="d-flex flex-column ">
+
+            <!-- placeholder -->
+            <!-- <div class="container-fluid p-0 uppbody" id="Nav">
+                <nav class="navbar navbar-expand-sm bg-dark navbar-dark navbackup">
+                    <div class="d-flex align-items-center">
+                        <div class="ps-2 iconCon d-flex justify-content-center pe-auto  " id="navBarBtn"
+                            onclick="onBurgerPress()">
+                            <span class="navbar-toggler-icon"></span>
+                        </div>
+                        <div class="ps-2">
+                            <a class="navbar-brand ps-2" href="#"><i class="bi bi-globe2 me-2"></i>Navbar</a>
+                        </div>
+                    </div>
+                </nav>
+            </div> -->
+            <div class="container-fluid p-0 uppbody" id="Nav" style="position: fixed;background-color: #1b1b1d;">
+                <nav class="navbar navbar-expand-sm navbackup">
+                    <div class="d-flex align-items-center">
+                        <div class="p-0 iconCon d-flex justify-content-center pe-auto  " id="navBarBtn"
+                            onclick="onBurgerPress()">
+                            <!-- <span class="navbar-toggler-icon" style="color: white !important;"></span> -->
+                            <i class="bi bi-list text-white" style="font-size: 24px;font-weight: 700;"></i>
+                        </div>
+                        <div class="p-0 d-flex align-items-center ">
+                            <!-- <a class="navbar-brand ps-2" href="#"><i class="bi bi-globe2 me-2"></i>Navbar</a> -->
+                            <img src="./image/logoB.png" style="height: 50px;width: 200px;margin-top: -3.5px;" alt="DYCI LEARNED">
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="d-flex w-100" id="mainBody" style="opacity: 0;">
+            <!-- side nav part -->
+            <div id="sideNav">
+                <div class="d-flex flex-column flex-shrink-0 p-0 m-0 text-bg-dark h-100 cnav" style="display: none;">
+                    <!-- <ul class="nav nav-pills flex-column p-0 m-0 ">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active flex-row w-100 p-0 m-0 px-1">
+                            <div class="navItemsA justify-content-center align-items-center px-3">
+                                <i class="bi bi-house sideIcon"></i>
+                            </div>
+                            <div class="navItemsB justify-content-start align-items-center px-3">
+                                <i class="bi bi-house sideIcon"></i>
+                                <span class="ps-3">Home</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1">
+                            <div class="navItemsA justify-content-center align-items-center px-3">
+                                <i class="bi bi-book sideIcon"></i>
+                            </div>
+                            <div class="navItemsB justify-content-start align-items-center px-3">
+                                <i class="bi bi-book sideIcon"></i>
+                                <span class="px-3">Module</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1">
+                            <div class="navItemsA justify-content-center align-items-center px-3">
+                                <i class="bi bi-megaphone sideIcon"></i>
+                            </div>
+                            <div class="navItemsB justify-content-start align-items-center px-3">
+                                <i class="bi bi-megaphone sideIcon"></i>
+                                <span class="px-3">Bulletin</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1">
+                            <div class="navItemsA justify-content-center align-items-center px-3">
+                                <i class="bi bi-play-btn sideIcon"></i>
+                            </div>
+                            <div class="navItemsB justify-content-start align-items-center px-3">
+                                <i class="bi bi-play-btn sideIcon"></i>
+                                <span class="px-3 ">Videos</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1">
+                            <div class="navItemsA justify-content-center align-items-center px-3">
+                                <i class="bi bi-list-task sideIcon"></i>
+                            </div>
+                            <div class="navItemsB justify-content-start align-items-center px-3">
+                                <i class="bi bi-list-task sideIcon"></i>
+                                <span class="px-3 ">My List</span>
+                            </div>
+    
+                        </a>
+                    </li>
+                </ul> -->
+
+                    <iframe src="frame/sidenav.html" class="text-bg-dark h-100 w-100" frameborder="0"
+                        id="sidenavframe"></iframe>
+                </div>
+            </div>
+            <!-- main body  -->
+            <div class="y-scroll py-0 w-100 h-100 ">
+                <div class="mainbody w-100 h-100 py-0 y-scroll" id="mainBodyB" style="padding-left: 0px;">
+                    <iframe src="" class="w-100 h-100 y-scroll" style="background-color: #0a0a0a;" frameborder="0"
+                        id="mainframe"></iframe>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div id="tempcon" class="tempcon h-100" style="display: flex;">
+        <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+            <div class="d-flex justify-content-center">
+                <div class="spinner-border text-light " style="width: 5rem; height: 5rem;font-size: 32px;"
+                    role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="../app.js"></script>
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+    integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+    crossorigin="anonymous"></script>
+<!-- <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@latest/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@latest/dist/ionicons/ionicons.js"></script> -->
+
+<script>
+
+    let linkCheck = window.location.pathname.split("/");
+    console.log("linkCheck: ", linkCheck);
+    //hamburger btn
+    let isNavOpen = false;
+    function onBurgerPress() {
+        if (isNavOpen) {
+            isNavOpen = false;
+        } else {
+            isNavOpen = true;
+        }
+        localStorage.setItem("navStatus", isNavOpen);
+        LoadNav();
+        document.getElementById('sidenavframe').contentWindow.LoadNav();
+
+    }
+    function LoadNav() {
+        console.log("Screen", window.screen.availWidth, " x ", window.screen.availHeight)
+        console.log("IsNavOpen: ", isNavOpen)
+        const navH = document.getElementById("Nav");
+        let mainCon = document.querySelector(".mainbody");
+        let navCon = document.querySelector(".cnav");
+
+        if (isNavOpen) {
+            console.log("Display: ", navCon.style.display)
+            if (window.screen.availWidth > 768) {
+                mainCon.style.paddingLeft = "200px";
+            }
+            if (window.screen.availWidth <= 768) {
+                mainCon.style.paddingLeft = "0px";
+            }
+            navCon.style.width = "200px";
+            navCon.style.display = "flex";
+        } else {
+            if (window.screen.availWidth >= 600) {
+                mainCon.style.paddingLeft = "64px";
+                navCon.style.width = "64px";
+            }
+            if (window.screen.availWidth < 600) {
+                mainCon.style.paddingLeft = "0px";
+                navCon.style.width = "0px";
+                navCon.style.display = "none";
+            }
+            navCon.style.display = "flex";
+        }
+
+    }
+
+    function setMain() {
+        let elem = document.querySelector("#sidenavframe");
+        let rect = elem.getBoundingClientRect();
+        console.log("HTML: ", rect)
+        const navH = document.getElementById("Nav");
+        let navht = navH.getBoundingClientRect();
+        console.log("navht: ", navht)
+
+        // let fheight = document.body.scrollHeight * .95;rect.height
+        let fheight = rect.height - (navht.height);
+        console.log("compute: ", document.body.scrollHeight, " - ", navH.offsetHeight);
+        console.log("fheight: ", fheight);
+        let setheight = fheight.toString() + "px !important";
+        console.log("setheight: ", setheight);
+
+        const mainframe = document.querySelector("#mainframe");
+        const mbb = document.querySelector("#mainBodyB");
+
+        // mainframe.style.height = setheight;
+        mbb.style.height = fheight;
+        mbb.setAttribute("height", setheight);
+        mainframe.setAttribute("height", setheight);
+
+        console.log("mainframe: ", mainframe)
+    }
+    // window.addEventListener('click', function (e) {
+    //     console.log("target: ".e);
+    // });
+    // window.addEventListener('pointermove', ev => {
+    //     console.log("target: ".ev)
+
+    //     const viewportX = ev.clientX
+    //     const viewportY = ev.clientY
+    //     // Element[]
+    //     const hoveredElements = document.elementsFromPoint(viewportX, viewportY)
+    // })
+    
+
+    $(document).ready(function () {
+        $("#mainframe").on("load", function () {
+            $(this).contents().on("mousedown, mouseup, click", function (ev) {
+                // alert("Click detected inside iframe.");
+                if (sessionStorage.getItem("udt")) {
+                    window.history.replaceState(null, "", "/main/");
+                    console.log("object fired");
+                } else {
+                    window.history.replaceState(null, "", "/");
+                    console.log("object fired");
+                }
+                if (JSON.parse(localStorage.getItem("navStatus"))) {
+                    if (window.screen.availWidth < 600) {
+                        onBurgerPress();
+                    }
+                }
+            });
+        });
+    });
+
+    window.addEventListener("popstate", (event) => {
+        if (sessionStorage.getItem("udt")) {
+            localStorage.setItem("changeFrame", true);
+            window.history.pushState(null, "", "/main/");
+            window.history.go(0);
+            window.history.replaceState(null, "", "/main/");
+            console.log("object fired 1");
+        } else {
+            window.history.replaceState(null, "", "/");
+            console.log("object fired 1 alt");
+        }
+    }, false);
+
+    window.addEventListener("beforeunload", (event) => {
+        if (sessionStorage.getItem("udt")) {
+            localStorage.setItem("changeFrame", true);
+            window.history.pushState(null, "", "/main/");
+            window.history.go(0);
+            window.history.replaceState(null, "", "/main/");
+            // window.location = "/main/";
+            console.log("object fired 2");
+
+
+        } else {
+            window.history.replaceState(null, "", "/");
+            console.log("object fired 2 alt");
+        }
+    });
+
+    window.addEventListener("hashchange", () => {
+        console.log("The hash has changed!");
+        if (sessionStorage.getItem("udt")) {
+            localStorage.setItem("changeFrame", true);
+            window.history.pushState(null, "", "/main/");
+            window.history.replaceState(null, "", "/main/");
+            window.history.go(0);
+            console.log("object fired 3");
+        } else {
+            window.history.replaceState(null, "", "/");
+            console.log("object fired 3 alt");
+        }
+    }, false,
+    );
+
+</script>
+<script type="module">
+    import * as module from "./controller.js";
+
+    async function logout() {
+        let getData = await module.logout();
+    }
+    
+    window.onresize = () => {
+        console.log("screen change");
+        LoadNav();
+        // setMain();
+        document.getElementById('sidenavframe').contentWindow.LoadNav();
+    }
+
+    window.addEventListener("storage", async (event) => {
+        console.log("Obj Change Detected");
+        window.history.replaceState(null, "", "/main/");
+        LoadNav();
+
+        if (!(localStorage.getItem("navStatus"))) {
+            isNavOpen = false;
+            localStorage.setItem("navStatus", isNavOpen);
+            document.getElementById('sidenavframe').contentWindow.LoadNav();
+        }
+        if (!(localStorage.getItem("dir"))) {
+            localStorage.setItem("dir", "home");
+            document.getElementById('sidenavframe').contentWindow.navtoggle();
+        }
+        if (window.screen.availWidth < 600) {
+            isNavOpen = false;
+            localStorage.setItem("navStatus", isNavOpen);
+            LoadNav();
+        } else {
+            isNavOpen = JSON.parse(localStorage.getItem("navStatus"));
+            console.log("getStatus: ", isNavOpen);
+            LoadNav();
+        }
+        document.getElementById('sidenavframe').contentWindow.LoadNav();
+
+        let checkFrame = JSON.parse(localStorage.getItem("changeFrame"));
+        if (checkFrame) {
+            const mainframe = document.getElementById("mainframe");
+            let sel = localStorage.getItem("dir");
+            if (sel == "logout") {
+                logout();
+                return;
+            }
+            let dir = "./frame/" + sel + ".html";
+            mainframe.src = dir;
+            localStorage.setItem("changeFrame", false);
+            if (window.screen.availWidth < 600) {
+                isNavOpen = false;
+                localStorage.setItem("navStatus", isNavOpen);
+                LoadNav();
+            }
+        }
+
+        let resetvidcon = JSON.parse(localStorage.getItem("resetvidcon"));
+        console.log("resetvidcon Detected", resetvidcon);
+        if (resetvidcon) {
+            localStorage.setItem("resetvidcon", false);
+            let iframe = document.getElementById("mainframe");
+            let crl2 = iframe.contentWindow.document.querySelector('#vidModal .modal-body .vidcon2');
+
+            crl2.scrollTop = 0;
+
+            console.log("SCT: ", crl2.scrollTop);
+        }
+
+        let udt = sessionStorage.getItem("udt");
+        if (udt) {
+            setTimeout(() => {
+                let tempcon = document.getElementById("tempcon");
+                let mainConInd = document.getElementById("mainConInd");
+                let mainBody = document.getElementById("mainBody");
+                let mainframe = document.getElementById("mainframe");
+
+                tempcon.style.display = "none";
+                mainConInd.style.display = "block";
+                mainBody.style.opacity = "1";
+            }, 300);
+        }
+        await module.checkuser();
+    });
+    
+    // window.onload = async () => {
+    //     // let mainframe = document.getElementById("mainframe");
+    //     // let mainBody = document.getElementById("mainBody");
+    //     // mainframe.style.opacity = "0";
+    //     // mainBody.style.opacity = "0";
+        
+    // }
+
+
+</script>
+
+</html>

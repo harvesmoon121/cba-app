@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+    <title>Sidebar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- <link rel="stylesheet" href="stylesheet.css"> -->
+
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    /* font */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    label,
+    a,
+    input,
+    button,
+    div {
+        font-family: "Roboto", sans-serif !important;
+    }
+
+    .cnav {
+        width: 64px;
+        position: fixed;
+        z-index: 500;
+        display: flex;
+        background-color: #1b1b1d;
+    }
+
+    .iconCon {
+        width: 64px;
+    }
+
+    .sideIcon {
+        font-size: 24px;
+    }
+
+    .sideIconBlt {
+        font-size: 32px;
+        color: white;
+    }
+
+    .subnav {
+        width: 64px;
+    }
+
+    .mainbody {
+        padding-left: 64px;
+    }
+
+    .navItemsA {
+        display: flex;
+    }
+
+    .navItemsB {
+        display: none;
+    }
+
+    .nav-item {
+        padding: 0px;
+        padding-bottom: 16px;
+    }
+
+    a.active {
+        background-color: #2E63EC !important;
+    }
+
+    .txtbar {
+        display: none;
+    }
+</style>
+
+<body class="h-100 w-100">
+    <div class="cnav h-100 w-100">
+        <!-- nav body -->
+        <ul class="nav nav-pills flex-column p-0 m-0 w-100 h-100" style="overflow-y: auto;overflow-x: hidden;">
+            <li class="nav-item">
+                <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1 sideNavItem"
+                    onclick="navClick('home')" id="home">
+                    <div class="navItemsA justify-content-center align-items-center px-3">
+                        <i class="bi bi-house sideIcon"></i>
+                    </div>
+                    <div class="navItemsB justify-content-start align-items-center px-3">
+                        <i class="bi bi-house sideIcon"></i>
+                        <span class="px-4">Home</span>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1 sideNavItem"
+                    onclick="navClick('bulletin')" id="bulletin">
+                    <div class="navItemsA justify-content-center align-items-center px-3">
+                        <i class="bi bi-megaphone sideIcon"></i>
+                    </div>
+                    <div class="navItemsB justify-content-start align-items-center px-3">
+                        <i class="bi bi-megaphone sideIcon"></i>
+                        <span class="px-4">Bulletin</span>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1 sideNavItem"
+                    onclick="navClick('event')" id="event">
+                    <div class="navItemsA justify-content-center align-items-center px-3">
+                        <i class="bi bi-calendar-event sideIcon"></i>
+                    </div>
+                    <div class="navItemsB justify-content-start align-items-center px-3">
+                        <i class="bi bi-calendar-event sideIcon"></i>
+                        <span class="px-4">Event</span>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1 sideNavItem"
+                    onclick="navClick('videos')" id="videos">
+                    <div class="navItemsA justify-content-center align-items-center px-3">
+                        <i class="bi bi-play-btn sideIcon"></i>
+                    </div>
+                    <div class="navItemsB justify-content-start align-items-center px-3">
+                        <i class="bi bi-play-btn sideIcon"></i>
+                        <span class="px-4 ">Views</span>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1 sideNavItem"
+                    onclick="navClick('module')" id="module">
+                    <div class="navItemsA justify-content-center align-items-center px-3">
+                        <i class="bi bi-book sideIcon"></i>
+                    </div>
+                    <div class="navItemsB justify-content-start align-items-center px-3">
+                        <i class="bi bi-book sideIcon"></i>
+                        <span class="px-4">Module</span>
+                    </div>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1 sideNavItem"
+                    onclick="navClick('list')" id="list">
+                    <div class="navItemsA justify-content-center align-items-center px-3">
+                        <i class="bi bi-list-task sideIcon"></i>
+                    </div>
+                    <div class="navItemsB justify-content-start align-items-center px-3">
+                        <i class="bi bi-list-task sideIcon"></i>
+                        <span class="px-4 ">My List</span>
+                    </div>
+
+                </a>
+            </li>
+            <div class="m-0 p-0 mt-auto d-flex flex-column" style="height: 160px; bottom: 0%;">
+                <li class="nav-item">
+                    <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1 sideNavItem"
+                        onclick="navClick('profile')" id="profile">
+                        <div class="navItemsA justify-content-center align-items-center"
+                            style="padding-left: 10px;padding-right: 0px;">
+                            <!-- <i class="bi bi-list-task sideIcon"></i> -->
+                            <img src="../image/pfp_default.png" id="profilePic1"
+                                style="width: 36px;height: 36px;border-radius: 36px;object-fit: cover;" alt="profile">
+                        </div>
+                        <div class="navItemsB justify-content-start align-items-center"
+                            style="padding-left: 10px;padding-right: 0px;">
+                            <!-- <i class="bi bi-list-task sideIcon"></i> -->
+                            <img src="../image/pfp_default.png" id="profilePic2"
+                                style="width: 36px;height: 36px;border-radius: 36px;object-fit: cover;" alt="profile">
+                            <span style="padding-left: 18px;">Profile</span>
+                        </div>
+
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link text-white d-flex flex-row p-0 m-0 px-1 sideNavItem"
+                        onclick="navClick('logout')" id="logout">
+                        <div class="navItemsA justify-content-center align-items-center px-3">
+                            <i class="bi bi-box-arrow-left sideIcon"></i>
+                        </div>
+                        <div class="navItemsB justify-content-start align-items-center px-3">
+                            <i class="bi bi-box-arrow-left sideIcon"></i>
+                            <span class="px-4 ">Log Out</span>
+                        </div>
+
+                    </a>
+                </li>
+            </div>
+
+        </ul>
+    </div>
+</body>
+
+<script>
+    let prevPage = "";
+    function navClick(dir) {
+        // let prev = localStorage.getItem("dir");;
+        localStorage.setItem("dir", dir);
+        localStorage.setItem("toggleBack", true);
+        navtoggle();
+    }
+    function navtoggle() {
+        let sel = localStorage.getItem("dir");;
+        const sidenavs = document.querySelectorAll(".sideNavItem");
+        sidenavs.forEach(element => {
+            console.log("ID: ", element.id);
+            if (element.classList.contains("active")) {
+                //already exist, Do noting;  ;
+                console.log("Already Active");
+            } else {
+                console.log("Changing Active");
+                sidenavs.forEach(element => {
+                    if (element.classList.contains("active")) {
+                        element.classList.remove("active");
+                    }
+                });
+                let docsel = document.getElementById(sel);
+                if (docsel) {
+                    docsel.classList.add("active");
+                }
+                localStorage.setItem("changeFrame", true);
+            }
+        });
+    }
+    setInterval(() => {
+        let sel = localStorage.getItem("dir");;
+        const sidenavs = document.querySelectorAll(".sideNavItem");
+        sidenavs.forEach(element => {
+            if (element.classList.contains("active")) {
+                //already exist, Do noting;  ;
+            } else {
+                sidenavs.forEach(element => {
+                    if (element.classList.contains("active")) {
+                        element.classList.remove("active");
+                    }
+                });
+                let docsel = document.getElementById(sel);
+                if (docsel) {
+                    docsel.classList.add("active");
+                }
+            }
+        });
+    }, 100);
+    function LoadNav() {
+        console.log("Nav Screen", window.screen.availWidth, " x ", window.screen.availHeight)
+        console.log("IsNavOpen in NV: ", JSON.parse(localStorage.getItem("navStatus")));
+        let navCon = document.querySelector(".cnav");
+        let txtbar = document.querySelectorAll(".txtbar");
+
+        if (JSON.parse(localStorage.getItem("navStatus"))) {
+            navCon.style.width = "200px";
+            navCon.style.display = "flex";
+            console.log("Display: ", navCon.style.display);
+            let txtbar = document.querySelectorAll(".txtbar");
+            txtbar.forEach(element => {
+                element.style.display = "flex";
+            });
+            let navItemsA = document.querySelectorAll(".navItemsA");
+            navItemsA.forEach(element => {
+                element.style.display = "none";
+            });
+            let navItemsB = document.querySelectorAll(".navItemsB");
+            navItemsB.forEach(element => {
+                element.style.display = "flex";
+            });
+        } else {
+            if (window.screen.availWidth < 600) {
+                navCon.style.width = "0px";
+                navCon.style.display = "none";
+                let navItemsA = document.querySelectorAll(".navItemsA");
+                navItemsA.forEach(element => {
+                    element.style.display = "none";
+                });
+                let navItemsB = document.querySelectorAll(".navItemsB");
+                navItemsB.forEach(element => {
+                    element.style.display = "none";
+                });
+            } else {
+                navCon.style.width = "64px";
+                navCon.style.display = "flex";
+                let navItemsA = document.querySelectorAll(".navItemsA");
+                navItemsA.forEach(element => {
+                    element.style.display = "flex";
+                });
+                let navItemsB = document.querySelectorAll(".navItemsB");
+                navItemsB.forEach(element => {
+                    element.style.display = "none";
+                });
+            }
+            txtbar.forEach(element => {
+                element.style.display = "none";
+            });
+        }
+    }
+
+    window.addEventListener("storage", () => {
+        let profilePic1 = document.getElementById("profilePic1");
+        let profilePic2 = document.getElementById("profilePic2");
+        const isProd = true;
+        if (isProd) {
+            if (sessionStorage.getItem("pfp")) {
+                profilePic1.src = sessionStorage.getItem("pfp");
+                profilePic2.src = sessionStorage.getItem("pfp");
+            }
+        } else {
+            profilePic1.src = "../image/pfp_default.png";
+            profilePic2.src = "../image/pfp_default.png";
+        }
+
+
+    })
+</script>
+<script type="module">
+    import * as module from "../controller.js";
+
+    // async function logout() {
+    //     let getData = await module.logout();
+    // }
+    // document.getElementById("logout").addEventListener("click", () => logout());
+
+    window.addEventListener("load", async () => {
+        // console.log("Screen Nav", window.screen.availWidth, " x ", window.screen.availHeight)
+        console.log("Nav Screen", window.screen.availWidth, " x ", window.screen.availHeight)
+        console.log("IsNavOpen in NV: ", JSON.parse(localStorage.getItem("navStatus")));
+        let navCon = document.querySelector(".cnav");
+        let txtbar = document.querySelectorAll(".txtbar");
+
+        if (JSON.parse(localStorage.getItem("navStatus"))) {
+            navCon.style.width = "200px";
+            console.log("Display: ", navCon.style.display);
+            let txtbar = document.querySelectorAll(".txtbar");
+            txtbar.forEach(element => {
+                element.style.display = "flex";
+            });
+            let navItemsA = document.querySelectorAll(".navItemsA");
+            navItemsA.forEach(element => {
+                element.style.display = "none";
+            });
+            let navItemsB = document.querySelectorAll(".navItemsB");
+            navItemsB.forEach(element => {
+                element.style.display = "flex";
+            });
+            navCon.style.display = "flex";
+        } else {
+            if (window.screen.availWidth < 600) {
+                navCon.style.width = "0px";
+                navCon.style.display = "none";
+                let navItemsA = document.querySelectorAll(".navItemsA");
+                navItemsA.forEach(element => {
+                    element.style.display = "none";
+                });
+                let navItemsB = document.querySelectorAll(".navItemsB");
+                navItemsB.forEach(element => {
+                    element.style.display = "none";
+                });
+            } else {
+                navCon.style.width = "64px";
+                navCon.style.display = "flex";
+                let navItemsA = document.querySelectorAll(".navItemsA");
+                navItemsA.forEach(element => {
+                    element.style.display = "flex";
+                });
+                let navItemsB = document.querySelectorAll(".navItemsB");
+                navItemsB.forEach(element => {
+                    element.style.display = "none";
+                });
+            }
+            txtbar.forEach(element => {
+                element.style.display = "none";
+            });
+        }
+        // await module.ManageListener();
+        navtoggle();
+        await module.checkuserValidity();
+
+        let sel = localStorage.getItem("dir");;
+        const sidenavs = document.querySelectorAll(".sideNavItem");
+        sidenavs.forEach(element => {
+            if (element.classList.contains("active")) {
+                //already exist, Do noting;  ;
+            } else {
+                sidenavs.forEach(element => {
+                    if (element.classList.contains("active")) {
+                        element.classList.remove("active");
+                    }
+                });
+                let docsel = document.getElementById(sel);
+                if (docsel) {
+                    docsel.classList.add("active");
+                }
+            }
+        });
+
+    });
+
+    window.addEventListener("resize", () => {
+        // console.log("Screen Nav", window.screen.availWidth, " x ", window.screen.availHeight)
+        LoadNav();
+    });
+</script>
+
+</html>

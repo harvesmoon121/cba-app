@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0">
+    <title>LEARNED</title>
+    <link rel="icon" type="image/x-icon" href="/image/logo320.png">
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Albert+Sans&amp;display=swap">
+    <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="assets/css/untitled.css">
+    <link rel="manifest" href="/manifest.json">
+    <!-- ios support -->
+    <link rel="apple-touch-icon" href="/image/logo320.png">
+    <meta name="apple-mobile-web-app-status-bar" content="#131117">
+    <meta name="theme-color" content="#131117">
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    /* font */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    label,
+    a,
+    input,
+    button,
+    div {
+        font-family: "Roboto", sans-serif !important;
+    }
+
+    a:hover {
+        font-weight: bold !important;
+        color: white !important;
+    }
+
+    button:hover {
+        background-color: #0A60BE !important;
+    }
+
+    .loginCon {
+        width: 50% !important;
+    }
+
+    .conPad {
+        padding: 24px;
+    }
+
+    /* width */
+    ::-webkit-scrollbar {
+        width: 10px;
+        background-color: transparent;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        background-color: #000000e8;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: #454545;
+        border-radius: 20px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #272727;
+    }
+
+    .titleLogoMobile {
+        max-width: 250px;
+        padding-bottom: 12px;
+    }
+
+    @media only screen and (max-width: 1440px) {
+        .loginCon {
+            width: 70% !important;
+        }
+    }
+
+    @media only screen and (max-width: 800px) {
+        ::-webkit-scrollbar {
+            display: none;
+            background-color: transparent;
+            width: 0px;
+        }
+
+        .loginCon {
+            width: 60% !important;
+        }
+
+        .conPad {
+            padding: 32px;
+        }
+    }
+
+    @media only screen and (max-width: 600px) {
+        .loginCon {
+            width: 90% !important;
+        }
+    }
+
+    @media only screen and (max-width: 375px) {
+        .conPad {
+            padding: 12px;
+            width: 90% !important;
+        }
+
+        .titleLogoMobile {
+            max-width: 210px;
+            padding-bottom: 8px;
+        }
+    }
+
+    @media only screen and (max-width: 350px) {
+        .conPad {
+            padding: 12px;
+            width: 90% !important;
+        }
+
+        .titleLogoMobile {
+            max-width: 200px;
+            padding-bottom: 8px;
+        }
+    }
+
+    @media only screen and (max-width: 320px) {
+        .conPad {
+            padding: 12px;
+            width: 87.5% !important;
+        }
+
+        .titleLogoMobile {
+            max-width: 25vh;
+            padding-bottom: 8px;
+        }
+    }
+</style>
+
+<body style="background-color:#0a0a0a;">
+    <div id="loginMainCon" class="container h-100 mt-auto ">
+        <div class="row justify-content-center align-item-center ">
+            <div class="position-absolute top-50 start-50 translate-middle loginCon">
+                <div class="card shadow-lg o-hidden border-0 my-5 ">
+                    <div class="card-body p-0">
+                        <div class="row">
+
+                            <div class="col-lg-6 d-none d-lg-flex bg-black">
+                                <div class="flex-grow-1 bg-login-image d-flex justify-content-center align-items-center"
+                                    style="background-image: url(&quot;bg.png&quot;);margin-right: -24px;">
+                                    <img src="titlelogoB.png" style="max-width: 80%; max-height: 80%;" alt="">
+                                </div>
+
+                            </div>
+
+                            <div class="d-flex col-lg-6" style="background-color:#262626;">
+                                <div class="conPad m-auto" style="display: none;">
+                                    <div class="text-center">
+                                        <!-- <img src="titlelogo.png" style="margin-top: -20px;padding-bottom: 40px;width: 50%; height: 50%;"> -->
+                                        <div class="justify-content-center align-items-center pb-3" id="logHeader"
+                                            style="display: none;">
+                                            <img src="titlelogo.png" class="titleLogoMobile" alt="">
+                                        </div>
+                                        <!-- <h1 style="font-weight: bold;color: white">Log In</h1> -->
+                                        <label style="padding-bottom: 30px;color: #7F7F7F">Welcome! Please log in to
+                                            access your account.</label>
+                                    </div>
+                                    <form class="user" onsubmit='return false'>
+                                        <div class="mb-3">
+                                            <label style="padding-bottom: 10px;color: white">Email Address</label>
+
+                                            <!-- email -->
+                                            <input class="form-control form-control" type="email"
+                                                style="height: 50px;background-color: #090909;border:none"
+                                                placeholder="Enter your email" id="un" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label style="padding-bottom: 10px;color: white">Password</label>
+
+                                            <!-- password -->
+                                            <!-- <input class="form-control form-control" type="password"
+                                                style="height: 50px;background-color: #090909;border:none"
+                                                placeholder="Enter your password" id="pass" required> -->
+
+                                            <div class="input-group mb-3">
+                                                <input class="form-control" id="pass" type="password"
+                                                    style="height: 50px;background-color: #090909;border:none"
+                                                    placeholder="Enter your password">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"
+                                                        style="height: 50px;background-color: #090909;border:none"
+                                                        id="basic-addon2"><i role="button" id="pass_eye"
+                                                            class="fas fa-eye"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="text-left" style="padding-bottom: 20px;">
+                                            <a href="forgot.html" style="color: #7F7F7F">Forgot Password?</a>
+                                        </div>
+
+
+                                        <!-- button login -->
+                                        <button class="btn btn-primary d-block w-100" type="submit"
+                                            style="font-size: 18px;background-color: #0C6EDC;"
+                                            id="loginbtn">Login</button>
+
+                                        <hr>
+                                    </form>
+
+                                    <div class="text-center">
+                                        <span style="color: #7F7F7F">Don't have an account?</span>
+                                        <br>
+                                        <a style="color: #7F7F7F" href="register.html">Sign up!</a>
+                                        <br>
+                                        <!-- <div class="mt-4">
+                                            <a style="color: #7F7F7F;text-decoration: none;" href="about-us.html">CCS
+                                                DEVS Batch 2023</a>
+                                        </div> -->
+
+                                    </div>
+                                </div>
+                                <div class="tempcon w-100" style="display: none; height: 500px;">
+                                    <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+                                        <div class="d-flex justify-content-center">
+                                            <div class="spinner-border text-light "
+                                                style="width: 5rem; height: 5rem;font-size: 32px;" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <!-- <img src="./image/intro.gif" alt=""> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="tempconSub w-100 m-0" style="display: none; height: 100vh;">
+        <div class="d-flex position-relative h-100 w-100">
+            <div class="d-flex h-100 w-100 position-absolute top-50 start-50 translate-middle" id="MobileIntroCon">
+                <!-- <div class="spinner-border text-light "
+                    style="width: 5rem; height: 5rem;font-size: 32px;" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div> -->
+                <!-- <img id="MobileIntro" src="./image/intro.gif" alt=""> -->
+            </div>
+        </div>
+    </div>
+    <div class="tempcon2 w-100" style="display: none; height: 100vh;">
+        <div class="d-flex h-100 w-100">
+            <div class="d-flex h-100 w-100 justify-content-center align-items-center">
+                <div class="spinner-border text-light " style="width: 5rem; height: 5rem;font-size: 32px;"
+                    role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <!-- <img src="./image/intro.gif" alt=""> -->
+            </div>
+        </div>
+    </div>
+    <div class="position-fixed top-0 start-50 translate-middle-x" style="z-index: 2000 !important">
+        <div id="toast" class="toast px-1 py-2  " class="toast hide" role="alert" aria-live="assertive"
+            aria-atomic="true" data-bs-autohide="false" style="background-color: #202020;border-radius: 16px;">
+            <div class="toast-header bg-transparent text-white m-1  "
+                style="width: auto !important; border-bottom: 0.5px solid rgb(138, 138, 138) !important;">
+                <svg class="bd-placeholder-img rounded me-2" width="20" height="20">
+                    <rect id="tsttype" width="100%" height="100%" fill="#007aff"></rect>
+                </svg>
+                <strong class="me-auto text-white" id="tsttitle">title</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+            <div class="toast-body text-white m-1  " id="tstbody"
+                style="padding: 4px !important;width: auto !important;text-wrap: wrap;white-space: normal;">
+                body
+            </div>
+        </div>
+    </div>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/bs-init.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="/app.js"></script>
+</body>
+<script>
+    let un = document.getElementById("un");
+    let pass = document.getElementById("pass");
+    let linkCheck = window.location.href.split("/");
+    let linkhref = window.location.href.split("/");
+    let href = linkhref[0] + "//" + linkhref[2] + "/";
+    console.log("linkCheck: ", linkCheck);
+    console.log("linkCheck: ", href);
+
+    const pass_eye = document.getElementById("pass_eye");
+    pass_eye.addEventListener("click", () => {
+        toggleEye("pass");
+    });
+
+    const toggleEye = (id) => {
+        const input = document.getElementById(id);
+        const icon = document.getElementById(`${id}_eye`);
+        const toggle = input.getAttribute("type") === "password";
+        const type = (toggle) ? "text" : "password";
+        const className = (toggle) ? "fas fa-eye-slash" : "fas fa-eye";
+        input.setAttribute("type", type);
+        icon.className = className;
+    };
+
+    function manageToast(id, type, tl, body) {
+        let tsttype = document.getElementById("tsttype");
+        let tsttitle = document.getElementById("tsttitle");
+        let tstbody = document.getElementById("tstbody");
+
+        let myAlert = document.getElementById(id);//select id of toast
+        let bsAlert = new bootstrap.Toast(myAlert);//inizialize it
+
+        if (type) {
+            tsttype.setAttribute("fill", "#198754");
+        } else {
+            tsttype.setAttribute("fill", "#dc3545");
+        }
+
+        tsttitle.innerHTML = tl;
+        tstbody.innerHTML = body;
+
+        bsAlert.show();//show it
+    }
+
+    let logHeader = document.getElementById("logHeader");
+
+    window.onresize = async () => {
+        if (window.screen.availWidth < 992) {
+            logHeader.style.display = "flex";
+        } else {
+            logHeader.style.display = "none";
+        }
+    }
+
+    window.addEventListener("popstate", (event) => {
+        if (sessionStorage.getItem("udt")) {
+            window.history.replaceState(null, "", "/main/");
+            console.log("object fired 1");
+        } else {
+            window.history.replaceState(null, "", "/");
+            console.log("object fired 1");
+        }
+    });
+
+    window.addEventListener("beforeunload", (event) => {
+        if (sessionStorage.getItem("udt")) {
+            window.history.replaceState(null, "", "/main/");
+            console.log("object fired 2");
+
+        } else {
+            window.history.replaceState(null, "", "/");
+            console.log("object fired 2");
+        }
+    });
+
+    window.addEventListener("hashchange", () => {
+        console.log("The hash has changed!");
+        if (sessionStorage.getItem("udt")) {
+            window.history.replaceState(null, "", "/main/");
+            console.log("object fired 3");
+        } else {
+            window.history.replaceState(null, "", "/");
+            console.log("object fired 3");
+        }
+    }, false,
+    );
+
+    window.addEventListener("storage", (event) => {
+        if (localStorage.getItem("tst")) {
+            let getToast = JSON.parse(localStorage.getItem("tst"));
+            console.log("upd test", getToast);
+            if (getToast.hasOwnProperty("type")) {
+                manageToast("toast", getToast.type, getToast.tl, getToast.body);
+                localStorage.removeItem("tst");
+            }
+        }
+
+    });
+
+
+</script>
+<script type="module">
+    import * as module from "./main/db/data.js";
+
+    async function login() {
+        let conPad = document.querySelector(".conPad");
+        let tempcon = document.querySelector(".tempcon");
+
+
+        conPad.style.display = "none";
+        tempcon.style.display = "flex";
+
+        let loadST = false;
+
+        if (un.checkValidity() && pass.checkValidity()) {
+            let logst = setInterval(() => {
+                if (localStorage.getItem("tst")) {
+                    let getToast = JSON.parse(localStorage.getItem("tst"));
+                    console.log("upd test", getToast);
+                    if (getToast.hasOwnProperty("type")) {
+                        manageToast("toast", getToast.type, getToast.tl, getToast.body);
+                        localStorage.removeItem("tst");
+                    }
+                    console.log("checking toast status")
+                    clearInterval(logst);
+                }
+            }, 300);
+            localStorage.setItem("toggleBack", true);
+            //handler
+            await module.login(un.value, pass.value);
+            // window.history.pushState(null, "", "/");
+            // window.history.replaceState(null, "", "/");
+        } else {
+            console.log("test: ", un.checkValidity(), " - ", pass.checkValidity());
+            if (!un.checkValidity() && !pass.checkValidity()) {
+                manageToast("toast", false, "Email and Password", "Please Input your Email and Password.");
+            } else
+                if (!un.checkValidity()) {
+                    manageToast("toast", false, "Email", "Please Input your Email.");
+                } else
+                    if (!pass.checkValidity()) {
+                        manageToast("toast", false, "Password", "Please Input your Password.");
+                    }
+
+        }
+
+        if (!(sessionStorage.getItem("udt"))) {
+            setTimeout(() => {
+                conPad.style.display = "block";
+                tempcon.style.display = "none";
+            }, 3000);
+        }
+
+    }
+
+    window.onload = async () => {
+        let conPad = document.querySelector(".conPad");
+        let tempcon = document.querySelector(".tempcon");
+        let tempcon2 = document.querySelector(".tempcon2");
+        let tempconSub = document.querySelector(".tempconSub");
+        let loginMainCon = document.getElementById("loginMainCon");
+
+        conPad.style.display = "none";
+
+        if (window.screen.availWidth < 992) {
+            tempcon2.style.display = "flex";
+            logHeader.style.display = "flex";
+        } else {
+            tempcon.style.display = "flex";
+            logHeader.style.display = "none";
+        }
+
+        setTimeout(() => {
+            if (window.screen.availWidth < 992) {
+                // ./image/intro.gif
+                // let img = new Image();
+                // img.onload = function () { alert("Height: " + this.height); }
+
+                // let MobileIntro = document.getElementById("MobileIntro");
+                // MobileIntro.addEventListener("load", () => {
+                //     conPad.style.display = "none";
+                //     tempcon.style.display = "none";
+                //     tempconSub.style.display = "flex";
+                //     setTimeout(() => {
+                //         conPad.style.display = "block";
+                //         tempconSub.style.display = "none";
+                //     }, 500);
+                // })
+
+                let MobileIntroCon = document.getElementById("MobileIntroCon");
+                const img = new Image();
+                img.classList = "w-100";
+                img.setAttribute("style", "object-fit: cover !important;")
+                img.src = "./image/intro.gif";
+                img
+                    .decode()
+                    .then(() => {
+                        MobileIntroCon.appendChild(img);
+                        loginMainCon.style.display = "none";
+                        conPad.style.display = "none";
+                        tempcon2.style.display = "none";
+
+                        tempconSub.style.display = "flex";
+                        setTimeout(() => {
+                            loginMainCon.style.display = "block";
+                            conPad.style.display = "block";
+                            tempconSub.style.display = "none";
+                        }, 2000);
+                    })
+                    .catch(encodingError => {
+                        console.error(encodingError);
+                        loginMainCon.style.display = "block";
+                        conPad.style.display = "block";
+                        tempconSub.style.display = "none";
+                    });
+                // img.src = "";
+            } else {
+                conPad.style.display = "block";
+                tempcon.style.display = "none";
+
+            }
+            // conPad.style.display = "block";
+            // tempcon.style.display = "none";
+        }, 500);
+
+        localStorage.setItem("toggleBack", true);
+        window.history.pushState(null, "", "/");
+        window.history.replaceState(null, "", "/");
+
+        await module.checkuser();
+
+        //handler
+        let intval = 0;
+        let checkUser = setInterval(async function () {
+            if (intval <= 10) {
+                await module.checkuser();
+                intval++;
+            } else {
+                clearInterval(checkUser);
+            }
+
+        }, 100);
+
+        //handler
+        console.log("load status")
+        let Toastintval = 0;
+        let checkToast = setInterval(async function () {
+            if (intval <= 10) {
+                if (localStorage.getItem("tst")) {
+                    let getToast = JSON.parse(localStorage.getItem("tst"));
+                    console.log("upd test", getToast);
+                    if (getToast.hasOwnProperty("type")) {
+                        manageToast("toast", getToast.type, getToast.tl, getToast.body);
+                        localStorage.removeItem("tst");
+                    }
+                }
+                intval++;
+            } else {
+                clearInterval(checkToast);
+            }
+
+        }, 100);
+
+        if (localStorage.getItem("invalidToast")) {
+            let getToast = JSON.parse(localStorage.getItem("invalidToast"));
+            console.log("upd test", getToast);
+            if (getToast.hasOwnProperty("type")) {
+                manageToast("toast", getToast.type, getToast.tl, getToast.body);
+                localStorage.removeItem("invalidToast");
+            }
+        }
+
+        document.getElementById("loginbtn").addEventListener("click", () => login());
+
+    }
+
+</script>
+
+</html>

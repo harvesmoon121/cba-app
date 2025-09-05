@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0">
+    <title>LEARNED</title>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Albert+Sans&amp;display=swap">
+    <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="assets/css/untitled.css">
+    <!-- font -->
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    /* font */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    label,
+    a,
+    input,
+    button,
+    div {
+        font-family: "Roboto", sans-serif !important;
+    }
+    a:hover {
+        font-weight: bold !important;
+        color: white !important;
+        }
+
+    button:hover {
+        background-color: #0A60BE !important;
+        }
+
+    /* width */
+    ::-webkit-scrollbar {
+        width: 10px;
+        background-color: transparent;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        background-color: #000000e8;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: #454545;
+        border-radius: 20px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #272727;
+    }
+</style>
+
+<body style="background-color:#0a0a0a">
+    <div class="container vh-100" >
+        <div class="row justify-content-center vh-100">
+            <div class="col-md-9 col-lg-12 col-xl-10 " style="margin: auto;"
+            >
+                <div class="card shadow-lg o-hidden border-0 my-5">
+                    <div class="card-body p-0">
+                        <div class="row">
+
+                            <div class="col-lg-6 d-none d-lg-flex bg-black">
+                                <div class="flex-grow-1 bg-login-image d-flex justify-content-center align-items-center"
+                                    style="background-image: url(&quot;bg.png&quot;);margin-right: -24px;">
+                                    <img src="titlelogoB.png" style="max-width: 80%; max-height: 80%;" alt="">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6" style="background-color:#262626;">
+                                <div class="p-5">
+                                    <div class="text-center">
+                                        <!-- <img src="titlelogo.png" style="margin-top: -20px;padding-bottom: 40px;width: 50%; height: 50%;"> -->
+                                        <h1 style="font-weight: bold;color: white">Forgot Password</h1>
+                                        <label style="padding-bottom: 30px;color: #7F7F7F">To reset your password, input your email to receive a reset form.</label>
+                                    </div>
+                                    <form class="user">
+                                        <div class="mb-3">
+                                            <label style="padding-bottom: 10px;color: white">Email Address</label>
+
+                                            <!-- email -->
+                                            <input class="form-control form-control" type="email" style="height: 50px;background-color: #090909;border:none"
+                                                placeholder="Enter your email" id="em" required>
+                                        </div>
+
+                                        <!-- button sign up -->
+                                        <button class="btn btn-primary d-block w-100" type="button" style="font-size: 18px;background-color: #0C6EDC;margin-bottom: 20px;" onclick="requestReset()">Confirm</button>
+                                        
+                                        <a class="btn btn-primary d-block w-100" style="font-size: 18px;background-color: #898989;border: none" href="index.html">Back</a>
+                                    </form>
+                                    
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="position-fixed top-0 start-50 translate-middle-x" style="z-index: 2000 !important">
+        <div id="toast" class="toast px-1 py-2  " class="toast hide" role="alert" aria-live="assertive"
+            aria-atomic="true" data-bs-autohide="false" style="background-color: #202020;border-radius: 16px;">
+            <div class="toast-header bg-transparent text-white m-1  "
+                style="width: auto !important; border-bottom: 0.5px solid rgb(138, 138, 138) !important;">
+                <svg class="bd-placeholder-img rounded me-2" width="20" height="20">
+                    <rect id="tsttype" width="100%" height="100%" fill="#007aff"></rect>
+                </svg>
+                <strong class="me-auto text-white" id="tsttitle">title</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+            <div class="toast-body text-white m-1  " id="tstbody"
+                style="padding: 4px !important;width: auto !important;text-wrap: wrap;white-space: normal;">
+                body
+            </div>
+        </div>
+    </div>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/bs-init.js"></script>
+    <script src="assets/js/theme.js"></script>
+</body>
+<script>
+    let module = {};
+    let em = document.getElementById("em");
+
+    function manageToast(id, type, tl, body) {
+        let tsttype = document.getElementById("tsttype");
+        let tsttitle = document.getElementById("tsttitle");
+        let tstbody = document.getElementById("tstbody");
+
+        let myAlert = document.getElementById(id);//select id of toast
+        let bsAlert = new bootstrap.Toast(myAlert);//inizialize it
+
+        if (type) {
+            tsttype.setAttribute("fill", "#198754");
+        } else {
+            tsttype.setAttribute("fill", "#dc3545");
+        }
+
+        tsttitle.innerHTML = tl;
+        tstbody.innerHTML = body;
+
+        bsAlert.show();//show it
+    }
+
+
+    async function requestReset(){
+        if(em.checkValidity){
+            await module.requestReset(em.value);
+            manageToast("toast", true, "Success", "Check your email to see your reset form.");
+            
+        }else{
+            manageToast("toast", false, "Email", "Please Input a Valid Email Account.");
+        }
+    }
+
+</script>
+<script type="module">
+    import * as displayFunc from "./main/db/data.js";
+    module = displayFunc;
+
+</script>
+</html>

@@ -1,0 +1,1210 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+    <title>LEARNED</title>
+    <link rel="icon" type="image/x-icon" href="/image/logo320.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- Tag -->
+    <meta property="og:title" content="DYCI LEARNED">
+    <meta property="og:image" content="https://dyci-learned.web.app/titlelogoShare.png">
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    /* font */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    label,
+    a,
+    input,
+    button,
+    div {
+        font-family: "Roboto", sans-serif !important;
+    }
+
+    .bi-play-circle-fill::before {
+        content: "\f4f2";
+        background-color: #ffffff;
+        border-radius: 60px;
+        padding: 4px;
+        opacity: .85;
+        box-shadow: .4px .4px 2px 2px rgb(44, 44, 44);
+    }
+
+    .iconCon {
+        width: 64px;
+    }
+
+    .sideIcon {
+        font-size: 24px;
+    }
+
+    .sideIconBlt {
+        font-size: 32px;
+        color: white;
+    }
+
+    /* Home Event Card */
+    div.scroll-container {
+        background-color: transparent !important;
+        white-space: nowrap;
+        width: 95%;
+        height: 264px;
+        scroll-behavior: auto !important;
+    }
+
+    div.scroll-container .card {
+        display: inline-block;
+    }
+
+    .card-img-top {
+        /* border-radius: 4px 4px 0 0; */
+        border-radius: 8px;
+        width: 100% !important;
+        height: 180px !important;
+        padding: 0px !important;
+        background-color: white !important;
+        margin: 8px;
+    }
+
+    .card {
+        width: 320px !important;
+        height: auto !important;
+        padding: 0px;
+        /* margin: 2px 4px; */
+        margin-top: 2px;
+        margin-right: 4px;
+        background-color: transparent !important;
+        /* border-radius: 12px; */
+        /* background-color: #2f3036; */
+    }
+
+    .card:hover {
+        cursor: pointer;
+    }
+
+    .card-body {
+        padding: 0px;
+        padding-left: 8px;
+        /* height: 85px; */
+        width: 320px;
+        justify-content: start;
+        align-items: start;
+        /* border-radius: 12px; */
+        background-color: transparent;
+    }
+
+    .card-text1 {
+        color: rgb(230, 230, 230);
+        font-weight: 500;
+
+        max-height: 100px;
+        width: 300px;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+        padding: 0 !important;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 17px;
+
+    }
+
+    .card-text2 {
+        color: rgb(210, 210, 210);
+        font-weight: 500;
+
+        max-height: 100px;
+        width: 300px;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+        padding: 0 !important;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 12px;
+
+    }
+
+    /* Home Blt card */
+    div.blt-scroll-container {
+        background-color: transparent !important;
+        white-space: nowrap;
+        width: 80%;
+        height: auto;
+        scroll-behavior: auto !important;
+        background: #454545;
+    }
+
+    div.blt-scroll-container .blt-card {
+        display: inline-block;
+    }
+
+    .blt-card {
+        width: auto !important;
+        height: 120px !important;
+        margin: 4px 0px;
+        border: 2px solid #2e3031;
+        /* background-color: #212529; */
+        background-color: #1a1b1f;
+        border-radius: 12px;
+    }
+
+    .blt-card:hover {
+        cursor: pointer;
+    }
+
+    .blt-card-body {
+        padding: 4px 2px;
+        height: 144px;
+        width: auto;
+        background-color: transparent;
+    }
+
+    .blt-card-text1 {
+        color: white;
+        font-weight: 400;
+
+        max-height: 100px;
+        width: auto;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+
+
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 15px;
+
+    }
+
+    .blt-card-text2 {
+        color: #c7c7c7;
+        font-weight: 300;
+
+        max-height: 100px;
+        width: auto;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+        padding: 0;
+
+
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 14px;
+
+    }
+
+    .blt-card-text3 {
+        color: white;
+        font-weight: 400;
+
+        max-height: 100px;
+        width: auto;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 12px;
+
+    }
+
+    /* Text */
+    .headText {
+        color: white;
+        font-weight: 400;
+    }
+
+    .headerGreetings {
+        color: #FFD700 !important;
+        font-weight: 500;
+        font-size: 24px !important;
+    }
+
+    .headerGreetings2 {
+        color: rgb(230, 230, 230);
+        font-weight: 400;
+        font-size: 18px !important;
+    }
+
+    .txtbar {
+        display: none;
+    }
+
+    /* Home Container */
+    .mCon1 {
+        width: 75%;
+        padding: 12px;
+        border-radius: 24px;
+        height: 90% !important;
+    }
+
+    .mCon2 {
+        width: 25%;
+        max-height: calc(100vh - 44.8px);
+        overflow: auto;
+    }
+
+    .card img {
+        object-fit: cover;
+    }
+
+    .mtcon {
+        display: none;
+    }
+
+    .tempcon {
+        display: flex;
+        min-height: 100%;
+        height: 100%;
+        /* background: #000; */
+    }
+
+    html,
+    body {
+        height: 100vh;
+        margin: 0;
+        background-color: #0a0a0a !important;
+        /* background-color: #1b1b1d !important; */
+        /* background-color: #2c2c2e !important; */
+        /* background-color: #212529e0; */
+        /* background-color: #212529; */
+    }
+
+    /* width */
+    ::-webkit-scrollbar {
+        width: 10px;
+        background-color: transparent;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        background-color: #000000e8;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: #454545;
+        border-radius: 20px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #272727;
+    }
+
+    /* modal-vid */
+    div.tag-container {
+        background-color: transparent !important;
+        overflow-y: hidden;
+        overflow-x: auto;
+        scrollbar-width: 0;
+        white-space: nowrap;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        scroll-behavior: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .tag-container p {
+        display: inline-block;
+        padding: 4px;
+        margin-left: 4px;
+        border: 2px solid #4e4e4e;
+        border-radius: 12px;
+        -webkit-user-select: none;
+        /* Safari */
+        -ms-user-select: none;
+        /* IE 10 and IE 11 */
+        user-select: none;
+        /* Standard syntax */
+        font-size: 12px;
+    }
+
+    #viddesc {
+        height: auto;
+        overflow: auto;
+    }
+
+    #viddesc2 {
+        background-color: rgb(33, 37, 41);
+        padding: 12px;
+        border-radius: 12px;
+        overflow: auto;
+        height: auto;
+    }
+
+    #vidrec {
+        height: auto;
+    }
+
+    .vidcard {
+        height: auto;
+        width: 100%;
+    }
+
+    .vidthcon {
+        width: 160px;
+        height: 120px;
+    }
+
+    .vidct {
+        width: auto;
+        max-width: calc(100% - 160px);
+    }
+
+    .vidth {
+        height: 90px;
+        width: 160px;
+        border-radius: 12px;
+    }
+
+    .vidtl {
+        color: white;
+        font-weight: 500;
+
+        max-height: 100px;
+        width: auto;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 18px;
+    }
+
+    .vidcon1 {
+        height: 99%;
+        width: 75%;
+    }
+
+    .vidht {
+        height: 100%;
+    }
+
+    .vidcon2 {
+        width: 25%;
+        background-color: #1b1b1d !important;
+        max-height: 100%;
+        overflow: auto;
+    }
+
+    .pointer {
+        cursor: pointer;
+    }
+
+    #annTitle {
+        color: rgb(230, 230, 230) !important;
+        font-weight: 500;
+        font-size: 21px;
+    }
+
+    #annDT {
+        color: #c7c7c7 !important;
+        font-weight: 400;
+        font-size: 15px;
+    }
+
+    #annCT {
+        color: white;
+        font-weight: 300;
+        font-size: 15px;
+    }
+
+    .modal-backdrop {
+        background-color: black;
+        opacity: 0.9 !important;
+    }
+
+    .blt-card-body div i {
+        color: #FFD700 !important;
+    }
+
+    @media only screen and (max-width: 1600px) {
+        .mCon1 {
+            width: 100%;
+            padding: 0px;
+            border-radius: 24px;
+        }
+
+        .mCon2 {
+            width: 100%;
+        }
+
+        div.blt-scroll-container {
+            background-color: transparent !important;
+            white-space: nowrap;
+            width: 95%;
+            height: 150px;
+            scroll-behavior: auto !important;
+            background: #454545;
+
+        }
+
+        .blt-card {
+            width: 300px !important;
+            height: 144px !important;
+            margin: 0px 4px;
+        }
+
+        .blt-card-body {
+            padding: 8px 4px;
+            height: 144px !important;
+            width: 300px !important;
+        }
+
+    }
+
+    @media only screen and (max-width: 1440px) {
+        .mCon1 {
+            width: 100%;
+            padding: 0px;
+            border-radius: 24px;
+        }
+
+        .mCon2 {
+            width: 100%;
+        }
+
+        div.blt-scroll-container {
+            background-color: transparent !important;
+            white-space: nowrap;
+            width: 95%;
+            height: 150px;
+            scroll-behavior: auto !important;
+            background: #454545;
+
+        }
+
+        .blt-card {
+            width: 300px !important;
+            height: 144px !important;
+            margin: 0px 4px;
+        }
+
+        .blt-card-body {
+            padding: 8px 4px;
+            height: 144px !important;
+            width: 300px !important;
+        }
+
+        .vidcon1 {
+            height: 60%;
+            width: 100%;
+        }
+
+        .vidcon2 {
+            width: 100%;
+            background-color: #1b1b1d !important;
+        }
+    }
+
+    @media only screen and (max-width: 800px) {
+        ::-webkit-scrollbar {
+            display: none;
+            background-color: transparent;
+            width: 0px;
+        }
+
+        .mCon1 {
+            width: 100%;
+            padding: 0px;
+            border-radius: 24px;
+        }
+
+        .mCon2 {
+            width: 100%;
+        }
+
+        div.blt-scroll-container {
+            background-color: transparent !important;
+            white-space: nowrap;
+            width: 95%;
+            height: 150px;
+            scroll-behavior: auto !important;
+            background: #454545;
+
+        }
+
+        .blt-card {
+            width: 300px !important;
+            height: 144px !important;
+            margin: 0px 4px;
+        }
+
+        .blt-card-body {
+            padding: 8px 4px;
+            height: 144px !important;
+            width: 300px !important;
+        }
+
+        .vidcon1 {
+            height: 60%;
+            width: 100%;
+        }
+
+        .vidcon2 {
+            width: 100%;
+            background-color: #1b1b1d !important;
+        }
+    }
+
+    @media only screen and (max-width: 600px) {
+        ::-webkit-scrollbar {
+            display: none;
+            background-color: transparent;
+            width: 0px;
+        }
+
+        .mCon1 {
+            width: 100%;
+            padding: 0px;
+            border-radius: 24px;
+        }
+
+        .mCon2 {
+            width: 100%;
+        }
+
+        div.blt-scroll-container {
+            background-color: transparent !important;
+            white-space: nowrap;
+            width: 95%;
+            height: 150px;
+            scroll-behavior: auto !important;
+            background: #454545;
+
+        }
+
+        .blt-card {
+            width: 300px !important;
+            height: 144px !important;
+            margin: 0px 4px;
+        }
+
+        .blt-card-body {
+            padding: 8px 4px;
+            height: 144px !important;
+            width: 300px !important;
+        }
+
+        .vidcon1 {
+            height: 60%;
+            width: 100%;
+        }
+
+        .vidcon2 {
+            width: 100%;
+            background-color: #1b1b1d !important;
+        }
+    }
+
+    @media only screen and (max-width: 400px) {
+        ::-webkit-scrollbar {
+            display: none;
+            background-color: transparent;
+            width: 0px;
+        }
+
+        .mCon1 {
+            width: 100%;
+            padding: 0px;
+            border-radius: 24px;
+        }
+
+        .mCon2 {
+            width: 100%;
+        }
+
+        div.blt-scroll-container {
+            background-color: transparent !important;
+            white-space: nowrap;
+            width: 95%;
+            height: 150px;
+            scroll-behavior: auto !important;
+            background: #454545;
+
+        }
+
+        .blt-card {
+            width: 300px !important;
+            height: 144px !important;
+            margin: 0px 4px;
+        }
+
+        .blt-card-body {
+            padding: 8px 4px;
+            height: 144px !important;
+            width: 300px !important;
+        }
+
+        .vidcon1 {
+            height: 60%;
+            width: 100%;
+        }
+
+        .vidcon2 {
+            width: 100%;
+            background-color: #1b1b1d !important;
+        }
+
+        .headerGreetings {
+            font-size: 18px !important;
+        }
+
+        .headerGreetings2 {
+            font-size: 14px !important;
+        }
+    }
+
+    input::placeholder {
+        color: rgb(139, 139, 139) !important;
+        font-size: .9em;
+    }
+
+    .titleLogoMobile {
+        max-width: 250px;
+        padding-bottom: 12px;
+    }
+
+    @media only screen and (max-width: 800px) {
+        ::-webkit-scrollbar {
+            display: none;
+            background-color: transparent;
+            width: 0px;
+        }
+    }
+
+
+    @media only screen and (max-width: 375px) {
+
+        .titleLogoMobile {
+            max-width: 210px;
+            padding-bottom: 8px;
+        }
+    }
+
+    @media only screen and (max-width: 350px) {
+        .titleLogoMobile {
+            max-width: 200px;
+            padding-bottom: 8px;
+        }
+    }
+
+    @media only screen and (max-width: 320px) {
+
+        .titleLogoMobile {
+            max-width: 25vh;
+            padding-bottom: 8px;
+        }
+    }
+</style>
+
+<body>
+    <div class="modal" id="vidModal" tabindex="-1" style="display: none;">
+        <div class="modal-dialog modal-fullscreen bg-dark">
+            <div class="modal-content" style="z-index: 3000;">
+                <!-- <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div> -->
+                <div class="modal-body h-100 w-100 m-0 p-0 " id="vidModalBody"
+                    style="background-color: #1b1b1d !important;" id="modalFlframe">
+                    <!-- <iframe src="" id="docFrame" class="h-100 w-100 " frameborder="0" autoplay controls
+                    controlsList="nodownload" allowfullscreen></iframe> -->
+                    <div class="d-flex flex-row  h-100 w-100 bg-black " style="display: none;" id="vidcon">
+                        <div class="vidcon1 bg-black ">
+                            <div class="bg-transparent "
+                                style="position: fixed; top: 10px; left: 10px; z-index: 3000;cursor: pointer;"
+                                data-bs-dismiss="modal">
+                                <a href="index.html">
+                                    <i class="bi bi-x-circle-fill "
+                                        style="font-size: 28px;color: rgb(160, 160, 160);"></i>
+                                </a>
+                            </div>
+                            <video class="vidht w-100 m-0 bg-black p-0 text-white " frameborder="0" controls
+                                controlsList="nodownload" allowfullscreen id="vidSrc" src="" frameborder="0"
+                                oncontextmenu="return false;" preload="none" autoplay></video>
+
+                        </div>
+                        <div class="vidcon2 h-100 text-white p-0 m-0 ">
+                            <div id="viddesc" class=" pt-3 px-3">
+                                <h4 class="vidTitle pb-2" id="vidtitle">Title here</h4>
+                                <div id="viddesc2" class="p-3">
+                                    <div class="d-flex m-0 pe-2 pb-2 justify-content-between">
+                                        <div class="d-flex align-content-center">
+                                            <p id="vidCount" style="margin: auto;">views: 0</p>
+                                        </div>
+                                        <div id="viddocidCon"
+                                            style="gap: 10px;display: flex;justify-content: center; align-items: center;">
+                                            <i class="bi bi-heart sideIcon" id="viddocid" value=""></i>
+                                            <iframe id="vidShare" style="height: 32px;width: 32px;" src=""
+                                                frameborder="0"></iframe>
+                                        </div>
+                                    </div>
+                                    <div class="w-100 d-flex flex-row align-content-center ">
+                                        <div class="d-flex m-0 pe-2 ">
+                                            <p class="d-flex  align-items-center ">Categories:</p>
+                                        </div>
+                                        <div id="vidtag" class="tag-container x-scroll m-0 p-0" id="vidtag">
+                                            <p> tag here </p>
+                                        </div>
+                                    </div>
+                                    <p>Description:</p>
+                                    <div class="w-100" style="overflow-wrap: break-word;">
+                                        <p class="break" id="vidInfo">
+                                            desc here
+                                        </p>
+                                        <p class="break" id="vidDate">
+                                            date here
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="vidrec" class="pt-3 px-3 ">
+                                <div class="vidcard d-flex align-items-center pointer">
+                                    <div class="vidthcon d-inline-block pe-2 ">
+                                        <div class=" h-100 w-100  d-flex align-items-center ">
+                                            <img class="vidth bg-black " src="">
+                                        </div>
+                                    </div>
+                                    <div class="vidct d-inline-block">
+                                        <h4 class="vidtl pt-3">Title here</h4>
+                                        <div id="vidtag" class="tag-container x-scroll m-0 p-0 pt-2">
+                                            <p> tag here </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="tempconModal h-100 w-100 "
+                            style="display: none;background-color: #1b1b1d !important;">
+                            <div class="bg-transparent "
+                                style="position: fixed; top: 10px; left: 10px; z-index: 1000;cursor: pointer;"
+                                data-bs-dismiss="modal">
+                                <i class="bi bi-x-circle-fill " style="font-size: 28px;color: rgb(160, 160, 160);"></i>
+                            </div>
+                            <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+                                <div class="d-flex justify-content-center">
+                                    <div class="spinner-border text-light "
+                                        style="width: 5rem; height: 5rem;font-size: 32px;" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- <div class="modal-footer border border-0"
+                    style="background-color: #1b1b1d !important; padding: 8px !important;">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal"
+                        onclick="stopvideo();">Close</button>
+                </div> -->
+            </div>
+        </div>
+    </div>
+    <div class="tempconModal h-100 w-100 " style="display: flex;background-color: #1b1b1d !important;">
+        <div class="bg-transparent " style="position: fixed; top: 10px; left: 10px; z-index: 1000;cursor: pointer;"
+            data-bs-dismiss="modal">
+            <a href="index.html">
+                <i class="bi bi-x-circle-fill " style="font-size: 28px;color: rgb(160, 160, 160);"></i>
+            </a>
+        </div>
+        <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+            <div class="d-flex justify-content-center">
+                <div class="spinner-border text-light " style="width: 5rem; height: 5rem;font-size: 32px;"
+                    role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade show" id="loginModal" data-bs-backdrop='static' style="display: none;z-index: 1900;"
+        aria-modal="true" role="dialog">
+        <div class="modal-dialog modal-dialog-centered bg-transparent ">
+            <div class="modal-content">
+                <div class="modal-body text-white" style="background-color: #1b1b1d !important;">
+                    <div class="conPad m-auto" style="display: block;">
+                        <div class="text-center">
+                            <!-- <img src="titlelogo.png" style="margin-top: -20px;padding-bottom: 40px;width: 50%; height: 50%;"> -->
+                            <div class="justify-content-center align-items-center pb-3" id="logHeader"
+                                style="display: block;">
+                                <img src="titlelogo.png" class="titleLogoMobile" alt="">
+                            </div>
+                            <!-- <h1 style="font-weight: bold;color: white">Log In</h1> -->
+                            <label style="padding-bottom: 30px;color: #7F7F7F">Welcome! Please log in to
+                                access your account.</label>
+                        </div>
+                        <form class="user" onsubmit='return false'>
+                            <div class="mb-3">
+                                <label style="padding-bottom: 10px;color: white">Email Address</label>
+
+                                <!-- email -->
+                                <input class="form-control form-control text-white" type="email"
+                                    style="height: 50px;background-color: #090909;border:none"
+                                    placeholder="Enter your email" id="un" required>
+                            </div>
+                            <div class="mb-3">
+                                <label style="padding-bottom: 10px;color: white">Password</label>
+
+                                <!-- password -->
+                                <input class="form-control form-control text-white" type="password"
+                                    style="height: 50px;background-color: #090909;border:none"
+                                    placeholder="Enter your password" id="pass" required>
+                            </div>
+                            <div class="text-left" style="padding-bottom: 20px;">
+                                <a href="forgot.html" style="color: #7F7F7F">Forgot Password?</a>
+                            </div>
+
+
+                            <!-- button login -->
+                            <button class="btn btn-primary d-block w-100" type="submit"
+                                style="font-size: 18px;background-color: #0C6EDC;" id="loginbtn">Login</button>
+
+                            <hr>
+                        </form>
+
+                        <div class="text-center">
+                            <span style="color: #7F7F7F">Don't have an account?</span>
+                            <br>
+                            <a style="color: #7F7F7F" href="register.html">Sign up!</a>
+                            <br>
+                            <!-- <div class="mt-4">
+                            <a style="color: #7F7F7F;text-decoration: none;" href="about-us.html">CCS
+                                DEVS Batch 2023</a>
+                        </div> -->
+
+                        </div>
+
+                    </div>
+                    <div class="tempcon w-100" style="display: none; height: 500px;">
+                        <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+                            <div class="d-flex justify-content-center">
+                                <div class="spinner-border text-light "
+                                    style="width: 5rem; height: 5rem;font-size: 32px;" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <!-- <img src="./image/intro.gif" alt=""> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="position-fixed top-0 start-50 translate-middle-x" style="z-index: 2000 !important">
+        <div id="toast" class="toast px-1 py-2  " class="toast hide" role="alert" aria-live="assertive"
+            aria-atomic="true" data-bs-delay="5000" data-bs-autohide="true"
+            style="background-color: #202020;border-radius: 16px;">
+            <div class="toast-header bg-transparent text-white m-1  "
+                style="width: auto !important; border-bottom: 0.5px solid rgb(138, 138, 138) !important;">
+                <svg class="bd-placeholder-img rounded me-2" width="20" height="20">
+                    <rect id="tsttype" width="100%" height="100%" fill="#007aff"></rect>
+                </svg>
+                <strong class="me-auto text-white" id="tsttitle">title</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+            <div class="toast-body text-white m-1  " id="tstbody"
+                style="padding: 4px !important;width: auto !important;text-wrap: wrap;white-space: normal;">
+                body
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+    integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/sharer.js@latest/sharer.min.js"></script>
+<script>
+    let un = document.getElementById("un");
+    let pass = document.getElementById("pass");
+
+    function manageToast(id, type, tl, body) {
+        let tsttype = document.getElementById("tsttype");
+        let tsttitle = document.getElementById("tsttitle");
+        let tstbody = document.getElementById("tstbody");
+
+        let myAlert = document.getElementById(id);//select id of toast
+        let bsAlert = new bootstrap.Toast(myAlert);//inizialize it
+
+        if (type) {
+            tsttype.setAttribute("fill", "#198754");
+        } else {
+            tsttype.setAttribute("fill", "#dc3545");
+        }
+
+        tsttitle.innerHTML = tl;
+        tstbody.innerHTML = body;
+
+        bsAlert.show();//show it
+        setTimeout(() => {
+            localStorage.removeItem("tst");
+        }, 2000);
+    }
+
+
+    window.addEventListener("storage", (event) => {
+        if (localStorage.getItem("tst")) {
+            let getToast = JSON.parse(localStorage.getItem("tst"));
+            console.log("upd test", getToast);
+            if (getToast.hasOwnProperty("type")) {
+                manageToast("toast", getToast.type, getToast.tl, getToast.body);
+                localStorage.removeItem("tst");
+                setTimeout(() => {
+                    localStorage.removeItem("tst");
+                }, 3000);
+            }
+        }
+
+    });
+
+
+</script>
+<script type="module">
+    import * as user from "./main/db/data.js";
+    import * as module from "./main/controller.js";
+    const loginModal = new bootstrap.Modal(document.getElementById('loginModal'))
+    let url_string = window.location;
+    let url = new URL(url_string);
+    // let title = url.searchParams.get("title");
+    // let img = url.searchParams.get("img");
+    let id = url.searchParams.get("id");
+    let tempconModal = document.querySelector('.tempconModal');
+    let vidModal = document.getElementById('vidModal');
+    let vidcon = document.getElementById("vidcon");
+
+    let playCt;
+    let checkUser = () => {
+        playCt = setInterval(async () => {
+            console.log("check user")
+            let getData = JSON.parse(sessionStorage.getItem("udt"));
+            if (getData) {
+                let toast = {
+                    type: true,
+                    tl: "Login Succesfully",
+                    body: "Please wait..."
+                }
+                localStorage.setItem("tst", JSON.stringify(toast));
+                await module.DisplayVidHome(id);
+                // vidcon.style.display = "flex";
+                tempconModal.style.display = "none";
+                vidcon.style.display = "flex";
+                vidModal.style.display = "block";
+                if (vidcon && window.screen.availWidth <= 1440) {
+                    vidcon.classList.value = "d-flex flex-column  h-100 w-100 bg-black";
+                } else if (vidcon) {
+                    vidcon.classList.value = "d-flex flex-row  h-100 w-100 bg-black";
+                }
+                loginModal.hide();
+                clearInterval(playCt)
+                setTimeout(() => {
+                    localStorage.removeItem("tst");
+                }, 1000);
+            }
+        }, 500);
+    }
+
+    async function login() {
+        let conPad = document.querySelector(".conPad");
+        let tempcon = document.querySelector(".tempcon");
+
+
+        conPad.style.display = "none";
+        tempcon.style.display = "flex";
+
+        let loadST = false;
+
+        if (un.checkValidity() && pass.checkValidity()) {
+            let logst = setInterval(() => {
+                if (localStorage.getItem("tst")) {
+                    let getToast = JSON.parse(localStorage.getItem("tst"));
+                    console.log("upd test", getToast);
+                    if (getToast.hasOwnProperty("type")) {
+                        manageToast("toast", getToast.type, getToast.tl, getToast.body);
+                        localStorage.removeItem("tst");
+                    }
+                    console.log("checking toast status")
+                    clearInterval(logst);
+                }
+            }, 300);
+            localStorage.setItem("toggleBack", true);
+            //handler
+            await user.loginShareModal(un.value, pass.value);
+            // window.history.pushState(null, "", "/");
+            // window.history.replaceState(null, "", "/");
+        } else {
+            console.log("test: ", un.checkValidity(), " - ", pass.checkValidity());
+            if (!un.checkValidity() && !pass.checkValidity()) {
+                manageToast("toast", false, "Email and Password", "Please Input your Email and Password.");
+            } else
+                if (!un.checkValidity()) {
+                    manageToast("toast", false, "Email", "Please Input your Email.");
+                } else
+                    if (!pass.checkValidity()) {
+                        manageToast("toast", false, "Password", "Please Input your Password.");
+                    }
+
+        }
+
+        if (!(sessionStorage.getItem("udt"))) {
+            setTimeout(() => {
+                conPad.style.display = "block";
+                tempcon.style.display = "none";
+            }, 3000);
+        } else {
+            await module.DisplayVidHome(id);
+            loginModal.hide();
+            tempconModal.style.display = "none";
+            vidcon.style.display = "flex";
+            vidModal.style.display = "block";
+            if (vidcon && window.screen.availWidth <= 1440) {
+                vidcon.classList.value = "d-flex flex-column  h-100 w-100 bg-black";
+            } else if (vidcon) {
+                vidcon.classList.value = "d-flex flex-row  h-100 w-100 bg-black";
+            }
+        }
+
+    }
+
+    window.addEventListener("storage", async (event) => {
+        if (sessionStorage.getItem("udt")) {
+            await module.DisplayVidHome(id);
+            loginModal.hide();
+            tempconModal.style.display = "none";
+            vidcon.style.display = "flex";
+            vidModal.style.display = "block";
+            if (vidcon && window.screen.availWidth <= 1440) {
+                vidcon.classList.value = "d-flex flex-column  h-100 w-100 bg-black";
+            } else if (vidcon) {
+                vidcon.classList.value = "d-flex flex-row  h-100 w-100 bg-black";
+            }
+        }
+
+    });
+
+    window.onload = async () => {
+
+
+        document.getElementById("loginbtn").addEventListener("click", () => login());
+
+
+        vidModal.style.display = "none";
+        tempconModal.style.display = "flex";
+
+        let getData = JSON.parse(sessionStorage.getItem("udt"));
+        if (getData) {
+            await module.DisplayVidHome(id);
+            // vidcon.style.display = "flex";
+            tempconModal.style.display = "none";
+            vidcon.style.display = "flex";
+            vidModal.style.display = "block";
+            loginModal.hide();
+            if (vidcon && window.screen.availWidth <= 1440) {
+                vidcon.classList.value = "d-flex flex-column  h-100 w-100 bg-black";
+            } else if (vidcon) {
+                vidcon.classList.value = "d-flex flex-row  h-100 w-100 bg-black";
+            }
+        } else {
+            checkUser();
+            loginModal.show();
+        }
+
+
+        // let meta = document.createElement('meta');
+        // meta.setAttribute('property', 'og:image');
+        // meta.setAttribute('content', img);
+
+        // let meta2 = document.createElement('meta');
+        // meta2.setAttribute('property', 'og:title');
+        // meta2.setAttribute('content', title);
+
+        // document.getElementsByTagName('head')[0].appendChild(meta);
+        // document.getElementsByTagName('head')[0].appendChild(meta2);
+
+        // let sharedFB = document.getElementById("sharedFB");
+        // sharedFB.setAttribute("data-share", "facebook");
+
+        // let refLink = window.location.origin + "/share?id=" + id;
+        // sharedFB.setAttribute("data-url", refLink);
+
+        // sharedFB.setAttribute("data-title", title);
+
+        // document.getElementById("sharedFB").addEventListener("click", () => {
+        //     // navigator.clipboard.writeText(window.location.href + "&redirect=true");
+        //     navigator.clipboard.writeText(window.location.origin + "/share.html?id=" + id);
+
+        // })
+    }
+
+    window.onresize = async () => {
+        let getData = JSON.parse(sessionStorage.getItem("udt"));
+        if (getData) {
+            let vidcon = document.getElementById('vidcon');
+            await module.DisplayVidHome(id);
+            loginModal.hide();
+            tempconModal.style.display = "none";
+            vidcon.style.display = "flex";
+            vidModal.style.display = "block";
+            if (vidcon && window.screen.availWidth <= 1440) {
+                vidcon.classList.value = "d-flex flex-column  h-100 w-100 bg-black";
+            } else if (vidcon) {
+                vidcon.classList.value = "d-flex flex-row  h-100 w-100 bg-black";
+            }
+        }
+
+    }
+
+
+
+
+</script>
+
+</html>

@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+    <title>DYCI LEARNED</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    /* font */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    label,
+    a,
+    input,
+    button,
+    div {
+        font-family: "Roboto", sans-serif !important;
+    }
+
+    html,
+    body {
+        height: 100vh;
+        margin: 0;
+        background-color: #0a0a0a !important;
+        /* background-color: #1b1b1d !important; */
+        /* background-color: #2c2c2e !important; */
+        /* background-color: #212529e0; */
+        /* background-color: #212529; */
+    }
+
+    #mainCon {
+        width: 50%;
+    }
+
+    .pfp {
+        height: 200px;
+        width: 200px;
+        border-radius: 200px;
+    }
+
+    .pointer {
+        cursor: pointer;
+    }
+
+    .card-tlt {
+        color: white;
+        font-weight: 700;
+
+        max-height: 100px;
+        width: 236px;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+
+
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 24px;
+
+    }
+
+    .card-text1 {
+        color: white;
+        font-weight: 700;
+
+        max-height: 100px;
+        width: 100%;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+
+
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 21px;
+
+    }
+
+    .card-text2 {
+        color: rgb(224, 224, 224);
+        font-weight: 500;
+
+        max-height: 100px;
+        width: 236px;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+
+
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 17px;
+
+    }
+
+    .inputBox {
+        width: 50%;
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+        background-color: transparent;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        background-color: #000000e8;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: #454545;
+        border-radius: 20px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #272727;
+    }
+
+    input:disabled {
+        background-color: rgb(51, 51, 51) !important;
+        color: #c9c9c9 !important;
+    }
+
+    input {
+        background-color: rgb(24, 27, 27) !important;
+        color: #ffffff !important;
+    }
+
+    @media only screen and (max-width: 1024px) {
+        #mainCon {
+            width: 80%;
+        }
+
+        .inputBox {
+            width: 60%;
+        }
+
+        .pfp {
+            height: 150px;
+            width: 150px;
+            border-radius: 150px;
+        }
+    }
+
+    @media only screen and (max-width: 800px) {
+        #mainCon {
+            width: 80%;
+        }
+
+        .inputBox {
+            width: 70%;
+        }
+
+        .pfp {
+            height: 100px;
+            width: 100px;
+            border-radius: 100px;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+            background-color: transparent;
+            width: 0px;
+        }
+    }
+
+    @media only screen and (max-width: 600px) {
+        #mainCon {
+            width: 90%;
+        }
+
+        .inputBox {
+            width: 80%;
+        }
+
+        .pfp {
+            height: 100px;
+            width: 100px;
+            border-radius: 100px;
+        }
+    }
+</style>
+
+<body>
+    <div class="h-100 w-100 d-flex justify-content-center">
+        <div class="h-100" id="mainCon" style="padding-top: 50px;margin-bottom: 50px;">
+            <div class="w-100 h-auto  d-flex flex-column align-items-center"
+                style="background-color: #1b1b1d !important;border-radius: 16px;padding-bottom: 10px;margin-bottom: 50px;">
+                <div id="userCon" class="w-100 h-auto flex-column align-items-center" style="display: none;">
+                    <div class="pt-4 ">
+                        <input id="newImg" class="d-none " type="file" />
+                        <img id="pfpmn" src="../image/pfp_default.png" class="pfp pointer" alt=""
+                            style="object-fit: cover;" onclick="document.getElementById('newImg').click();">
+                    </div>
+                    <h4 class="card-text1 text-center pt-3" id="usrNm"> Name</h4>
+                    <h4 class="card-text2 text-center pt-1" id="userLrn"> LRN</h4>
+                    <div class="inputBox d-flex justify-content-start pt-4">
+                        <h3 class="card-tlt">Personal Info</h3>
+                    </div>
+                    <div class="inputBox my-3">
+                        <label class="form-label text-white">Learner Reference Number</label>
+                        <input type="text" class="form-control bg-dark text-white" id="lrn" disabled>
+                    </div>
+                    <div class="inputBox my-3">
+                        <label class="form-label text-white">First Name</label>
+                        <input type="text" class="form-control bg-dark text-white" id="fn" required>
+                    </div>
+                    <div class="inputBox my-3">
+                        <label class="form-label text-white">Middle name</label>
+                        <input type="text" class="form-control bg-dark text-white" id="mn">
+                    </div>
+                    <div class="inputBox my-3">
+                        <label class="form-label text-white">Last Name</label>
+                        <input type="text" class="form-control bg-dark text-white" id="ln" required>
+                    </div>
+                    <div class="inputBox my-3">
+                        <label class="form-label text-white">Suffix Name</label>
+                        <input type="text" class="form-control bg-dark text-white" id="sn">
+                    </div>
+                    <div class="inputBox my-3">
+                        <div class="d-flex justify-content-between">
+                            <div style="width: 47.5%;">
+                                <label class="form-label text-white">Grade</label>
+                                <input type="text" class="form-control bg-dark text-white" id="gr" disabled>
+                            </div>
+                            <div style="width: 47.5%;">
+                                <label class="form-label text-white">Section</label>
+                                <input type="text" class="form-control bg-dark text-white" id="sec" disabled>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="inputBox my-3">
+                        <label class="form-label text-white">Adviser</label>
+                        <input type="text" class="form-control bg-dark text-white" id="adr" disabled>
+                    </div>
+                    <div class="inputBox my-3">
+                        <label class="form-label text-white">Sex</label>
+                        <input type="text" class="form-control bg-dark text-white" id="sex" disabled>
+                    </div>
+                    <div class="d-flex justify-content-center pb-4 pt-2">
+                        <button type="button" class="btn btn-primary btn-lg" id="UpdateProfileBtn">Save</button>
+                    </div>
+                    <div class="inputBox d-flex justify-content-start pt-4">
+                        <h3 class="card-tlt">Change Password</h3>
+                    </div>
+                    <div class="inputBox my-3">
+                        <label class="form-label text-white">New Password</label>
+                        <input type="text" class="form-control bg-dark text-white" id="np1" required>
+                    </div>
+                    <div class="inputBox my-3">
+                        <label class="form-label text-white">Confirm Password</label>
+                        <input type="text" class="form-control bg-dark text-white" id="np2" required>
+                    </div>
+
+                    <div class="d-flex justify-content-center pb-4 pt-2">
+                        <button type="button" class="btn btn-primary btn-lg" id="UpdatePassBtn">Change
+                            Password</button>
+                    </div>
+                </div>
+                <div id="tempCon" class="w-100 flex-column align-items-center" style="display: flex;height: 100vh;">
+                    <div class="d-flex justify-content-center align-items-center h-100 ">
+                        <div class="spinner-border text-light " style="width: 5rem; height: 5rem;font-size: 32px;"
+                            role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="position-fixed top-0 start-50 translate-middle-x" style="z-index: 2000 !important">
+        <div id="toast" class="toast px-1 py-2  " class="toast hide" role="alert" aria-live="assertive"
+            aria-atomic="true" data-bs-autohide="false" style="background-color: #202020;border-radius: 16px;">
+            <div class="toast-header bg-transparent text-white m-1  "
+                style="width: auto !important; border-bottom: 0.5px solid rgb(138, 138, 138) !important;">
+                <svg class="bd-placeholder-img rounded me-2" width="20" height="20">
+                    <rect id="tsttype" width="100%" height="100%" fill="#007aff"></rect>
+                </svg>
+                <strong class="me-auto text-white" id="tsttitle">title</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+            <div class="toast-body text-white m-1  " id="tstbody"
+                style="padding: 4px !important;width: auto !important;text-wrap: wrap;white-space: normal;">
+                body
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+    integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+    crossorigin="anonymous"></script>
+<script>
+    function manageToast(id, type, tl, body) {
+        let tsttype = document.getElementById("tsttype");
+        let tsttitle = document.getElementById("tsttitle");
+        let tstbody = document.getElementById("tstbody");
+
+        let myAlert = document.getElementById(id);//select id of toast
+        let bsAlert = new bootstrap.Toast(myAlert);//inizialize it
+
+        if (type == "update") {
+            tsttype.setAttribute("fill", "#ffc107");
+        } else
+            if (type) {
+                tsttype.setAttribute("fill", "#198754");
+            } else {
+                tsttype.setAttribute("fill", "#dc3545");
+            }
+
+        tsttitle.innerHTML = tl;
+        tstbody.innerHTML = body;
+
+        bsAlert.show();//show it
+    }
+
+    function closeToast(id) {
+        let myAlert = document.getElementById(id);//select id of toast
+        let bsAlert = new bootstrap.Toast(myAlert);//inizialize it
+        bsAlert.hide();//show it
+    }
+    window.addEventListener("storage", (event) => {
+        let getpfp = false;
+        if (sessionStorage.getItem("pfp")) {
+            getpfp = sessionStorage.getItem("pfp")
+        }
+        // console.log("profile listener");
+        let pfpmn = document.getElementById("pfpmn");
+
+        if (pfpmn && getpfp.length > 0) {
+            pfpmn.src = getpfp;
+        }
+
+        if (sessionStorage.getItem("udt")) {
+            let getData = JSON.parse(sessionStorage.getItem("udt"));
+            // console.log("userProfile: ", getData);
+            if (getData) {
+                let lrn = document.getElementById("lrn");
+                let fn = document.getElementById("fn");
+                let mn = document.getElementById("mn");
+                let ln = document.getElementById("ln");
+                let sn = document.getElementById("sn");
+                let gr = document.getElementById("gr");
+                let sec = document.getElementById("sec");
+                let adr = document.getElementById("adr");
+                let sex = document.getElementById("sex");
+                let pfpmn = document.getElementById("pfpmn");
+                let usrNm = document.getElementById("usrNm");
+                let userLrn = document.getElementById("userLrn");
+
+
+                if (lrn) {
+                    lrn.value = getData.LRN;
+                    fn.value = getData.first_Name;
+                    mn.value = getData.middle_Name;
+                    ln.value = getData.last_Name;
+                    if(getData?.suffix){
+                        sn.value = getData?.suffix;
+                    }else{
+                        sn.value = "";
+                    }
+                    gr.value = getData.grade_level;
+                    sec.value = getData.section;
+                    adr.value = getData.adviser;
+                    if(getData?.sex){
+                        sex.value = getData?.sex;
+                    }else{
+                        sex.value = "";
+                    }
+
+                    if (getData.hasOwnProperty("photo_url")) {
+                        pfpmn.src = getData.photo_url;
+                    }
+
+                    let fullName = "";
+                    if (getData.first_Name?.length > 0) {
+                        fullName += getData.first_Name;
+                    }
+                    if (getData.middle_Name?.length > 0) {
+                        fullName += " " + getData.middle_Name;
+                    }
+                    if (getData.last_Name?.length > 0) {
+                        fullName += " " + getData.last_Name;
+                    }
+                    if (getData.suffix?.length > 0) {
+                        fullName += " " + getData.suffix;
+                    }
+                    usrNm.innerText = fullName;
+                    userLrn.innerText = getData.LRN;
+                }
+
+            }
+        }
+
+        if (localStorage.getItem("tst")) {
+            let getToast = JSON.parse(localStorage.getItem("tst"));
+            // console.log("upd test", getToast);
+            if (getToast.hasOwnProperty("type")) {
+                manageToast("toast", getToast.type, getToast.tl, getToast.body);
+                setTimeout(() => {
+                    localStorage.removeItem("tst");
+                }, 1000);
+            }
+        }
+
+    });
+
+</script>
+<script type="module">
+    import * as module from "../controller.js";
+
+    let fn = document.getElementById("fn");
+    let mn = document.getElementById("mn");
+    let ln = document.getElementById("ln");
+    let sn = document.getElementById("sn");
+    let src;
+    let np1 = document.getElementById("np1");
+    let np2 = document.getElementById("np2");
+
+    let imgstatus = false;
+
+    function validateImage() {
+        var fileName = document.getElementById("newImg").value;
+        var idxDot = fileName.lastIndexOf(".") + 1;
+        var extFile = fileName.substr(idxDot, fileName.length).toLowerCase();
+        if (extFile == "jpg" || extFile == "jpeg" || extFile == "png") {
+            let file = document.getElementById("newImg");
+            if (file.files[0].size > 2048000) {
+                manageToast("toast", false, "The Image must be 2MB below.");
+                file.value = "";
+            } else {
+                return true;
+            }
+        } else {
+            manageToast("toast", false, "Image Upload Failed", "Only jpg, jpeg, and png files are allowed!");
+            return false;
+        }
+    }
+    function loadImage() {
+        if (validateImage()) {
+            let file = document.getElementById("newImg");
+            let image = document.getElementById("pfpmn");
+            image.src = URL.createObjectURL(file.files[0]);
+            src = file.files[0];
+            imgstatus = true;
+        } else {
+            return false;
+        }
+
+    };
+    document.getElementById("newImg").addEventListener("change", () => loadImage());
+
+    async function UpdateProfile() {
+        let data = {
+            fn: fn.value,
+            mn: mn.value,
+            ln: ln.value,
+            sn: sn.value,
+        }
+        if (imgstatus) {
+            data.src = src;
+        }
+
+        // let userCon = document.getElementById("userCon");
+        // let tempCon = document.getElementById("tempCon");
+        // tempCon.style.display = "flex";
+        // userCon.style.display = "none";
+        if (fn.checkValidity() && ln.checkValidity()) {
+            manageToast("toast", "update", "Updating User Info", "Please wait...");
+            await module.UpdateProfile(data);
+        } else {
+            manageToast("toast", false, "First and Last Name are required", "Please input a valid value to First and Last Name.");
+        }
+        // tempCon.style.display = "none";
+        // userCon.style.display = "flex";
+        imgstatus = false;
+    }
+
+
+    async function UpdatePass() {
+        if (np1.checkValidity() && np2.checkValidity()) {
+            if (np1.value != np2.value) {
+                manageToast("toast", false, "Passwords do not Match.", "Please match both Passwords.");
+                return;
+            }
+            let data = {
+                np: np1.value,
+                cp: np2.value,
+            }
+            // let userCon = document.getElementById("userCon");
+            // let tempCon = document.getElementById("tempCon");
+            // tempCon.style.display = "flex";
+            // userCon.style.display = "none";
+            manageToast("toast", "update", "Updating Password", "Please wait...");
+            await module.UpdatePass(data);
+            // tempCon.style.display = "none";
+            // userCon.style.display = "flex";
+            let detectToast = setInterval(() => {
+                if (localStorage.getItem("tst")) {
+                    let getToast = JSON.parse(localStorage.getItem("tst"));
+                    // console.log("upd test", getToast);
+                    if (getToast.hasOwnProperty("type")) {
+                        manageToast("toast", getToast.type, getToast.tl, getToast.body);
+                        localStorage.removeItem("tst");
+                        clearInterval(detectToast);
+                    }
+                }
+            }, 500);
+        } else {
+            manageToast("toast", false, "Setting Password Failed", "Please enter a valid value to Password Fields.");
+
+        }
+
+    }
+
+    window.addEventListener("load", async () => {
+        let userCon = document.getElementById("userCon");
+        let tempCon = document.getElementById("tempCon");
+        await module.getUserProfileData();
+        localStorage.setItem("dir", "profile");
+        await module.checkuserValidity();
+
+        // console.log("check load")
+        setTimeout(() => {
+            tempCon.style.display = "none";
+            userCon.style.display = "flex";
+        }, 300);
+
+        document.getElementById("UpdateProfileBtn").addEventListener("click", () => UpdateProfile())
+        document.getElementById("UpdatePassBtn").addEventListener("click", () => UpdatePass())
+
+    });
+
+</script>
+
+</html>

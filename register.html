@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0">
+    <title>LEARNED</title>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Albert+Sans&amp;display=swap">
+    <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="assets/css/untitled.css">
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    /* font */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    label,
+    a,
+    input,
+    button,
+    div {
+        font-family: "Roboto", sans-serif !important;
+    }
+    a:hover {
+        font-weight: bold !important;
+        color: white !important;
+    }
+
+    button:hover {
+        background-color: #0A60BE !important;
+    }
+
+    input[type="file"]::file-selector-button {
+        border-radius: 4px;
+        padding: 0 16px;
+        height: 50px;
+        cursor: pointer;
+        background-color: #191919;
+        border: 1px solid rgba(0, 0, 0, 0.16);
+        box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.05);
+        margin-right: 16px;
+        transition: background-color 200ms;
+    }
+
+    /* width */
+    ::-webkit-scrollbar {
+        width: 10px;
+        background-color: transparent;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        background-color: #000000e8;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: #454545;
+        border-radius: 20px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #272727;
+    }
+
+    /* file upload button hover state */
+    input[type="file"]::file-selector-button:hover {
+        background-color: #f3f4f6;
+    }
+
+    /* file upload button active state */
+    input[type="file"]::file-selector-button:active {
+        background-color: #e5e7eb;
+    }
+</style>
+
+<body style="background-color:#0a0a0a">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-9 col-lg-12 col-xl-10" style="margin-top: 50px">
+                <div class="card shadow-lg o-hidden border-0 my-5">
+                    <div class="card-body p-0">
+                        <div class="row">
+
+                            <div class="col-lg-6 d-none d-lg-flex">
+                                <div class="flex-grow-1 bg-login-image d-flex justify-content-center align-items-center"
+                                    style="background-image: url(&quot;bg.png&quot;);margin-right: -24px;">
+                                    <img src="titlelogoB.png" style="max-width: 80%; max-height: 80%;" alt="">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6" style="background-color:#262626;">
+                                <div class="p-5">
+                                    <div class="text-center">
+                                        <!-- <img src="titlelogo.png" style="margin-top: -20px;padding-bottom: 40px;width: 50%; height: 50%;"> -->
+                                        <h1 style="font-weight: bold;color: white">Create an Account</h1>
+                                        <label style="padding-bottom: 30px;color: #7F7F7F">Welcome! Please enter your
+                                            details.</label>
+                                    </div>
+                                    <form class="user">
+                                        <div class="mb-3">
+                                            <label style="padding-bottom: 10px;color: white">Learner Reference
+                                                Number<span style="color:red;font-weight: bold;"> *</span></label>
+
+                                            <!-- lrn -->
+                                            <input class="form-control form-control" id="LRN" type="text"
+                                                style="height: 50px;background-color: #090909;border:none"
+                                                placeholder="Enter your LRN">
+                                            <span id="LRN_message"></span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label style="padding-bottom: 10px;color: white">First Name<span
+                                                    style="color:red;font-weight: bold;"> *</span></label>
+
+                                            <!-- fname -->
+                                            <input class="form-control form-control" id="first_Name" type="text"
+                                                style="height: 50px;background-color: #090909;border:none"
+                                                placeholder="Enter your first name">
+                                            <span id="first_Name_message"></span>
+
+                                        </div>
+                                        <div class="mb-3">
+                                            <label style="padding-bottom: 10px;color: white">Middle Name</label>
+
+                                            <!-- mname -->
+                                            <input class="form-control form-control" id="middle_Name" type="text"
+                                                style="height: 50px;background-color: #090909;border:none"
+                                                placeholder="Enter your middle name">
+                                            <span id="middle_Name_message"></span>
+
+                                        </div>
+                                        <div class="mb-3">
+                                            <label style="padding-bottom: 10px;color: white">Last Name<span
+                                                    style="color:red;font-weight: bold;"> *</span></label>
+
+                                            <!-- lname -->
+                                            <input class="form-control form-control" id="last_Name" type="text"
+                                                style="height: 50px;background-color: #090909;border:none"
+                                                placeholder="Enter your last name">
+                                            <span id="last_Name_message"></span>
+
+                                        </div>
+                                        <div class="mb-3">
+                                            <label style="padding-bottom: 10px;color: white">Grade Level<span
+                                                    style="color:red;font-weight: bold;"> *</span></label>
+
+                                            <!-- grade -->
+                                            <select class="form-select" id="grade"
+                                                style="height: 50px;background-color: #090909;border:none;">
+                                                <option value="" hidden selected>Select your grade level</option>
+                                                <option value="Grade 7">Grade 7</option>
+                                                <option value="Grade 8">Grade 8</option>
+                                                <option value="Grade 9">Grade 9</option>
+                                                <option value="Grade 10">Grade 10</option>
+                                                <option value="Grade 11">Grade 11</option>
+                                                <option value="Grade 12">Grade 12</option>
+                                            </select>
+                                            <span id="grade_message"></span>
+
+                                        </div>
+                                        <div class="mb-3">
+                                            <label style="padding-bottom: 10px;color: white">Section<span
+                                                    style="color:red;font-weight: bold;"> *</span></label>
+
+                                            <!-- section -->
+                                            <select class="form-select" id="section"
+                                                style="height: 50px;background-color: #090909;border:none;">
+                                                <option value="" hidden selected>Select your grade level first</option>
+
+                                            </select>
+                                            <span id="section_message"></span>
+
+                                        </div>
+                                        <div class="mb-3">
+                                            <label style="padding-bottom: 10px;color: white">Adviser<span
+                                                    style="color:red;font-weight: bold;"> *</span></label>
+                                            <input class="form-control form-control" id="adviser" type="text"
+                                                style="height: 50px;background-color: #090909;border:none"
+                                                placeholder="Enter your adviser">
+                                            <span id="adviser_message"></span>
+
+                                        </div>
+
+                                        <div class="mb-3" style="padding-bottom: 20px;">
+                                            <label style="padding-bottom: 10px;color: white">Sex<span
+                                                    style="color:red;font-weight: bold;"> *</span></label>
+
+                                            <!-- sex -->
+                                            <select class="form-select" id="sex"
+                                                style="height: 50px;background-color: #090909;border:none;">
+                                                <option value="" hidden selected>Select your sex</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                            </select>
+                                            <span id="sex_message"></span>
+
+                                        </div>
+
+                                        <!-- button next -->
+                                        <button class="btn btn-primary d-block w-100" type="button"
+                                            style="font-size: 18px;background-color: #0C6EDC;" id="next">Next</button>
+
+                                        <hr>
+                                    </form>
+
+                                    <div class="text-center">
+                                        <span style="color: #7F7F7F">Already have an account?</span>
+                                        <a style="color: #7F7F7F" href="index.html">Log in!</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/bs-init.js"></script>
+    <script src="assets/js/theme.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js"
+        integrity="sha512-STof4xm1wgkfm7heWqFJVn58Hm3EtS31XFaagaa8VMReCXAkQnJZ+jEy8PCC/iT18dFy95WcExNHFTqLyp72eQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        var currentGrade = $('#grade').val();
+        if (currentGrade == '') {
+            $('#grade').css('color', '#858796');
+        } else {
+            $('#grade').css('color', 'white');
+        }
+
+        $('#grade').change(function () {
+            currentGrade = $('#grade').val();
+            if (currentGrade == '') {
+                $('#grade').css('color', '#858796');
+            } else {
+                $('#grade').css('color', 'white');
+            }
+        });
+
+        var currentSec = $('#section').val();
+        if (currentSec == '') {
+            $('#section').css('color', '#858796');
+        } else {
+            $('#section').css('color', 'white');
+        }
+
+        $('#section').change(function () {
+            currentSec = $('#section').val();
+            if (currentSec == '') {
+                $('#section').css('color', '#858796');
+            } else {
+                $('#section').css('color', 'white');
+            }
+        });
+
+        var currentSex = $('#sex').val();
+        if (currentSex == '') {
+            $('#sex').css('color', '#858796');
+        } else {
+            $('#sex').css('color', 'white');
+        }
+
+        $('#sex').change(function () {
+            currentSex = $('#sex').val();
+            if (currentSex == '') {
+                $('#sex').css('color', '#858796');
+            } else {
+                $('#sex').css('color', 'white');
+            }
+        });
+    </script>
+
+    <script type="module">
+        import { Form } from './Form.js';
+        import { clearErrors, setErrors } from "./FieldController.js";
+        import { GetByLRN, GetAcademic } from "./log_in_reg_data.js";
+        import { modal, spinner } from './Modal.js';
+        const myModal = modal();
+
+        const grade = document.getElementById('grade');
+        const section = document.getElementById('section');
+        const registration_details = JSON.parse(sessionStorage.getItem('registration_details') || '{}');
+
+        const generateSectionOptions = (options) => {
+            const fragment = document.createDocumentFragment();
+            section.innerHTML = "";
+            const placeHolder = document.createElement("option");
+            placeHolder.value = "";
+            placeHolder.selected = true;
+            placeHolder.hidden = true;
+            placeHolder.innerHTML = "Select your section";
+            section.append(placeHolder);
+
+            for (const o of options) {
+                const option = document.createElement("option");
+                option.value = o;
+                option.innerHTML = o;
+
+                fragment.append(option);
+                section.append(option);
+            };
+            return fragment;
+        };
+        const getSections = async () => {
+            const sections = await GetAcademic();
+            const event = new Event('change', {
+                bubbles: true,  // Make it bubble
+                cancelable: true // Make it cancelable
+            });
+            grade.addEventListener("change", (e) => {
+                const value = e?.target?.value ?? e?.value;
+                generateSectionOptions(sections[value] ?? [])
+                // console.log(e?.target?.value ?? e?.value);
+
+            });
+
+            grade.dispatchEvent(event);
+            if (registration_details?.section) {
+                section.value = registration_details?.section;
+            };
+            // myModal.show({ title: "after", content: "after" });
+
+        };
+
+
+        // ========================================== back data
+        const btn = document.getElementById("next");
+
+        const getElm = (id) => {
+            return document.getElementById(id);
+        };
+
+        const setElement = (id) => {
+            return document.getElementById(id);
+        };
+
+        const form = new Form(
+            [
+                ["LRN", {
+                    required: true, validation: {
+                        LRN_taken: async (val) => {
+                            const exists = await GetByLRN(val);
+                            return (exists?.length > 0) ? "LRN already exists!" : false;
+                        }
+                    }
+                }],
+                ["first_Name", { required: true }],
+                ["middle_Name"],
+                ["last_Name", { required: true }],
+                ["sex", { required: true }],
+                ["grade", { required: true }],
+                ["section", { required: true }],
+                ["adviser", { required: true }],
+            ],
+            registration_details,
+            setElement,
+        );
+        getSections();
+
+        btn.addEventListener("click", () => {
+            form.handleSubmit((data) => {
+                clearErrors(form.getFields());
+                sessionStorage.setItem('registration_details', JSON.stringify(data));
+                // window.location.href = "http://localhost:3001/login_register/password.html";
+                window.location = "/password.html";
+
+            }, (errors) => {
+                console.log(errors);
+                setErrors(errors, form.getFields());
+            });
+        });
+    </script>
+</body>
+
+</html>

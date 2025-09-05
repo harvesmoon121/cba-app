@@ -1,0 +1,1592 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+    <title>DYCI LEARNED</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- <link rel="stylesheet" href="stylesheet.css"> -->
+
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    /* font */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    label,
+    a,
+    input,
+    button,
+    div {
+        font-family: "Roboto", sans-serif !important;
+    }
+
+    .iconCon {
+        width: 64px;
+    }
+
+    .sideIcon {
+        font-size: 24px;
+    }
+
+    .sideIconBlt {
+        font-size: 32px;
+        color: white;
+    }
+
+    /* Home Event Card */
+    div.scroll-container {
+        background-color: transparent !important;
+        overflow: auto;
+        white-space: nowrap;
+        width: 95%;
+        height: 264px;
+        scroll-behavior: auto !important;
+    }
+
+    div.scroll-container .card {
+        display: inline-block;
+    }
+
+    .card-img-top {
+        border-radius: 12px 12px 0 0;
+        width: 100% !important;
+        height: 144px !important;
+        padding: 0px !important;
+        background-color: white !important;
+    }
+
+    .card {
+        width: 256px !important;
+        height: auto !important;
+        padding: 0px;
+        margin: 16px 4px;
+        /* background-color: transparent !important; */
+        border-radius: 12px;
+        background-color: #454545;
+    }
+
+    .card:hover {
+        cursor: pointer;
+    }
+
+    .card-body {
+        padding: 8px 12px;
+        height: 85px;
+        width: 256px;
+        justify-content: start;
+        align-items: start;
+        border-radius: 12px;
+        background-color: transparent;
+    }
+
+    .card-text1 {
+        color: white;
+        font-weight: 500;
+
+        max-height: 100px;
+        width: 236px;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 17px;
+    }
+
+    .card-text2 {
+        color: rgb(224, 224, 224);
+        font-weight: 500;
+
+        max-height: 100px;
+        width: 236px;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 14px;
+    }
+
+    /* Home Blt card */
+    div.blt-scroll-container {
+        background-color: transparent !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        white-space: nowrap;
+        width: 80%;
+        height: auto;
+        scroll-behavior: auto !important;
+        background: #454545;
+    }
+
+    div.blt-scroll-container .blt-card {
+        display: inline-block;
+    }
+
+    .blt-card {
+        width: auto !important;
+        height: 120px !important;
+        margin: 4px 0px;
+    }
+
+    .blt-card:hover {
+        cursor: pointer;
+    }
+
+    .blt-card-body {
+        padding: 4px 2px;
+        height: 144px;
+        width: auto;
+        background-color: #454545;
+    }
+
+    .blt-card-text1 {
+        color: white;
+        font-weight: 500;
+
+        max-height: 100px;
+        width: auto;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 17px;
+    }
+
+    .blt-card-text2 {
+        color: #c7c7c7;
+        /* font-weight: 100; */
+
+        max-height: 100px;
+        width: auto;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+        padding: 0;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 14px;
+    }
+
+    .blt-card-text3 {
+        color: white;
+        font-weight: 500;
+
+        max-height: 100px;
+        width: auto;
+        word-wrap: break-word;
+        white-space: normal;
+        margin: 0;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        font-size: 12px;
+    }
+
+    /* Text */
+    .headText {
+        color: white;
+        font-weight: 400;
+    }
+
+    .headTextpointer {
+        color: white;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .gradeText {
+        /* color: #1675e9; */
+        color: #ffd700;
+        font-weight: 700;
+        font-size: 32px;
+        text-shadow: 0px 0px 5px #161616;
+    }
+
+    .gradeTextfooter {
+        color: white;
+        font-weight: 500;
+        font-size: 18px;
+    }
+
+    .txtbar {
+        display: none;
+    }
+
+    /* Home Container */
+    .mCon1 {
+        padding: 12px;
+        border-radius: 24px;
+    }
+
+    .fdCon1 {
+        padding: 12px;
+        border-radius: 24px;
+    }
+
+    .mCon2 {
+        width: 25%;
+    }
+
+    .card img {
+        object-fit: cover;
+    }
+
+    .mtcon {
+        display: none;
+    }
+
+    .tempcon {
+        display: flex;
+        min-height: 100%;
+        height: 100%;
+        /* background: #000; */
+    }
+
+    html,
+    body {
+        height: 100vh;
+        margin: 0;
+        background-color: #0a0a0a !important;
+        /* background-color: #1b1b1d !important; */
+        /* background-color: #2c2c2e !important; */
+        /* background-color: #212529e0; */
+        /* background-color: #212529; */
+    }
+
+    /* width */
+    ::-webkit-scrollbar {
+        width: 10px;
+        background-color: transparent;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        background-color: #000000e8;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: #454545;
+        border-radius: 20px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #272727;
+    }
+
+    .gradeholder {
+        /* background-image: url('../image/grade_holder_new.png');
+        background-position: right;
+        background-repeat: no-repeat;
+        background-size: contain; */
+        /* height: 208px;
+        width: 407px; */
+        height: 187.2px;
+        width: 366.3px;
+        display: inline-block;
+        margin: 4px;
+        cursor: pointer;
+        border: 1px solid #3e3e3e;
+        border-radius: 12px;
+        background-color: #1a1b1f;
+    }
+
+    .gradeholder div div img {
+        height: 150px;
+        width: 150px;
+    }
+
+    .pointer {
+        cursor: pointer;
+    }
+
+    .foldercard {
+        display: inline-block;
+        width: 150px;
+        height: 100px;
+        margin: 8px;
+    }
+
+    .folderbody {
+        flex-direction: column;
+        justify-content: center;
+        height: inherit;
+        width: inherit;
+    }
+
+    .foldername {
+        width: inherit;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        color: white;
+        font-weight: 500;
+        font-size: 18px;
+        padding: 12px 0px 0px 8px;
+        margin: 0;
+        text-align: center;
+    }
+
+    .folList {
+        padding: 12px;
+        text-align: left;
+    }
+
+    .tempcon {
+        z-index: 1000;
+    }
+
+    .searchbarcon {
+        width: 50%;
+    }
+
+    .pathIns {
+        padding: 8px;
+    }
+
+    @media only screen and (max-width: 1280px) {
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        html,
+        body {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .mCon1 {
+            padding: 12px;
+            border-radius: 24px;
+            margin: auto;
+            text-align: center;
+        }
+    }
+
+    @media only screen and (max-width: 1000px) {
+        .gradeholder {
+            height: 165.6px;
+            width: 324.9px;
+            display: inline-flex;
+            margin: 8px;
+        }
+    }
+
+    @media only screen and (max-width: 800px) {
+        .gradeholder {
+            /* height: 145.6px;
+            width: 284.9px; */
+            height: 228px;
+            width: 447px;
+            display: inline-flex;
+            margin: 8px;
+        }
+
+        .mCon1 {
+            padding: 12px;
+            border-radius: 24px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .fdCon1 {
+            padding: 12px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .folList {
+            padding: 4px;
+            text-align: center;
+        }
+
+        .searchbarcon {
+            width: 75%;
+        }
+
+        .foldercard {
+            display: inline-block;
+            width: 100%;
+            height: 60px;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        .folderbody {
+            flex-direction: row;
+            justify-content: center;
+            height: inherit;
+            width: 95%;
+            border-top: 0.5px solid rgb(124, 117, 117);
+            border-bottom: 0.5px solid rgb(124, 117, 117);
+        }
+
+        .foldername {
+            width: calc(100% - 60px);
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            color: white;
+            font-weight: 500;
+            font-size: 18px;
+            padding: 12px 12px 8px 8px;
+            margin: 0;
+            text-align: left;
+        }
+    }
+
+    @media only screen and (max-width: 600px) {
+        .gradeholder {
+            height: 240px;
+            width: 95%;
+            margin: 8px;
+        }
+
+        .mCon1 {
+            padding: 12px;
+            border-radius: 24px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .fdCon1 {
+            padding: 8px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .searchbarcon {
+            width: 90%;
+        }
+    }
+
+    @media only screen and (max-width: 500px) {
+        .gradeholder {
+            height: 200px;
+            width: 95%;
+            margin: 8px;
+        }
+    }
+
+    @media only screen and (max-width: 350px) {
+        .gradeholder {
+            height: 150px;
+            width: 95%;
+            margin: 8px;
+        }
+
+        .mCon1 {
+            padding: 12px;
+            border-radius: 24px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .fdCon1 {
+            padding: 4px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .gradeText {
+            /* color: #336AF6; */
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .gradeTextfooter {
+            color: white;
+            font-weight: 500;
+            font-size: 12px;
+        }
+    }
+</style>
+
+<body class="cnav p-0 m-0">
+    <div class="h-100 w-100">
+        <div class="mtcon h-100 w-100">
+            <div class="h-100 w-100">
+                <!-- module body -->
+                <div class="d-flex justify-content-center h-100 w-100 " id="mBody1">
+                    <!-- gradelvl -->
+                    <div class="h-100 w-100">
+                        <div class=" pt-3 px-3">
+                            <div class="d-inline">
+                                <h4 class="headText d-inline">Module</h4>
+                            </div>
+                            <!-- <div id="HMsrcBtn" class="d-inline text-white float-end pointer">
+                                <i class="bi bi-search d-inline sideIcon pointer pe-2"></i>
+                            </div> -->
+                        </div>
+                        <div class="mCon1 p-3 m-3" id="grHolderCon">
+                            <!-- <div class="gradeholder " id="grHolder">
+                                <div class="position-relative h-100 w-100">
+                                    <div class="position-absolute top-50 start-0 translate-middle-y">
+                                        <p class="gradeText px-3 ">Grade Here</p>
+                                    </div>
+                                    <div class="position-absolute bottom-0 start-0">
+                                        <p class="gradeTextfooter px-3 ">Footer Here</p>
+                                    </div>
+                                    <div class="position-absolute top-50 end-0 translate-middle-y">
+                                        <img src="../image/grade_holder_new.png" alt="">
+                                    </div>
+                                </div>
+                            </div> -->
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="tempcon">
+            <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+                <div class="d-flex justify-content-center">
+                    <div class="spinner-border text-light " style="width: 5rem; height: 5rem;font-size: 32px;"
+                        role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="subjcon">
+            <!-- subj body -->
+            <div class="d-flex justify-content-center h-100 w-100" id="mBody1">
+                <!-- subj list -->
+
+                <div class="h-100 w-100">
+                    <div class="pathIns pt-3">
+                        <!-- <h4 class="headText pt-3 ps-3 pe-1 pointer" style="display: inline-block;"
+                            onclick="handleBack(true, '');">
+                            Module
+                        </h4>
+                        <h4 class="headText px-1" style="display: inline-block;">
+                            >
+                        </h4>
+                        <h4 class="headText px-1" id="grpath" style="display: inline-block;">
+                        </h4> -->
+                    </div>
+                    <div class="fdCon1 w-100 p-0 m-0">
+                        <div class="folList" id="folList">
+                            <!-- <div class="foldercard pointer" id="idhere" onclick="func()">
+                                <div class="d-flex align-items-center folderbody">
+                                    <i class="bi bi-folder2 text-white" style="font-size: 40px;"></i>
+                                    <h4 class="foldername">Subjasdasdasdasda</h4>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+        <div class="filecon">
+            <!-- file body -->
+            <div class="d-flex justify-content-center h-100 w-100" id="mBody1">
+                <!-- file list -->
+
+                <div class="h-100 w-100">
+                    <div class="pathIns pt-3">
+                        <!-- <h4 class="headText pt-3 ps-3 pe-1 pointer" style="display: inline-block;"
+                            onclick="handleBack(true, '');">
+                            Module
+                        </h4>
+                        <h4 class="headText px-1" style="display: inline-block;">
+                            >
+                        </h4>
+                        <h4 class="headText px-1 pointer" id="grpathfile" style="display: inline-block;" value="asd"
+                            onclick="handleBack(false, this.value);">
+                        </h4>
+                        <h4 class="headText px-1" style="display: inline-block;">
+                            >
+                        </h4>
+                        <h4 class="headText px-1" id="flpath" style="display: inline-block;">
+                        </h4> -->
+                    </div>
+                    <div class="fdCon1 w-100 p-0 m-0">
+                        <div class="folList" id="fileList">
+                            <!-- <div class="foldercard pointer" id="idhere" onclick="func()">
+                                <div class="d-flex align-items-center folderbody">
+                                    <i class="bi bi-folder2 text-white" style="font-size: 40px;"></i>
+                                    <h4 class="foldername">Subjasdasdasdasda</h4>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+        <div class="searchcon">
+            <!-- search body -->
+            <div class="h-100 w-100">
+                <div>
+                    <div class="pathIns pt-3">
+                        <h4 id="srcBackBtn" class="headText px-1 pointer" style="display: inline-block;">
+                            Module
+                        </h4>
+                        <h4 class="headText px-1" style="display: inline-block;">
+                            >
+                        </h4>
+                        <!-- <h4 class="headText px-1" id="srcpath" style="display: inline-block;">
+                            Search
+                        </h4> -->
+                    </div>
+                    <div class="d-flex justify-content-center pt-0 px-3">
+                        <!-- <div style="position: absolute;display: block;float: left; left: 16px;">
+                            <h4 class="headText d-inline">Module</h4>
+                        </div> -->
+                        <div class="p-1 searchbarcon">
+                            <div class="input-group has-validation">
+                                <input type="text" class="form-control d-inline p-2 m-0 text-white " id="srcbar"
+                                    style="border-radius: 12px 0 0 12px;font-size: 18px;height: 50px !important; background-color: transparent;border: 1px solid #929292; border-right-color: transparent;">
+                                <span id="srcbarIcon"
+                                    class="d-flex justify-content-center align-items-center p-1 px-2 bg-primary pointer"
+                                    style="border-radius: 0 12px 12px 0;height: 50px !important;border: 1px solid #929292;">
+                                    <i class="bi bi-search sideIcon pointer p-1 d-inline text-white"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fdCon1 w-100 p-0 m-0">
+                        <div class="folList" id="srcList">
+                            <!-- <div class="foldercard pointer" id="idhere" onclick="func()">
+                                <div class="d-flex align-items-center folderbody"><i
+                                        class="bi bi-filetype-xlsx text-white" style="font-size: 40px;"></i>
+                                    <h4 class="foldername">excel</h4>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- fullscreen modal -->
+    <!-- Button trigger modal -->
+    <!-- <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        Launch demo modal
+    </button> -->
+
+    <!-- Modal -->
+    <div class="modal fade" id="fileModal" tabindex="-1" aria-labelledby="fileModal" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen bg-dark">
+            <div class="modal-content">
+                <!-- <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div> -->
+                <div class="modal-body m-0 p-0" style="background-color: #0a0a0a !important;" id="modalFlframe"
+                    style="display: flex; justify-content: center; align-items: center;">
+                    <!-- <iframe src="" id="docFrame" class="h-100 w-100 " frameborder="0" autoplay controls
+                        controlsList="nodownload" allowfullscreen></iframe> -->
+                </div>
+                <div class="modal-footer"
+                    style="background-color: #1b1b1d !important;padding: 8px !important;border: 1px solid black;">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal"
+                        id="closeBtnModal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+    integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<!-- <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@latest/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@latest/dist/ionicons/ionicons.js"></script> -->
+<script src="../js/mobilelikescroller.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/js-base64@3.7.7/base64.min.js"></script> -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/file-viewer@1.2.0/public/bundle.min.js"></script> -->
+<!-- <script src="https://unpkg.com/jszip/dist/jszip.min.js"></script> -->
+<!-- <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.min.js"></script> -->
+<!-- <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script> -->
+<script>
+
+
+</script>
+<script type="module">
+    import * as module from "../controller.js";
+
+    let grlvl = "";
+    let subj = "";
+
+    let pathdir = [];
+    let pathData = [];
+
+    let lastType = "root";
+
+    let isSearch = false;
+
+    function handleBack(maindir, type, st, name, id) {
+        if (maindir) {
+            grlvl = "";
+            subj = "";
+
+            let dirDisplay = document.querySelectorAll(".pathIns");
+            dirDisplay.forEach(element => {
+                element.innerHTML = "";
+            });
+
+            pathdir = [];
+
+            lastType = "root";
+            let targcon = document.querySelector('#folList');
+            let targcon2 = document.querySelector('#fileList');
+            let targcon3 = document.querySelector('#srcList');
+
+            targcon.innerHTML = "";
+            targcon2.innerHTML = "";
+            targcon3.innerHTML = "";
+            isSearch = false;
+            pathHandle();
+        } else
+            if (type == "Search") {
+                grlvl = "";
+                subj = "";
+                let targcon = document.querySelector('#folList');
+                let targcon2 = document.querySelector('#fileList');
+                targcon.innerHTML = "";
+                targcon2.innerHTML = "";
+                isSearch = true;
+                pathHandle();
+            } else {
+                if (st == 1) {
+                    lastType = "folder";
+                    pathHandle();
+                    let mainDiv = document.getElementById("folList");
+                    let findData = pathData.find(item => item.name === name && item.id === id && item.type === "root");
+                    // console.log("Find: ", findData);
+                    let dt = decodeURIComponent(findData.data);
+                    // console.log(dt);
+                    mainDiv.innerHTML = dt;
+
+                    let arr = [];
+                    for (let i = 0; i < st; i++) {
+                        arr.push(pathdir[i]);
+                    }
+                    pathdir = arr;
+                } else {
+                    lastType = "files";
+                    pathHandle();
+                    let mainDiv = document.getElementById("fileList");
+                    let findData = pathData.find(item => item.name === name && item.id === id && item.type === "folder" && item.position === st);
+                    // console.log("Find: ", findData);
+                    let dt = decodeURIComponent(findData.data);
+                    // console.log(dt)
+                    mainDiv.innerHTML = dt;
+
+                    let arr = [];
+                    for (let i = 0; i < st; i++) {
+                        arr.push(pathdir[i]);
+                    }
+                    pathdir = arr;
+                }
+            }
+        let dirDisplay = document.querySelectorAll(".pathIns");
+        dirDisplay.forEach(element => {
+            element.innerHTML = "";
+            let node_1 = document.createElement('H4');
+            node_1.setAttribute('class', 'headText px-1 pointer');
+            node_1.setAttribute('style', 'display: inline-block;');
+            // node_1.setAttribute('onclick', 'handleBack(true, "", 1);');
+            node_1.addEventListener("click", (e) => handleBack(true, "", 1));
+
+            let node_2 = document.createTextNode((new String("Module")));
+            node_1.appendChild(node_2);
+
+            let node_3 = document.createElement('H4');
+            node_3.setAttribute('class', 'headText px-1');
+            node_3.setAttribute('style', 'display: inline-block;');
+            node_3.innerHTML = ">";
+
+            element.appendChild(node_1);
+            element.appendChild(node_3);
+
+            if (isSearch) {
+                let space = document.createElement('H4');
+                space.setAttribute('class', 'headText px-1');
+                space.setAttribute('style', 'display: inline-block;');
+                space.innerHTML = "Search";
+                element.appendChild(space);
+            }
+
+            pathdir.forEach((data, index) => {
+                let node_4 = document.createElement('H4');
+                node_4.setAttribute('id', data.id);
+                node_4.setAttribute('style', 'display: inline-block;');
+                if (index < pathdir.length - 1) {
+                    node_4.setAttribute('class', 'headText px-1 pointer');
+                    // node_4.setAttribute('onclick', 'handleBack(false, "folder", ' + (index + 1) + ', "' + data.name + '", this.id);');
+                    let finInx = index + 1;
+                    node_4.addEventListener("click", (e) => handleBack(false, "folder", finInx, data.name, data.id));
+
+                } else {
+                    node_4.setAttribute('class', 'headText px-1');
+                }
+
+                let node_5 = document.createTextNode((new String(data.name)));
+                node_4.appendChild(node_5);
+
+                element.appendChild(node_4);
+
+                if (index < pathdir.length - 1) {
+                    // console.log("data index: ", index)
+                    let space = document.createElement('H4');
+                    space.setAttribute('class', 'headText px-1');
+                    space.setAttribute('style', 'display: inline-block;');
+                    space.innerHTML = ">";
+                    element.appendChild(space);
+                }
+
+            });
+        });
+        let getAllfoldercard = document.querySelectorAll(".foldercard");
+        getAllfoldercard.forEach(element => {
+            // // console.log(element.childNodes[0].childNodes[0].className);
+            // // console.log("target element: ", element);
+            // // console.log("target element: ", element.id);
+            // // console.log("target element: ", element.parent?.id);
+            // // console.log("target element: ", element.parent?.parent?.id);
+            let classType = element.childNodes[0].childNodes[0].className;
+            let srcString = classType.search("filetype");
+            if (srcString >= 0) {
+                if (element.getAttribute('listener') !== 'true') {
+                    element.addEventListener("click", (e) => {
+                        if (e.target?.id) {
+                            // console.log(e.target.id, e.target.getAttribute('name'))
+                            openFile(e.target.id);
+                        } else
+                            if (e.target?.parentNode?.id) {
+                                // console.log(e.target.parentNode?.id, e.target.parentNode?.getAttribute('name'))
+                                openFile(e.target.parentNode?.id);
+                            } else
+                                if (e.target?.parentNode?.parentNode?.id) {
+                                    // console.log(e.target.parentNode?.parentNode?.id, e.target.parentNode?.parentNode?.getAttribute('name'))
+                                    openFile(e.target.parentNode?.parentNode?.id);
+                                } else
+                                    if (e.target?.parentNode?.parentNode?.parentNode?.id) {
+                                        // console.log(e.target.parentNode?.parentNode?.parentNode?.id, e.target.parentNode?.parentNode?.parentNode?.getAttribute('name'))
+                                        openFile(e.target.parentNode?.parentNode?.parentNode?.id);
+                                    }
+                        //             // console.log("Searching File: ")
+                        // // console.log("target element: ", e.target);
+                        // // console.log("target element: ", e.target?.parentNode);
+                        // // console.log("target element: ", e.target?.parentNode?.parentNode);
+                        // // console.log("target element: ", e.target?.parentNode?.parentNode?.parentNode);
+
+                    });
+
+                }
+
+            } else {
+                if (element.getAttribute('listener') !== 'true') {
+                    element.addEventListener("click", (e) => {
+                        if (e.target?.id) {
+                            // console.log(e.target.id, e.target.getAttribute('name'))
+                            getFiles(e.target.id, e.target.getAttribute('name'));
+                        } else
+                            if (e.target?.parentNode?.id) {
+                                // console.log(e.target.parentNode?.id, e.target.parentNode?.getAttribute('name'))
+                                getFiles(e.target.parentNode?.id, e.target.parentNode?.getAttribute('name'));
+                            } else
+                                if (e.target?.parentNode?.parentNode?.id) {
+                                    // console.log(e.target.parentNode?.parentNode?.id, e.target.parentNode?.parentNode?.getAttribute('name'))
+                                    getFiles(e.target.parentNode?.parentNode?.id, e.target.parentNode?.parentNode?.getAttribute('name'));
+                                } else
+                                    if (e.target?.parentNode?.parentNode?.parentNode?.id) {
+                                        // console.log(e.target.parentNode?.parentNode?.parentNode?.id, e.target.parentNode?.parentNode?.parentNode?.getAttribute('name'))
+                                        getFiles(e.target.parentNode?.parentNode?.parentNode?.id, e.target.parentNode?.parentNode?.parentNode?.getAttribute('name'));
+                                    }
+
+                        // // console.log("target element: ", e.target);
+                        // // console.log("target element: ", e.target?.parentNode);
+                        // // console.log("target element: ", e.target?.parentNode?.parentNode);
+                        // // console.log("target element: ", e.target?.parentNode?.parentNode?.parentNode);
+
+                    });
+
+                }
+
+            }
+
+        });
+    }
+
+    function pathHandle() {
+        // grlvl = "Grade 7";
+        // console.log("pathdir: ", pathdir);
+        let dirDisplay = document.querySelectorAll(".pathIns");
+        dirDisplay.forEach(element => {
+            element.innerHTML = "";
+            let node_1 = document.createElement('H4');
+            node_1.setAttribute('class', 'headText px-1 pointer');
+            node_1.setAttribute('style', 'display: inline-block;');
+            // node_1.setAttribute('onclick', 'handleBack(true, "", 1);');
+            node_1.addEventListener("click", (e) => handleBack(true, "", 1));
+
+
+            let node_2 = document.createTextNode((new String("Module")));
+            node_1.appendChild(node_2);
+
+            let node_3 = document.createElement('H4');
+            node_3.setAttribute('class', 'headText px-1');
+            node_3.setAttribute('style', 'display: inline-block;');
+            node_3.innerHTML = ">";
+
+            element.appendChild(node_1);
+            element.appendChild(node_3);
+
+            pathdir.forEach((data, index) => {
+                let node_4 = document.createElement('H4');
+                node_4.setAttribute('id', data.id);
+                node_4.setAttribute('style', 'display: inline-block;');
+                if (index < pathdir.length - 1) {
+                    node_4.setAttribute('class', 'headText px-1 pointer');
+                    // node_4.setAttribute('onclick', 'handleBack(false, "folder", ' + (index + 1) + ', "' + data.name + '", this.id);');
+                    let finInx = index + 1;
+                    node_4.addEventListener("click", (e) => handleBack(false, "folder", finInx, data.name, data.id));
+
+                } else {
+                    node_4.setAttribute('class', 'headText px-1');
+                }
+
+                let node_5 = document.createTextNode((new String(data.name)));
+                node_4.appendChild(node_5);
+
+                element.appendChild(node_4);
+
+                if (index < pathdir.length - 1) {
+                    // console.log("data index: ", index)
+                    let space = document.createElement('H4');
+                    space.setAttribute('class', 'headText px-1');
+                    space.setAttribute('style', 'display: inline-block;');
+                    space.innerHTML = ">";
+                    element.appendChild(space);
+                }
+
+            });
+        });
+
+        if (isSearch) {
+            // console.log("Show Search");
+            let mncon = document.querySelector('.mtcon');
+            mncon.style.display = "none";
+            let targcon = document.querySelector('.subjcon');
+            targcon.style.display = "none";
+            let targcon2 = document.querySelector('.filecon');
+            targcon2.style.display = "none";
+            let targcon3 = document.querySelector('.searchcon');
+            targcon3.style.display = "flex";
+        } else {
+            let srcon = document.querySelector('.searchcon');
+            srcon.style.display = "none";
+            if (lastType == "files") {
+                // console.log("Show Files");
+                let mainDiv = document.getElementById("fileList");
+                mainDiv.innerHTML = "";
+                let mncon = document.querySelector('.filecon');
+                mncon.style.display = "flex";
+                let targcon = document.querySelector('.subjcon');
+                targcon.style.display = "none";
+            } else if (lastType == "folder") {
+                // console.log("Show Folders");
+                let mainDiv = document.getElementById("folList");
+                mainDiv.innerHTML = "";
+                let mncon = document.querySelector('.subjcon');
+                mncon.style.display = "flex";
+                let targcon = document.querySelector('.filecon');
+                targcon.style.display = "none";
+                let targcon2 = document.querySelector('.mtcon');
+                targcon2.style.display = "none";
+            } else {
+                // console.log("Show Main");
+                let mncon = document.querySelector('.mtcon');
+                mncon.style.display = "flex";
+                let targcon = document.querySelector('.subjcon');
+                targcon.style.display = "none";
+                let targcon2 = document.querySelector('.filecon');
+                targcon2.style.display = "none";
+            }
+        }
+    }
+    async function getFiles(sub, name) {
+        let dataName = {
+            id: sub,
+            name: name
+        }
+        pathdir.push(dataName);
+        // console.log("grlvl: ", grlvl);
+        // console.log("sub: ", sub);
+        subj = sub;
+
+        let dirDisplay = document.querySelectorAll(".pathIns");
+        dirDisplay.forEach(element => {
+            element.style.display = "none";
+        });
+
+        let mtcon = document.querySelector('.mtcon');
+        mtcon.style.display = "none";
+        let tempcon = document.querySelector('.tempcon');
+        tempcon.style.display = "flex";
+        lastType = "files";
+        let grset = document.getElementById("grpathfile");
+        let flset = document.getElementById("flpath");
+        pathHandle();
+        let getData = await module.DisplayFiles(grlvl, sub);
+        // console.log("GetFiles: ", getData)
+        let filetype = ["aac", "ai", "bmp", "cs", "css", "csv", "doc", "docx", "exe", "gif", "heic", "html", "java", "jpg", "js", "json", "jsx", "key", "m4p", "md", "mdx", "mov", "mp3", "mp4", "otf", "pdf", "php", "png", "ppt", "pptx", "psd", "py", "raw", "rb", "sass", "scss", "sh", "sql", "svg", "tiff", "tsx", "ttf", "txt", "wav", "woff", "xls", "xlsx", "xml", "yml"];
+        let comtype = ["7z", "bz2", "cab", "gz", "gzip", "hqx", "img", "iso", "lha", "lzh", "mime", "rar", "tar", "taz", "tbz", "tgz", "tz", "uue", "vhd", "vmdk", "xz", "z", "zip", "zipx"];
+        getData.forEach(async element => {
+            let node_1 = document.createElement('DIV');
+            node_1.setAttribute('class', 'foldercard pointer');
+
+            let node_2 = document.createElement('DIV');
+            node_2.setAttribute('class', 'd-flex align-items-center folderbody');
+            node_1.appendChild(node_2);
+
+            let iconset;
+            if (element.type == "folder") {
+                node_1.setAttribute('id', element.folder_id);
+                node_1.setAttribute('name', element.name);
+                // node_1.setAttribute('onclick', 'getFiles(this.id,this.attributes["name"].value)');
+                node_1.addEventListener("click", (e) => getFiles(element.folder_id, element.name));
+                iconset = "bi bi-folder2 text-white";
+            } else {
+                node_1.setAttribute('id', element.id);
+                // node_1.setAttribute('onclick', 'openFile(this.id)');
+                node_1.addEventListener("click", (e) => openFile(element.id));
+                if (filetype.includes(element.ext.toLowerCase())) {
+                    // console.log("iconset found");
+                    iconset = "bi bi-filetype-" + element.ext.toString().toLowerCase() + " text-white";
+                } else {
+                    if (comtype.includes(element.ext.toString().toLowerCase())) {
+                        iconset = "bi bi-file-zip text-white";
+                        // console.log("iconset found 2");
+                    } else {
+                        iconset = "bi bi-files text-white";
+                        // console.log("iconset not found");
+                    }
+                }
+            }
+
+            // console.log("iconset: ", iconset)
+
+            let node_3 = document.createElement('I');
+            node_3.setAttribute('class', iconset);
+            node_3.setAttribute('style', 'font-size: 40px;');
+            node_2.appendChild(node_3);
+
+            let node_4 = document.createElement('H4');
+            node_4.setAttribute('class', 'foldername');
+            node_2.appendChild(node_4);
+
+            let node_5 = document.createTextNode((new String(element.name)));
+            node_4.appendChild(node_5);
+
+            let mainDiv = document.getElementById("fileList");
+
+            mainDiv.appendChild(node_1);
+        });
+        let mainDiv = document.getElementById("fileList");
+        let store = mainDiv.innerHTML;
+        let data = {
+            name: name,
+            id: sub,
+            data: encodeURIComponent(store),
+            type: "folder",
+            position: pathdir.length
+        }
+        if (!pathData.find(item => item.name === sub && item.type === "folder")) {
+            pathData.push(data);
+        }
+        // console.log("store: ", pathData);
+        tempcon.style.display = "none";
+
+        dirDisplay.forEach(element => {
+            element.style.display = "block";
+        });
+    }
+    async function getSubject(gr) {
+        let dataName = {
+            id: gr,
+            name: gr
+        }
+        pathdir.push(dataName);
+        // console.log("Grade: ", gr);
+        grlvl = gr;
+
+        let dirDisplay = document.querySelectorAll(".pathIns");
+        dirDisplay.forEach(element => {
+            element.style.display = "none";
+        });
+
+        let mtcon = document.querySelector('.mtcon');
+        mtcon.style.display = "none";
+        let tempcon = document.querySelector('.tempcon');
+        tempcon.style.display = "flex";
+        lastType = "folder";
+        pathHandle();
+        const getData = await module.DisplayFolders(gr);
+        getData.forEach(element => {
+            let node_1 = document.createElement('DIV');
+            node_1.setAttribute('class', 'foldercard pointer');
+            node_1.setAttribute('id', element.folder_id);
+            node_1.setAttribute('name', element.name);
+            // node_1.setAttribute('onclick', 'getFiles(this.id,this.attributes["name"].value)');
+            node_1.addEventListener("click", (e) => getFiles(element.folder_id, element.name));
+
+            let node_2 = document.createElement('DIV');
+            node_2.setAttribute('class', 'd-flex align-items-center folderbody');
+            node_1.appendChild(node_2);
+
+            let node_3 = document.createElement('I');
+            node_3.setAttribute('class', 'bi bi-folder2 text-white');
+            node_3.setAttribute('style', 'font-size: 40px;');
+            node_2.appendChild(node_3);
+
+            let node_4 = document.createElement('H4');
+            node_4.setAttribute('class', 'foldername');
+            node_2.appendChild(node_4);
+
+            let node_5 = document.createTextNode((new String(element.name)));
+            node_4.appendChild(node_5);
+
+            let mainDiv = document.getElementById("folList");
+
+            mainDiv.appendChild(node_1);
+        });
+
+        let mainDiv = document.getElementById("folList");
+        let store = mainDiv.innerHTML;
+        let data = {
+            name: gr,
+            id: gr,
+            data: encodeURIComponent(store),
+            type: "root",
+            position: 1
+        }
+        if (!pathData.find(item => item.name === gr && item.type === "root")) {
+            pathData.push(data);
+        }
+        // console.log("store: ", pathData);
+        tempcon.style.display = "none";
+
+        dirDisplay.forEach(element => {
+            element.style.display = "block";
+        });
+
+    }
+
+    function stopvideo() {
+        let vid = document.querySelectorAll("video");
+        let audio = document.querySelectorAll("audio");
+        if (vid) {
+            vid.forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+            });
+        }
+        if (audio) {
+            audio.forEach(audio => {
+                audio.pause();
+                audio.currentTime = 0;
+            });
+        }
+    }
+    document.getElementById("closeBtnModal").addEventListener("click", () => stopvideo())
+
+    let filemodalst = false;
+    async function openFile(docid) {
+        lastType = "file";
+        // console.log("target id: ", docid);
+        if (!filemodalst) {
+
+            let filecon;
+            if (isSearch) {
+                filecon = document.querySelector('.searchcon');
+            } else {
+                filecon = document.querySelector('.filecon');
+            }
+            filecon.style.display = "none";
+            let tempcon = document.querySelector('.tempcon');
+            tempcon.style.display = "flex";
+            let fileget = await module.GetFile(docid);
+            // // console.log("fileget: ", fileget);
+            let fltype = "application/" + fileget.ext;
+            // // console.log("fileget: ", fileget);
+            // // console.log("link: ", fileget.file);
+
+            let link;
+            let fitype = fileget.ext.toString().toLowerCase();
+            // let fn = fileget.name + "_" + fileget.document_id + "." + fitype;
+            let fn = fileget.document_id;
+            // console.log("fitype: ", fitype);
+            let vidformat = ["webm", "mkv", "flv", "vob", "ogv", "ogg", "rrc", "gifv", "mng", "mov", "avi", "qt", "wmv", "yuv", "rm", "asf", "amv", "mp4", "m4p", "m4v", "mpg", "mp2", "mpeg", "mpe", "mpv", "m4v", "svi", "3gp", "3g2", "mxf", "roq", "nsv", "flv", "f4v", "f4p", "f4a", "f4b", "mod"];
+            // let audformat = ["aac", "aiff", "ape", "au", "flac", "gsm", "it", "m3u", "m4a", "mid", "mod", "mp3", "mpa", "ogg", "pls", "ra", "s3m", "sid", "wav", "wma", "xm"];
+            let audformat = ["mp3", "wav", "ogg"];
+
+            let fileformat = ["ppt", "pptx", "doc", "docx", "xls", "xlsx"];
+            let extraformat = ["txt", "png", "jpg", "jpeg", "gif", "plain"];
+            let comtype = ["7z", "bz2", "cab", "gz", "gzip", "hqx", "img", "iso", "lha", "lzh", "mime", "rar", "tar", "taz", "tbz", "tgz", "tz", "uue", "vhd", "vmdk", "xz", "z", "zip", "zipx"];
+
+            let myModal = new bootstrap.Modal(document.getElementById('fileModal'));
+            let mainDiv = document.getElementById("modalFlframe");
+            mainDiv.innerHTML = "";
+
+            let filepath = "Files/" + fn;
+
+            let urlData = await module.GetURLData(filepath, fitype);
+
+            let objectURL;
+
+            // if (fitype == "pdf") {
+            //     objectURL = URL.createObjectURL(urlData);
+            // } else {
+            //     objectURL = urlData;
+            // }
+
+            objectURL = urlData;
+            // console.log("objectURL: ", objectURL);
+            if (fitype == "pdf") {
+                link = "pdfviewer/web/viewer.html?file=" + objectURL;
+
+                let node_1 = document.createElement('IFRAME');
+                node_1.setAttribute('src', link);
+                node_1.setAttribute('id', 'docFrame');
+                node_1.setAttribute('class', 'h-100 w-100 extraFrame');
+                node_1.setAttribute('frameborder', '0');
+                node_1.setAttribute('style', 'margin: 0 auto;display: flex;');
+
+                mainDiv.appendChild(node_1);
+
+                myModal.show();
+            } else
+                if (extraformat.includes(fitype)) {
+                    link = objectURL;
+
+                    let node_1 = document.createElement('DIV');
+                    // node_1.setAttribute('src', link);
+                    node_1.setAttribute('id', 'docFrame');
+                    node_1.setAttribute('class', 'h-100 w-100 extraFrame text-white');
+                    node_1.setAttribute('frameborder', '0');
+                    node_1.setAttribute('style', 'margin: 0;');
+
+                    mainDiv.appendChild(node_1);
+
+                    let div = document.getElementById("docFrame");
+                    let html;
+                    if (fitype != "txt" && fitype != "plain") {
+                        // img.src = link;
+                        let timestamp = new Date().getTime();
+                        let newLink = link + "&t=" + timestamp;
+                        let node_1 = document.createElement('IMG');
+                        // node_1.setAttribute('src', link);
+                        node_1.setAttribute('id', 'docFrameImage');
+                        node_1.setAttribute('class', 'extraFrame');
+                        node_1.setAttribute('style', 'width: 100%;max-height: 90%;');
+                        node_1.setAttribute('frameborder', '0');
+                        node_1.setAttribute('src', newLink);
+                        // node_1.setAttribute('preload', "none");
+                        div.setAttribute('style', 'margin: 0px;height: 100% !important;width: 100% !important;display: flex;justify-content: center;align-items: center;');
+                        div.appendChild(node_1);
+                    } else {
+                        let storedText;
+                        await fetch(link)
+                            .then(function (response) {
+                                response.text().then(function (text) {
+                                    storedText = text;
+                                    div.innerHTML = storedText;
+                                    div.setAttribute('style', 'margin: 0;padding: 8px;');
+                                });
+                            });
+                    }
+
+                    myModal.show();
+                } else
+                    if (vidformat.includes(fitype)) {
+                        link = objectURL;
+
+                        let node_1 = document.createElement('VIDEO');
+                        node_1.setAttribute('controls', '');
+                        node_1.setAttribute('autoplay', '');
+                        node_1.setAttribute('id', 'docFrame');
+                        node_1.setAttribute('class', 'w-100 vidFrame');
+                        node_1.setAttribute('style', 'height: 95%;');
+                        node_1.setAttribute('controlslist', 'nodownload');
+                        node_1.setAttribute('oncontextmenu', 'return false;');
+                        node_1.setAttribute('src', link);
+
+                        mainDiv.appendChild(node_1);
+                        mainDiv.setAttribute("style", "display: flex; justify-content: center; align-items: center; background-color: black;");
+                        myModal.show();
+                    } else
+                        if (audformat.includes(fitype)) {
+                            link = objectURL;
+
+                            let node_1 = document.createElement('audio');
+                            node_1.setAttribute('controls', '');
+                            node_1.setAttribute('autoplay', '');
+                            node_1.setAttribute('id', 'docFrame');
+                            node_1.setAttribute('class', 'w-100 vidFrame');
+                            node_1.setAttribute('style', 'height: 95%;');
+                            node_1.setAttribute('controlslist', 'nodownload');
+                            node_1.setAttribute('oncontextmenu', 'return false;');
+                            node_1.setAttribute('src', link);
+
+                            mainDiv.appendChild(node_1);
+                            myModal.show();
+                        } else
+                            if (comtype.includes(fitype)) {
+                                link = objectURL;
+
+                                let node_1 = document.createElement('IFRAME');
+                                node_1.setAttribute('src', link);
+                                node_1.setAttribute('id', 'docFrame');
+                                node_1.setAttribute('class', 'h-100 w-100 extraFrame d-flex justify-content-start align-items-center');
+                                node_1.setAttribute('frameborder', '0');
+                                node_1.setAttribute('style', 'margin: 0 auto;');
+
+                                mainDiv.appendChild(node_1);
+                            } else
+                                if (fileformat.includes(fitype)) {
+                                    // console.log("fileformat");
+                                    link = objectURL;
+
+                                    let node_1 = document.createElement('IFRAME');
+                                    node_1.setAttribute('src', link);
+                                    node_1.setAttribute('id', 'docFrame');
+                                    node_1.setAttribute('class', 'h-100 w-100 extraFrame d-flex justify-content-start align-items-center');
+                                    node_1.setAttribute('frameborder', '0');
+                                    node_1.setAttribute('style', 'margin: 0 auto;');
+
+                                    mainDiv.appendChild(node_1);
+                                }
+                                else {
+                                    link = objectURL;
+
+                                    let node_1 = document.createElement('IFRAME');
+                                    node_1.setAttribute('src', link);
+                                    node_1.setAttribute('id', 'docFrame');
+                                    node_1.setAttribute('class', 'h-100 w-100 extraFrame d-flex justify-content-start align-items-center');
+                                    node_1.setAttribute('frameborder', '0');
+                                    node_1.setAttribute('style', 'margin: 0 auto;');
+
+                                    mainDiv.appendChild(node_1);
+                                    // let getdocframe = document.getElementById("docFrame");
+                                    if ($("#docFrame").length) {
+                                        // myModal.show();
+                                    }
+                                }
+            tempcon.style.display = "none";
+            setTimeout(() => { filecon.style.display = "flex"; }, 500);
+
+        }
+
+    }
+
+    async function searchFile() {
+        let mainDiv = document.getElementById("srcList");
+        mainDiv.innerHTML = "";
+        let searchbar = document.getElementById("srcbar");
+        // console.log("search: ", searchbar.value);
+        lastType = "search";
+        if (searchbar.value.length > 0) {
+            let getData = await module.GetSearch(searchbar.value);
+            let filetype = ["aac", "ai", "bmp", "cs", "css", "csv", "doc", "docx", "exe", "gif", "heic", "html", "java", "jpg", "js", "json", "jsx", "key", "m4p", "md", "mdx", "mov", "mp3", "mp4", "otf", "pdf", "php", "png", "ppt", "pptx", "psd", "py", "raw", "rb", "sass", "scss", "sh", "sql", "svg", "tiff", "tsx", "ttf", "txt", "wav", "woff", "xls", "xlsx", "xml", "yml"];
+            let comtype = ["7z", "bz2", "cab", "gz", "gzip", "hqx", "img", "iso", "lha", "lzh", "mime", "rar", "tar", "taz", "tbz", "tgz", "tz", "uue", "vhd", "vmdk", "xz", "z", "zip", "zipx"];
+            getData.forEach(async element => {
+                let node_1 = document.createElement('DIV');
+                node_1.setAttribute('class', 'foldercard pointer');
+                node_1.setAttribute('id', element.id);
+                // node_1.setAttribute('onclick', 'openFile(this.id)');
+                node_1.addEventListener("click", (e) => openFile(element.id));
+
+                let node_2 = document.createElement('DIV');
+                node_2.setAttribute('class', 'd-flex align-items-center folderbody');
+                node_1.appendChild(node_2);
+
+                let iconset;
+                if (filetype.includes(element.ext.toLowerCase())) {
+                    // console.log("iconset found");
+                    iconset = "bi bi-filetype-" + element.ext.toString().toLowerCase() + " text-white";
+                } else {
+                    if (comtype.includes(element.ext.toString().toLowerCase())) {
+                        iconset = "bi bi-file-zip text-white";
+                        // console.log("iconset found 2");
+                    } else {
+                        iconset = "bi bi-files text-white";
+                        // console.log("iconset not found");
+                    }
+                }
+                // console.log("iconset: ", iconset)
+
+                let node_3 = document.createElement('I');
+                node_3.setAttribute('class', iconset);
+                node_3.setAttribute('style', 'font-size: 40px;');
+                node_2.appendChild(node_3);
+
+                let node_4 = document.createElement('H4');
+                node_4.setAttribute('class', 'foldername');
+                node_2.appendChild(node_4);
+
+                let node_5 = document.createTextNode((new String(element.name)));
+                node_4.appendChild(node_5);
+
+                let mainDiv = document.getElementById("srcList");
+
+                mainDiv.appendChild(node_1);
+            });
+        }
+    }
+    window.onresize = () => {
+        // handleContainer();
+    }
+    $("#fileModal").on('hide.bs.modal', function () {
+        filemodalst = false;
+        // console.log("Modal Close");
+    });
+    async function loadFolder() {
+        let getData = JSON.parse(sessionStorage.getItem("udt"));
+        let node_1 = document.createElement('DIV');
+        node_1.setAttribute('class', 'gradeholder ');
+        node_1.setAttribute('id', 'grHolder');
+
+        let node_2 = document.createElement('DIV');
+        node_2.setAttribute('class', 'position-relative h-100 w-100');
+        node_1.appendChild(node_2);
+
+        let node_9 = document.createElement('DIV');
+        node_9.setAttribute('class', 'position-absolute top-50 end-0 translate-middle-y');
+        node_2.appendChild(node_9);
+
+        let node_10 = document.createElement('IMG');
+        node_10.setAttribute('src', '../image/grade_holder_new.png');
+        node_10.setAttribute('alt', '');
+        node_9.appendChild(node_10);
+
+        let node_3 = document.createElement('DIV');
+        node_3.setAttribute('class', 'position-absolute top-50 start-0 translate-middle-y');
+        node_2.appendChild(node_3);
+
+        let node_4 = document.createElement('P');
+        node_4.setAttribute('class', 'gradeText px-3 ');
+        node_3.appendChild(node_4);
+
+        let node_5 = document.createTextNode((new String(getData?.grade_level)));
+        node_4.appendChild(node_5);
+
+        let node_6 = document.createElement('DIV');
+        node_6.setAttribute('class', 'position-absolute bottom-0 start-0');
+        node_2.appendChild(node_6);
+
+        let node_7 = document.createElement('P');
+        node_7.setAttribute('class', 'gradeTextfooter px-3 ');
+        node_6.appendChild(node_7);
+
+        let node_8 = document.createTextNode((new String("Dr. Yanga's Colleges, Inc.")));
+        node_7.appendChild(node_8);
+
+        let mainDiv = document.getElementById("grHolderCon");
+        mainDiv.appendChild(node_1);
+
+        let grHolder = document.getElementById("grHolder");
+        grHolder.addEventListener("click", (e) => getSubject(getData?.grade_level));
+    }
+
+    window.onload = async () => {
+
+        let srcBackBtn = document.getElementById("srcBackBtn");
+        srcBackBtn.addEventListener("click", (e) => handleBack(true, "", 1));
+        // let HMsrcBtn = document.getElementById("HMsrcBtn");
+        // HMsrcBtn.addEventListener("click", (e) => handleBack(false, 'Search'));
+        // let srcbarIcon = document.getElementById("srcbarIcon");
+        // srcbarIcon.addEventListener("click", (e) => searchFile());
+
+        // handleContainer();
+        // await module.DisplayEvent();
+        // await module.DisplayBlt();
+        // await module.DisplayBT();
+        // await module.DisplayVw();
+        // await module.DisplayFolders();
+        localStorage.setItem("dir", "module");
+        await module.checkuserValidity();
+        let intcheck = 0;
+        let checkInt = setInterval(async () => {
+            let getData = JSON.parse(sessionStorage.getItem("udt"));
+            if (getData?.grade_level || intcheck >= 10) {
+                let mtcon = document.querySelector('.mtcon');
+                mtcon.style.display = "flex";
+                let tempcon = document.querySelector('.tempcon');
+                tempcon.style.display = "none";
+                let targcon = document.querySelector('.subjcon');
+                targcon.style.display = "none";
+                let targcon2 = document.querySelector('.filecon');
+                targcon2.style.display = "none";
+                let targcon3 = document.querySelector('.searchcon');
+                targcon3.style.display = "none";
+                pathHandle();
+                await loadFolder();
+                clearInterval(checkInt);
+            } else {
+                intcheck++
+            }
+        }, 500);
+
+    }
+
+</script>
+
+</html>

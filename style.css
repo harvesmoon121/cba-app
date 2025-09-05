@@ -1,0 +1,107 @@
+
+body {
+    background-color: #141313;
+    font-family: "Poppins", sans-serif;
+    font-style: normal;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+
+}
+
+.section-align {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.title {
+    color: #96A0FB;
+    font-size: 1.6rem;
+}
+
+.parentContainer {
+    display: flex;
+    justify-content: center;
+}
+
+.content {
+    color: #FFFF;
+    font-size: 1rem;
+    margin-top: 20px;
+    width: 80%;
+}
+
+.content p {
+
+    text-align: justify;
+}
+
+.profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dev-profiles {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.dev-profiles div {
+    margin: 30px;
+    width: 170.469px;
+
+}
+
+.dev-name {
+    font-size: .9rem;
+    line-break: auto;
+    color: white;
+}
+
+.dev-title {
+    font-size: 1rem;
+    color: #8E8E8E;
+}
+
+.dev-profiles img {
+    width: 20vh;
+    height: 20vh;
+    object-fit: cover;
+    border-radius: 100px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-content div {
+    justify-content: space-around;
+}
+
+.footer-content div {
+    justify-content: space-between;
+}
+
+.footer-content div p{
+    text-align: center;
+    max-width: 300px;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: auto;
+    }
+}

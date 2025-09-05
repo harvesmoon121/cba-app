@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>DYCI LEARNED</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <!-- font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+    rel="stylesheet">
+</head>
+<style>
+  /* font */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  label,
+  a,
+  input,
+  button,
+  div {
+    font-family: "Roboto", sans-serif !important;
+  }
+
+  .bi-play-circle-fill::before {
+    content: "\f4f2";
+    background-color: #ffffff;
+    border-radius: 60px;
+    padding: 4px;
+    opacity: 0.85;
+    box-shadow: 0.4px 0.4px 2px 2px rgb(44, 44, 44);
+  }
+
+  html,
+  body {
+    height: 100vh;
+    margin: 0;
+    background-color: #0a0a0a !important;
+    /* background-color: #1b1b1d !important; */
+    /* overflow: hidden; */
+  }
+
+  .headText {
+    color: white;
+    font-weight: 400;
+  }
+
+  .bg-slight-dark {
+    background-color: #2f3036;
+  }
+
+  .bg-slight-dark:hover {
+    background-color: #3f4144;
+  }
+
+  .bg-selected {
+    background-color: #3f4144;
+  }
+
+  .bg-slight-darker {
+    background-color: #1b1b1d !important;
+  }
+
+  .v-separator {
+    border-left: 1px solid #ccc;
+    height: 100%;
+  }
+
+  #anc_description::-webkit-scrollbar {
+    display: none;
+  }
+
+  #anc_description {
+    resize: none;
+    overflow: hidden;
+  }
+
+  /* width */
+  ::-webkit-scrollbar {
+    width: 10px;
+    background-color: transparent;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background-color: #000000e8;
+  }
+
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #454545;
+    border-radius: 20px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #272727;
+  }
+
+  .title-body {
+    color: white;
+    font-weight: 400;
+
+    max-height: 100px;
+    width: auto;
+    word-wrap: break-word;
+    white-space: normal;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    font-size: 16px;
+  }
+
+  .sideIconBlt {
+    font-size: 32px;
+    color: #ffd700 !important;
+    text-align: center;
+  }
+
+  .mCon1 {
+    width: 75%;
+    padding: 12px;
+    border-radius: 24px;
+    height: 90% !important;
+  }
+
+  .mCon2 {
+    width: 25%;
+    max-height: calc(100vh - 44.8px);
+    overflow: auto;
+  }
+
+  .card img {
+    object-fit: cover;
+  }
+
+  .mtcon {
+    display: none;
+  }
+
+  .tempcon {
+    display: flex;
+    min-height: 100%;
+    height: 100%;
+    /* background: #000; */
+  }
+
+  html,
+  body {
+    height: 100vh;
+    margin: 0;
+    background-color: #0a0a0a !important;
+    /* background-color: #1b1b1d !important; */
+    /* background-color: #2c2c2e !important; */
+    /* background-color: #212529e0; */
+    /* background-color: #212529; */
+  }
+
+  /* width */
+  ::-webkit-scrollbar {
+    width: 10px;
+    background-color: transparent;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background-color: #000000e8;
+  }
+
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #454545;
+    border-radius: 20px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #272727;
+  }
+
+  /* modal-vid */
+  div.tag-container {
+    background-color: transparent !important;
+    overflow-y: hidden;
+    overflow-x: auto;
+    scrollbar-width: 0;
+    white-space: nowrap;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    scroll-behavior: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .tag-container p {
+    display: inline-block;
+    padding: 4px;
+    margin-left: 4px;
+    border: 2px solid #4e4e4e;
+    border-radius: 12px;
+    -webkit-user-select: none;
+    /* Safari */
+    -ms-user-select: none;
+    /* IE 10 and IE 11 */
+    user-select: none;
+    /* Standard syntax */
+    font-size: 12px;
+  }
+
+  #viddesc {
+    height: auto;
+    overflow: auto;
+  }
+
+  #viddesc2 {
+    background-color: rgb(33, 37, 41);
+    padding: 12px;
+    border-radius: 12px;
+    overflow: auto;
+    height: auto;
+  }
+
+  #vidrec {
+    height: auto;
+  }
+
+  .vidcard {
+    height: auto;
+    width: 100%;
+  }
+
+  .vidthcon {
+    width: 160px;
+    height: 120px;
+  }
+
+  .vidct {
+    width: auto;
+    max-width: calc(100% - 160px);
+  }
+
+  .vidth {
+    height: 90px;
+    width: 160px;
+    border-radius: 12px;
+  }
+
+  .vidtl {
+    color: white;
+    font-weight: 400;
+
+    max-height: 100px;
+    width: auto;
+    word-wrap: break-word;
+    white-space: normal;
+    margin: 0;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    font-size: 18px;
+  }
+
+  .vidcon1 {
+    height: 99%;
+    width: 75%;
+  }
+
+  .vidht {
+    height: 100%;
+  }
+
+  .vidcon2 {
+    width: 25%;
+    background-color: #1b1b1d !important;
+    max-height: 100%;
+    overflow: auto;
+  }
+
+  .pointer {
+    cursor: pointer;
+  }
+
+  #annTitle {
+    font-weight: 500;
+    font-size: 21px;
+  }
+
+  #annDT {
+    color: #c7c7c7 !important;
+    font-weight: 400;
+    font-size: 15px;
+  }
+
+  #annCT {
+    color: white;
+    font-weight: 300;
+    font-size: 15px;
+  }
+
+  .modal-backdrop {
+    background-color: black;
+    opacity: 0.9 !important;
+  }
+
+  .blt-card-body div i {
+    color: #ffd700 !important;
+  }
+
+  .annmg {
+    margin: 24px;
+    height: calc(100% - 70px);
+    overflow-y: hidden;
+  }
+
+  #CardMainContainer {
+    height: calc(100% - 80px) !important;
+    /* height: 100%; */
+    overflow-y: auto;
+    padding: 5px;
+
+  }
+
+  /* Handle No Data Event */
+  .txtNoData {
+    color: white;
+  }
+
+  .NoDataContainers {
+    /* border: 1px solid white; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ParentMessageContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* border: 1px solid white; */
+  }
+
+  .MainCard {
+    height: 150px;
+  }
+
+  .searchbarcon-container {
+    width: 100%;
+    /* border: 1px solid white; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 15px;
+  }
+
+  .searchbarcon {
+    width: 100%;
+    /* border: 1px solid white; */
+  }
+
+  .card-Search-Container {
+    height: 100%;
+    /* overflow: hidden; */
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .bg-slight-dark {
+    background-color: #1a1b1f;
+    border: 2px solid #2e3031;
+  }
+
+  @media only screen and (max-width: 1440px) {
+    .mCon1 {
+      width: 100%;
+      padding: 0px;
+      border-radius: 24px;
+    }
+
+    .mCon2 {
+      width: 100%;
+    }
+
+    div.blt-scroll-container {
+      background-color: transparent !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      white-space: nowrap;
+      width: 95%;
+      height: 150px;
+      scroll-behavior: auto !important;
+      background: #454545;
+    }
+
+    .blt-card {
+      width: 300px !important;
+      height: 144px !important;
+      margin: 0px 4px;
+    }
+
+    .blt-card-body {
+      padding: 8px 4px;
+      height: 144px;
+      width: 300px;
+    }
+
+    .vidcon1 {
+      height: 60%;
+      width: 100%;
+    }
+
+    .vidcon2 {
+      width: 100%;
+      background-color: #1b1b1d !important;
+    }
+
+    .searchbarcon {
+      width: 95%;
+      /* border: 1px solid white; */
+    }
+  }
+
+  @media only screen and (max-width: 1024px) {
+    .searchbarcon {
+      width: 90%;
+      /* border: 1px solid white; */
+    }
+
+    .annmg {
+      margin: 24px;
+      height: calc(100% - 140px) !important;
+      overflow-y: hidden;
+    }
+
+    #CardMainContainer {
+      /* height: calc(100% - 80px); */
+      height: 100% !important;
+      overflow-y: auto;
+      padding: 5px;
+    }
+
+  }
+
+  @media only screen and (max-width: 800px) {
+    ::-webkit-scrollbar {
+      display: none;
+      background-color: transparent;
+      width: 0px;
+    }
+
+    #cardContent img {
+      max-width: 90% !important;
+    }
+
+    .annmg {
+      margin: 16px;
+    }
+  }
+
+  @media only screen and (max-width: 600px) {
+    .mCon1 {
+      width: 100%;
+      padding: 0px;
+      border-radius: 24px;
+    }
+
+    .mCon2 {
+      width: 100%;
+    }
+
+    .vidcon1 {
+      height: 50%;
+      width: 100%;
+    }
+
+    .text-white-50 {
+      font-size: 12px !important;
+    }
+
+    .annmg {
+      margin: 8px;
+    }
+  }
+
+  @media only screen and (max-width: 800px) {
+    ::-webkit-scrollbar {
+      display: none;
+      background-color: transparent;
+      width: 0px;
+    }
+
+    .searchbarcon {
+      width: 90%;
+      /* border: 1px solid white; */
+    }
+  }
+
+  @media only screen and (max-width: 450px) {
+    .searchbarcon {
+      width: 85%;
+      /* border: 1px solid white; */
+    }
+  }
+
+  @media only screen and (max-width: 385px) {
+    .annmg {
+      margin: 1px;
+    }
+
+    .searchbarcon {
+      width: 85%;
+      /* border: 1px solid white; */
+    }
+  }
+
+  @media only screen and (max-width: 350px) {
+    .text-white-50 {
+      font-size: 9px !important;
+    }
+
+    .searchbarcon {
+      width: 85%;
+      /* border: 1px solid white; */
+    }
+
+    .title-body {
+      font-size: 16px;
+    }
+
+    .MainCard {
+      height: 120px;
+    }
+  }
+</style>
+
+<body>
+  <div class="container-fluid h-100 w-100">
+    <div id="loading" class="h-100 w-100" style="display: flex; height: 100%">
+      <div class="d-flex h-100 w-100 justify-content-center align-items-center">
+        <div class="d-flex justify-content-center">
+          <div class="spinner-border text-light" style="width: 5rem; height: 5rem; font-size: 32px" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="content" class="h-100" hidden>
+      <h4 class="headText pt-3 px-3 mr-auto">Bulletin</h4>
+      <div class="searchbarcon-container" id="SearchContainer">
+        <div class="p-1 searchbarcon">
+          <form class="input-group has-validation" onsubmit="return false">
+            <input type="text" class="form-control d-inline p-2 m-0 text-white" id="search_bar" style="
+                  border-radius: 12px 0 0 12px;
+                  font-size: 18px;
+                  height: 50px !important;
+                  background-color: transparent;
+                  border: 1px solid #929292;
+                  border-right-color: transparent;
+                " />
+            <button class="d-flex justify-content-center align-items-center p-1 px-2 bg-primary pointer"
+              id="search_icon" style="
+                  border-radius: 0 12px 12px 0;
+                  height: 50px !important;
+                  border: 1px solid #929292;
+                ">
+              <i class="bi bi-search sideIcon pointer p-1 d-inline text-white"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="row annmg" id="SecondbulletinContainer">
+        <div class="col-xl-3 col-lg-4 h-100" style="overflow-y: auto">
+          <!-- <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                        <h5 class="m-0 font-weight-bold text-white">Board</h5>
+
+                    </div> -->
+
+          <div class="card-Search-Container" id="leftContainer">
+            <div id="SearchCardContainer"></div>
+            <div id="handleNodata" class="d-flex justify-content-center align-item-center" hidden></div>
+            <div class="card-body" style="
+                  /* height: calc(100% - 80px); */
+                  height: 100% ;
+                  overflow-y: auto;
+                  padding: 5px;
+                " id="CardMainContainer">
+              <div id="ancs"></div>
+              <!-- <div class="row h-100" id="ancs"></div> -->
+            </div>
+          </div>
+          <!-- <div class="card shadow mb-4 bg-dark">
+                    </div> -->
+        </div>
+        <!-- <div class="text-white col-xl-1 col-lg-1 d-flex justify-content-center">
+                    <div class="vr text-center" id="seperator_container"></div>
+                </div> -->
+        <div class="col-xl-9 col-lg-8 h-100 px-3 py-2" style="overflow-y: auto" id="anc_details" hidden>
+          <!-- <div id="loading-content" class="h-100 w-100" style="display: flex;height: 100%;">
+                        <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+                            <div class="d-flex justify-content-center">
+                                <div class="spinner-border text-light " style="width: 5rem; height: 5rem;font-size: 32px;"
+                                    role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+          <div id="mainconDT" style="display: block">
+            <div id="mainConCH">
+              <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <div class="row">
+                  <div class="col-12">
+                    <h5 id="anc_title" class="m-0 font-weight-bold text-white">
+                      anc Details
+                    </h5>
+                  </div>
+                  <div class="col-12 mt-2">
+                    <p style="
+                          color: #c7c7c7 !important;
+                          font-weight: 500;
+                          font-size: 15px;
+                        " id="anc_date" class="m-0">
+                      anc date
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body text-white" style="overflow-y: auto">
+                <div>
+                  <div id="cardContent" class="pb-2"></div>
+                  <div class="text-white h-100 pb-3" style="font-size: 18px" id="anc_description"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tempconDT" style="display: none" class="h-100 w-100 justify-content-center align-items-center">
+            <div class="d-flex h-100 w-100 justify-content-center align-items-center">
+              <div class="d-flex justify-content-center">
+                <div class="spinner-border text-light" style="width: 5rem; height: 5rem; font-size: 32px" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pie Chart -->
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="col-lg-12 mb-4">
+        <div class="card bg-slight-dark text-white shadow">
+            <div class="card-body">
+                <div class="text-white-50 small">10:30 AM - 3:30 PM</div>
+                Concert # 1
+                <div class="text-white-50 small">at DYCI Complex</div>
+            </div>
+        </div>
+    </div> -->
+  <div class="modal fade" id="anc_modal" tabindex="-1" aria-labelledby="anc_modal" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen-lg-down bg-transparent modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded rounded-3">
+        <div class="modal-body h-100 w-100 m-0 px-3 py-2" id="blt_modal_body" style="
+              display: flex;
+              justify-content: center;
+              background-color: #1b1b1d !important;
+            ">
+          <div id="tempconDT2" class="h-100 w-100 d-flex justify-content-center align-items-center">
+            <div class="d-flex h-100 w-100 justify-content-center align-items-center">
+              <div class="d-flex justify-content-center">
+                <div class="spinner-border text-light" style="width: 5rem; height: 5rem; font-size: 32px" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer bg-dark border border-dark">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="vidModal" tabindex="-1">
+    <div class="modal-dialog modal-fullscreen bg-dark">
+      <div class="modal-content" style="z-index: 3000">
+        <!-- <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div> -->
+        <div class="modal-body h-100 w-100 m-0 p-0" id="vidModalBody" style="background-color: #1b1b1d !important"
+          id="modalFlframe">
+          <!-- <iframe src="" id="docFrame" class="h-100 w-100 " frameborder="0" autoplay controls
+                    controlsList="nodownload" allowfullscreen></iframe> -->
+          <div class="d-flex flex-row h-100 w-100 bg-black" style="display: none" id="vidcon">
+            <div class="vidcon1 bg-black">
+              <div class="bg-transparent" style="
+                    position: fixed;
+                    top: 10px;
+                    left: 10px;
+                    z-index: 3000;
+                    cursor: pointer;
+                  " data-bs-dismiss="modal" onclick="closVidModal();">
+                <i class="bi bi-x-circle-fill" style="font-size: 28px; color: rgb(160, 160, 160)"></i>
+              </div>
+              <video class="vidht w-100 m-0 bg-black p-0 text-white" frameborder="0" controls controlsList="nodownload"
+                allowfullscreen id="vidSrc" src="" frameborder="0" oncontextmenu="return false;" autoplay></video>
+            </div>
+            <div class="vidcon2 h-100 text-white p-0 m-0">
+              <div id="viddesc" class="pt-3 px-3">
+                <h4 class="vidTitle pb-2" id="vidtitle">Title here</h4>
+                <div id="viddesc2" class="p-3">
+                  <div class="d-flex m-0 pe-2 pb-2 justify-content-between">
+                    <div class="d-flex align-content-center">
+                      <p id="vidCount" style="margin: auto">views: 0</p>
+                    </div>
+                    <div id="viddocidCon" style="gap: 10px;display: flex;justify-content: center; align-items: center;">
+                      <i class="bi bi-heart sideIcon" id="viddocid" value="" style="font-size: 24px;"></i>
+                      <iframe id="vidShare" style="height: 32px;width: 32px;" src="" frameborder="0"></iframe>
+                    </div>
+                  </div>
+                  <div class="w-100 d-flex flex-row align-content-center">
+                    <div class="d-flex m-0 pe-2">
+                      <p class="d-flex align-items-center">Categories:</p>
+                    </div>
+                    <div id="vidtag" class="tag-container x-scroll m-0 p-0" id="vidtag">
+                      <p>tag here</p>
+                    </div>
+                  </div>
+                  <p>Description:</p>
+                  <div class="w-100" style="overflow-wrap: break-word">
+                    <p class="break" id="vidInfo">desc here</p>
+                    <p class="break" id="vidDate">date here</p>
+                  </div>
+                </div>
+              </div>
+              <div id="vidrec" class="pt-3 px-3">
+                <div class="vidcard d-flex align-items-center pointer">
+                  <div class="vidthcon d-inline-block pe-2">
+                    <div class="h-100 w-100 d-flex align-items-center">
+                      <img class="vidth bg-black" src="" />
+                    </div>
+                  </div>
+                  <div class="vidct d-inline-block">
+                    <h4 class="vidtl pt-3">Title here</h4>
+                    <div id="vidtag" class="tag-container x-scroll m-0 p-0 pt-2">
+                      <p>tag here</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tempconModal h-100 w-100" style="display: none; background-color: #1b1b1d !important">
+              <div class="bg-transparent" style="
+                    position: fixed;
+                    top: 10px;
+                    left: 10px;
+                    z-index: 1000;
+                    cursor: pointer;
+                  " data-bs-dismiss="modal">
+                <i class="bi bi-x-circle-fill" style="font-size: 28px; color: rgb(160, 160, 160)"></i>
+              </div>
+              <div class="d-flex h-100 w-100 justify-content-center align-items-center">
+                <div class="d-flex justify-content-center">
+                  <div class="spinner-border text-light" style="width: 5rem; height: 5rem; font-size: 32px"
+                    role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- <div class="modal-footer border border-0"
+                    style="background-color: #1b1b1d !important; padding: 8px !important;">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal"
+                        onclick="stopvideo();">Close</button>
+                </div> -->
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+    integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+    crossorigin="anonymous"></script>
+  <script src="../js/mobilelikescroller.js"></script>
+
+  <script>
+    let vidTimer = 0;
+    let playCt;
+    let video = document.getElementById("vidSrc");
+    let vidType;
+
+    let DisplayVidHome;
+    let DisplayBTHome;
+    let DisplayNewVwHome;
+    let DisplayBLTmodal;
+    let DisplayAnnmodal;
+    let DisplayEVmodal;
+    let DisplayNewVwmodal;
+
+    let PrevCardSelected = null;
+
+    $("#anc_modal").on("hide.bs.modal", function () {
+      if (PrevCardSelected) {
+        // alert("Deselect");
+        PrevCardSelected.classList.remove("bg-selected");
+      }
+    });
+
+    let modalst = false;
+    async function openModal(docid, type, mainid) {
+      if (!modalst && (type == "vid" || type == "bt" || type == "OpNew")) {
+        vidTimer = 0;
+        clearInterval(playCt);
+        vidType = type;
+        // //console.log("modal: ", type);
+        let vidModal = document.getElementById("vidModal");
+        // let vidModal = new bootstrap.Modal(document.getElementById('vidModal'));
+        // vidModal.show();
+
+        if (vidModal.classList.contains("show")) {
+          //do nothing
+        } else {
+          // vidModal.classList.add("show");
+          let showvidModal = new bootstrap.Modal(
+            document.getElementById("vidModal")
+          );
+          showvidModal.show();
+        }
+
+        let vidcon1 = document.querySelector(".vidcon1");
+        vidcon1.style.display = "none";
+        let vidcon2 = document.querySelector(".vidcon2");
+        vidcon2.style.display = "none";
+        let tempconModal = document.querySelector(".tempconModal");
+        tempconModal.style.display = "flex";
+        modalst = true;
+
+        let viddocidCon = document.getElementById("viddocidCon");
+        if (type == "vid") {
+          viddocidCon.style.display = "flex";
+        } else {
+          viddocidCon.style.display = "none";
+        }
+
+        if (type == "vid") {
+          let getdata = await DisplayVidHome(docid);
+        }
+
+        if (type == "bt") {
+          let getdata = await DisplayBTHome(docid);
+        }
+
+        if (type == "OpNew") {
+          let getdata = await DisplayNewVwHome(docid, mainid);
+        }
+        // let doc = document.querySelectorAll("div");
+        // doc.forEach(element => {
+        //     element.scrollTop = 0;
+        // });
+        localStorage.setItem("resetvidcon", true);
+        // //console.log("resetvidcon set");
+        tempconModal.style.display = "none";
+        vidcon1.style.display = "inline-block";
+        vidcon2.style.display = "inline-block";
+
+        modalst = false;
+      }
+      if (
+        !modalst &&
+        (type == "blt-vid" ||
+          type == "blt-ann" ||
+          type == "ev" ||
+          type == "new")
+      ) {
+        // //console.log("modal: ", type);
+        // let annModal = new bootstrap.Modal(document.getElementById('annModal'));
+        // annModal.hide();//trigger
+        // annModal.show();
+        let annModal = document.getElementById("annModal");
+        // let vidModal = new bootstrap.Modal(document.getElementById('vidModal'));
+        // vidModal.show();
+
+        if (annModal.classList.contains("show")) {
+          //do nothing
+        } else {
+          // vidModal.classList.add("show");
+          let showannModal = new bootstrap.Modal(
+            document.getElementById("annModal")
+          );
+          showannModal.show();
+        }
+
+        let annCon = document.querySelector(".annCon");
+        annCon.style.display = "none";
+        let tempconModal = document.querySelector(".tempconAnn");
+        tempconModal.style.display = "flex";
+        modalst = true;
+        if (type == "blt-vid") {
+          let getdata = await DisplayBLTmodal(docid);
+        }
+
+        if (type == "blt-ann") {
+          let getdata = await DisplayAnnmodal(docid);
+        }
+
+        if (type == "ev") {
+          let getdata = await DisplayEVmodal(docid);
+        }
+
+        if (type == "new") {
+          let getdata = await DisplayNewVwmodal(docid);
+        }
+
+        setTimeout(() => {
+          tempconModal.style.display = "none";
+          annCon.style.display = "flex";
+        }, 500);
+
+        modalst = false;
+      }
+    }
+
+    function closVidModal() {
+      let vidModal = new bootstrap.Modal(document.getElementById("vidModal"));
+      vidTimer = 0;
+      clearInterval(playCt);
+      vidModal.hide();
+    }
+    function stopvideo() {
+      let vid = document.querySelectorAll("video");
+      vidTimer = 0;
+      clearInterval(playCt);
+      vid.forEach((video) => {
+        video.pause();
+        video.currentTime = 0;
+      });
+    }
+    function handleContainer() {
+      // if (window.screen.availWidth > 1440) {
+      //     let con = document.getElementById('mBody1');
+      //     con.classList.value = "d-flex flex-row-reverse";
+
+      // } else {
+      //     let con = document.getElementById('mBody1');
+      //     con.classList.value = "d-flex flex-column";
+
+      // }
+      if (window.screen.availWidth <= 1440) {
+        let con = document.getElementById("btlistcon");
+        if (con) {
+          con.classList.value =
+            "blt-scroll-container x-scroll d-flex flex-row ";
+        }
+      } else {
+        let con = document.getElementById("btlistcon");
+        if (con) {
+          con.classList.value =
+            "blt-scroll-container x-scroll d-flex flex-column ";
+        }
+      }
+    }
+
+    const handleResetSelection = () => {
+      if (PrevCardSelected) {
+        // alert("Deselect");
+        PrevCardSelected.classList.remove("bg-selected");
+      }
+    };
+
+    window.addEventListener("load", () => {
+      let vidcon = document.getElementById("vidcon");
+      if (vidcon && window.screen.availWidth <= 1440) {
+        vidcon.classList.value = "d-flex flex-column  h-100 w-100 bg-black";
+      } else if (vidcon) {
+        vidcon.classList.value = "d-flex flex-row  h-100 w-100 bg-black";
+      }
+      localStorage.setItem("dir", "bulletin");
+      handleContainer();
+    });
+    window.addEventListener("resize", () => {
+      handleResetSelection();
+      let vidcon = document.getElementById("vidcon");
+      if (vidcon && window.screen.availWidth <= 1440) {
+        vidcon.classList.value = "d-flex flex-column  h-100 w-100 bg-black";
+      } else if (vidcon) {
+        vidcon.classList.value = "d-flex flex-row  h-100 w-100 bg-black";
+      }
+      handleContainer();
+    });
+  </script>
+
+  <script type="module">
+    import * as module from "../controller.js";
+
+    import {
+      GetAnnounceBlt,
+      getEventData,
+      getVidData,
+      getBTData,
+      getAnnData,
+      getNewVwData,
+    } from "../db/data.js";
+    import { Timestamp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+
+    DisplayVidHome = module.DisplayVidHome;
+    DisplayBTHome = module.DisplayBTHome;
+    DisplayNewVwHome = module.DisplayNewVwHome;
+    DisplayBLTmodal = module.DisplayBLTmodal;
+    DisplayAnnmodal = module.DisplayAnnmodal;
+    DisplayEVmodal = module.DisplayEVmodal;
+    DisplayNewVwmodal = module.DisplayNewVwmodal;
+
+    // const anc_thumbnail = document.getElementById("anc_thumbnail");
+    const anc_title = document.getElementById("anc_title");
+    const anc_description = document.getElementById("anc_description");
+    const body_limit = 992;
+    const anc_details = document.getElementById("anc_details");
+    const anc_modal = new bootstrap.Modal(
+      document.getElementById("anc_modal")
+    );
+    const anc_modal_body = document.getElementById("blt_modal_body");
+    const anc_date = document.getElementById("anc_date");
+    const loading = document.getElementById("loading");
+    const content = document.getElementById("content");
+
+    const ancs_elements = document.getElementById("ancs");
+    const CardMainContainer = document.getElementById("CardMainContainer");
+    const divNoData = document.getElementById("handleNodata");
+
+    const loadContent = (b) => {
+      loading.hidden = b === undefined;
+      content.hidden = b !== undefined;
+    };
+    let filteredData = [];
+
+    const search_bar = document.getElementById("search_bar");
+
+    const search_icon = document.getElementById("search_icon");
+    search_bar.addEventListener("input", (e) => {
+      const value = e?.target?.value ?? e?.value;
+      if (value === "") {
+        //console.log("Ha ", value);
+        renderAnnouncement([...filteredData]);
+      }
+    });
+
+    search_icon.addEventListener("click", (e) => {
+      const value = search_bar.value;
+      if (value !== "") {
+        let Filters = [...filteredData].filter((val) => {
+          const title = val.title.toLowerCase();
+          const _value = value.toLowerCase();
+          // return title >= _value && title <= `${_value}\uf8ff`;
+          let findStr = title.search(_value);
+          if (findStr >= 0) {
+            return val;
+          }
+        });
+
+        //console.log("Filter ", Filters);
+        renderAnnouncement(Filters);
+        return;
+      }
+      renderAnnouncement([...filteredData]);
+    });
+    function formatDateTime(date) {
+      const monthNames = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ];
+
+      const month = monthNames[date.getMonth()];
+      const day = date.getDate();
+      const year = date.getFullYear();
+      let hours = date.getHours();
+      let minutes = date.getMinutes();
+      const period = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12 || 12;
+      minutes = minutes < 10 ? "0" + minutes : minutes;
+      const formattedDate = `${month} ${day}, ${year} - ${hours}:${minutes} ${period}`;
+      const standard = `${month} ${day}, ${year} ${hours}:${minutes} ${period}`;
+      return {
+        standard,
+        formattedDate,
+        month,
+        day,
+        year,
+        hours,
+        minutes,
+        period,
+        time: `${hours}:${minutes} ${period}`,
+      };
+    }
+
+    const ancCard = (props, selected) => {
+      const start =
+        props?.start instanceof Date
+          ? props.start
+          : props?.start?.seconds
+            ? new Date(props.start.seconds * 1000)
+            : new Date();
+      const end =
+        props?.end instanceof Date
+          ? props.end
+          : props?.end?.seconds
+            ? new Date(props.end.seconds * 1000)
+            : new Date();
+      const date =
+        props?.date instanceof Date
+          ? props.date
+          : props?.date?.seconds
+            ? new Date(props.date.seconds * 1000)
+            : new Date();
+
+      const ext_start = formatDateTime(start);
+      const ext_date = formatDateTime(date);
+      const ext_end = formatDateTime(end);
+      let schedule_label = ``;
+      if (start.setHours(0, 0, 0, 0) === end.setHours(0, 0, 0, 0)) {
+        schedule_label = `${ext_start.month} ${ext_start.day}, ${ext_start.time} - ${ext_end.time}`;
+      } else {
+        schedule_label = `${ext_start.month} ${ext_start.day}, ${ext_start.time} - ${ext_end.month} ${ext_end.day}, ${ext_end.time}`;
+      }
+
+      schedule_label = `${ext_date.month} ${ext_date.day}, ${ext_date.year} ${ext_date.time}`;
+
+      const fragment = document.createDocumentFragment();
+
+      const container = document.createElement("div");
+      container.className = "MainCard col-lg-12 mb-3";
+      container.style.height = "125px";
+
+      const card = document.createElement("div");
+      card.className =
+        "card bg-slight-dark text-white shadow btn text-start d-flex flex-row h-100";
+      card.role = "button";
+      // card.style.height = "125px";
+
+      const card_body = document.createElement("div");
+      card_body.className =
+        "card-body w-75 h-20 d-flex flex-column justify-content-center";
+      const iconDiv = document.createElement("div");
+      iconDiv.className =
+        "text-white-50 h-100 w-25 d-flex justify-content-center align-items-center";
+
+      const schedule = document.createElement("div");
+      schedule.className = "text-white-50";
+
+      let icon = document.createElement("I");
+
+      if (props?.type == "video") {
+        icon.setAttribute("class", "bi bi-play-btn sideIconBlt");
+      } else if (props?.type == "announcement") {
+        icon.setAttribute("class", "bi bi-megaphone sideIconBlt");
+      } else if (props?.type == "event") {
+        icon.setAttribute("class", "bi bi-calendar-event sideIconBlt");
+      } else if (props?.type == "new") {
+        icon.setAttribute("class", "bi bi-camera-reels-fill sideIconBlt");
+      }
+
+      schedule.append(document.createTextNode(`${schedule_label}`));
+
+      const titleClass = document.createElement("h4");
+      titleClass.className = "title-body";
+      titleClass.innerText = `${props?.title ?? "Title 1"}`;
+
+      const venue = document.createElement("div");
+      venue.className = "text-white-50 small";
+      venue.append(
+        document.createTextNode(`at ${props?.venue ?? "Venue 1"}`)
+      );
+
+      card_body.append(schedule);
+      card_body.append(titleClass);
+
+      iconDiv.append(icon);
+
+      // card_body.append(venue);
+      card.append(iconDiv);
+      card.append(card_body);
+
+      container.append(card);
+      fragment.append(container);
+
+      if (selected) {
+        if (PrevCardSelected) {
+          PrevCardSelected.classList.remove("bg-selected");
+        }
+        card.classList.add("bg-selected");
+        //console.log("card ", card);
+        PrevCardSelected = card;
+      }
+
+      card.addEventListener("click", async () => {
+        if (PrevCardSelected) {
+          PrevCardSelected.classList.remove("bg-selected");
+        }
+        card.classList.add("bg-selected");
+        PrevCardSelected = card;
+
+        await setEventDetails(props);
+        if (document.body.clientWidth < body_limit) {
+          let md = document.getElementById("blt_modal_body");
+          let md2 = document.getElementById("mainConCH");
+          if (md) {
+            md.innerHTML = "";
+
+            let node_1 = document.createElement("DIV");
+            node_1.setAttribute("id", "tempconDT2");
+            node_1.setAttribute(
+              "class",
+              "h-100 w-100 d-flex justify-content-center align-items-center "
+            );
+
+            let node_2 = document.createElement("DIV");
+            node_2.setAttribute(
+              "class",
+              "d-flex h-100 w-100 justify-content-center align-items-center "
+            );
+            node_1.appendChild(node_2);
+
+            let node_3 = document.createElement("DIV");
+            node_3.setAttribute("class", "d-flex justify-content-center");
+            node_2.appendChild(node_3);
+
+            let node_4 = document.createElement("DIV");
+            node_4.setAttribute("class", "spinner-border text-light ");
+            node_4.setAttribute(
+              "style",
+              "width: 5rem; height: 5rem;font-size: 32px;"
+            );
+            node_4.setAttribute("role", "status");
+            node_3.appendChild(node_4);
+
+            let node_5 = document.createElement("SPAN");
+            node_5.innerHTML = "Loading...";
+            node_5.setAttribute("class", "visually-hidden");
+            node_4.appendChild(node_5);
+
+            md.appendChild(node_1);
+
+            setTimeout(() => {
+              md.innerHTML = "";
+              const clone = md2.cloneNode(true);
+              md.appendChild(clone);
+            }, 500);
+          }
+          anc_modal.show();
+        }
+      });
+
+      return fragment;
+    };
+    function autoExpandTextarea(element) {
+      element.style.height = "auto";
+      element.style.height = element.scrollHeight + "px";
+    }
+
+    const setEventDetails = async (props) => {
+      anc_description.innerHTML = props.description;
+      anc_title.innerHTML = props.title;
+      const date =
+        props?.date instanceof Date
+          ? props.date
+          : props?.date?.seconds
+            ? new Date(props.date.seconds * 1000)
+            : new Date();
+      const ext_date = formatDateTime(date);
+
+      anc_date.innerHTML = ext_date.standard;
+      //console.log(props);
+      let cont = document.getElementById("cardContent");
+      let tempcon = document.getElementById("tempconDT");
+      let maincon = document.getElementById("mainconDT");
+
+      maincon.style.display = "none";
+      tempcon.style.display = "flex";
+
+      cont.innerHTML = "";
+      cont.className = "d-flex justify-content-center w-100";
+      cont.style.position = "relative";
+
+      let getData;
+      if (props?.type == "video") {
+        getData = await getVidData(props.docId);
+      } else if (props?.type == "announcement") {
+        // getData = await getAnnData(props.id);
+      } else if (props?.type == "event") {
+        // getData = getVidData(props.id);
+      } else if (props?.type == "new") {
+        getData = await getNewVwData(props.docId);
+      }
+
+      //console.log(getData);
+      if (
+        props?.type == "video" &&
+        getData.hasOwnProperty("thumbnail") &&
+        getData.hasOwnProperty("video")
+      ) {
+        let node_1a = document.createElement("IMG");
+        node_1a.style.maxWidth = "600px";
+        node_1a.style.maxHeight = "800px";
+        cont.className += " pb-3";
+
+        node_1a.setAttribute("src", getData.thumbnail);
+
+        let openhandle = "openModal('" + getData.id + "','vid')";
+        node_1a.setAttribute("onclick", openhandle);
+        // node_1.setAttribute('controls', '');
+        // node_1.setAttribute('autoplay', '');
+        node_1a.setAttribute("class", "w-100 pointer");
+        node_1a.setAttribute("alt", "");
+        cont.appendChild(node_1a);
+
+        let node_1c = document.createElement("DIV");
+        node_1c.setAttribute("id", "annPlaybtn");
+        node_1c.setAttribute("class", "bg-transparent ");
+        node_1c.setAttribute(
+          "style",
+          "position: absolute; top: 50%; left: 50%; z-index: 500;cursor: pointer;transform: translate(-50%, -50%);"
+        );
+        node_1c.setAttribute("onclick", openhandle);
+
+        let node_2c = document.createElement("I");
+        node_2c.setAttribute("class", "bi bi-play-circle-fill text-dark");
+        node_2c.setAttribute("style", "font-size: 60px;");
+        node_1c.appendChild(node_2c);
+        cont.appendChild(node_1c);
+      }
+      if (
+        props?.type == "announcement" &&
+        props?.hasOwnProperty("thumbnail")
+      ) {
+        let node_1a = document.createElement("IMG");
+        node_1a.style.maxWidth = "600px";
+        node_1a.style.maxHeight = "800px";
+        cont.className += " pb-3";
+
+        node_1a.setAttribute("src", props?.thumbnail);
+        cont.appendChild(node_1a);
+      }
+      if (props?.type == "event" && props?.hasOwnProperty("thumbnail")) {
+        let node_1a = document.createElement("IMG");
+        node_1a.style.maxWidth = "600px";
+        node_1a.style.maxHeight = "800px";
+        cont.className += " pb-3";
+
+        node_1a.setAttribute("src", props?.thumbnail);
+        cont.appendChild(node_1a);
+      }
+      if (
+        props?.type == "new" &&
+        getData.hasOwnProperty("thumbnail") &&
+        getData.hasOwnProperty("video")
+      ) {
+        let node_1a = document.createElement("IMG");
+        node_1a.style.maxWidth = "600px";
+        node_1a.style.maxHeight = "800px";
+        cont.className += " pb-3";
+
+        node_1a.setAttribute("src", getData.thumbnail);
+        let curDateSec = Timestamp.now().seconds;
+        // curDateSec >= getData.start.seconds && curDateSec <= getData.end.seconds
+        if (
+          curDateSec >= getData.start.seconds &&
+          curDateSec <= getData.end.seconds
+        ) {
+          // node_1.setAttribute('controls', '');
+          // node_1.setAttribute('autoplay', '');
+
+          let openhandle = "openModal('" + getData.id + "','OpNew')";
+          node_1a.setAttribute("onclick", openhandle);
+          // node_1.setAttribute('controls', '');
+          // node_1.setAttribute('autoplay', '');
+          node_1a.setAttribute("class", "w-100 pointer");
+          node_1a.setAttribute("alt", "");
+          cont.appendChild(node_1a);
+
+          let node_1c = document.createElement("DIV");
+          node_1c.setAttribute("id", "annPlaybtn");
+          node_1c.setAttribute("class", "bg-transparent ");
+          node_1c.setAttribute(
+            "style",
+            "position: absolute; top: 50%; left: 50%; z-index: 500;cursor: pointer;transform: translate(-50%, -50%);"
+          );
+          node_1c.setAttribute("onclick", openhandle);
+
+          let node_2c = document.createElement("I");
+          node_2c.setAttribute("class", "bi bi-play-circle-fill text-dark");
+          node_2c.setAttribute("style", "font-size: 60px;");
+          node_1c.appendChild(node_2c);
+          cont.appendChild(node_1c);
+        } else {
+          node_1a.setAttribute("class", "w-100");
+          node_1a.setAttribute("alt", "");
+          cont.appendChild(node_1a);
+
+          let node_1c = document.createElement("DIV");
+          node_1c.setAttribute("id", "annPlaybtn");
+          node_1c.setAttribute("class", "bg-transparent w-100");
+          node_1c.setAttribute(
+            "style",
+            "position: absolute; top: 50%; left: 50%; z-index: 3000;transform: translate(-50%, -50%);text-align: center;display: flex;justify-content: center;"
+          );
+
+          let node_2c = document.createElement("p");
+          if (curDateSec > getData.end.seconds) {
+            node_2c.innerHTML = "Premiere Ended";
+          } else {
+            node_2c.innerHTML = "Coming Soon";
+          }
+          node_2c.setAttribute("class", "text-white bg-dark w-100");
+          node_2c.setAttribute("style", "font-size: 40px;");
+          node_2c.style.maxWidth = "600px";
+          node_1c.appendChild(node_2c);
+          cont.appendChild(node_1c);
+        }
+      }
+
+      setTimeout(() => {
+        tempcon.style.display = "none";
+        maincon.style.display = "block";
+      }, 500);
+    };
+
+    const hideDetails = (bool) => {
+      let hide = true;
+      if (bool !== undefined) {
+        hide = false;
+      }
+
+      if (hide === false) {
+        anc_modal.hide();
+      }
+      anc_details.hidden = hide;
+
+      // if(anc_modal.hasOwnProperty("close")){
+      // }
+    };
+
+    const handleSearchNoData = (Message) => {
+      loadContent();
+      divNoData.hidden = false;
+      const ParentContainer = document.createElement("div");
+      const FirstContainer = document.createElement("div");
+      const IconContainer = document.createElement("div");
+      const LabelContainer = document.createElement("div");
+      const LabelText = document.createElement("label");
+
+      ParentContainer.id = "bulletinContainer";
+      ParentContainer.className = "ParentMessageContainer";
+      ParentContainer.style = "height: calc(100% - 175px)";
+      LabelText.textContent = Message;
+      LabelText.className = "txtNoData";
+      FirstContainer.className = "NoDataContainers";
+
+      LabelContainer.append(LabelText);
+
+      for (let a = 0; a < 3; a++) {
+        let CircleIcon = document.createElement("I");
+        CircleIcon.setAttribute("class", "bi bi-circle text-white ");
+        CircleIcon.setAttribute("style", "font-size: 40px;");
+        IconContainer.append(CircleIcon);
+      }
+
+      FirstContainer.append(IconContainer);
+      FirstContainer.append(LabelContainer);
+      ParentContainer.append(FirstContainer);
+      divNoData.style.height = "calc(100% - 80px)";
+      divNoData.style.alignItems = "center";
+      divNoData.style.justifyContent = "center";
+      divNoData.append(ParentContainer);
+    };
+
+    const handleNoData = (Message) => {
+      loadContent();
+      const ParentContainer = document.createElement("div");
+      const FirstContainer = document.createElement("div");
+      const IconContainer = document.createElement("div");
+      const LabelContainer = document.createElement("div");
+      const LabelText = document.createElement("label");
+
+      ParentContainer.id = "bulletinContainer";
+      ParentContainer.className = "ParentMessageContainer";
+      ParentContainer.style = "height: calc(100% - 175px)";
+      LabelText.textContent = Message;
+      LabelText.className = "txtNoData";
+      FirstContainer.className = "NoDataContainers";
+
+      LabelContainer.append(LabelText);
+
+      for (let a = 0; a < 3; a++) {
+        let CircleIcon = document.createElement("I");
+        CircleIcon.setAttribute("class", "bi bi-circle text-white ");
+        CircleIcon.setAttribute("style", "font-size: 40px;");
+        IconContainer.append(CircleIcon);
+      }
+
+      FirstContainer.append(IconContainer);
+      FirstContainer.append(LabelContainer);
+      ParentContainer.append(FirstContainer);
+      content.append(ParentContainer);
+    };
+
+    const renderAnnouncement = async (ancs) => {
+      loadContent(1);
+      ancs_elements.innerHTML = "";
+      const value = search_bar.value;
+
+      const ancs_element = document.getElementById("ancs");
+      const SecondBulletContainer_elements = document.getElementById(
+        "SecondbulletinContainer"
+      );
+      const Message = document.getElementById("bulletinContainer");
+      Message?.remove();
+      if (ancs.length === 0 && !value) {
+        SecondBulletContainer_elements.hidden = true;
+        return handleNoData("No Bulletin Available.");
+      } else if (ancs.length === 0 && value) {
+        CardMainContainer.hidden = true;
+        return handleSearchNoData("No Bulletin Available.");
+      } else {
+        divNoData.hidden = false;
+        divNoData.style = "";
+        CardMainContainer.hidden = false;
+        SecondBulletContainer_elements.hidden = false;
+      }
+
+      let index = 0;
+      for (const ev of ancs) {
+        if (index === 0) {
+          setEventDetails(ev);
+        }
+
+        if (window.screen.availWidth >= 1045) {
+          ancs_element.append(ancCard(ev, index === 0));
+        } else {
+          ancs_element.append(ancCard(ev, false));
+        }
+        index++;
+      }
+      loadContent();
+    };
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (document.body.clientWidth < body_limit) {
+        hideDetails();
+      } else {
+        hideDetails(false);
+      }
+
+      const SearchContainer = document.getElementById("SearchContainer");
+      const SearchCardContainer = document.getElementById(
+        "SearchCardContainer"
+      );
+
+      const LeftContainer = document.getElementById("leftContainer");
+
+      if (window.screen.availWidth >= 1024 + 64) {
+        LeftContainer.style.borderRight = "1px solid gray";
+        SearchCardContainer.appendChild(SearchContainer);
+      } else if (window.screen.availWidth < 1024 + 64) {
+        LeftContainer.style.border = "0px solid";
+      }
+
+      // const ancs = [];
+      const ancs = await GetAnnounceBlt();
+      filteredData = ancs;
+      renderAnnouncement(ancs);
+    });
+
+    document.body.onresize = () => {
+      const SearchContainer = document.getElementById("SearchContainer");
+      const SearchCardContainer = document.getElementById(
+        "SearchCardContainer"
+      );
+      const LeftContainer = document.getElementById("leftContainer");
+
+      if (window.screen.availWidth >= 1024 + 64) {
+        LeftContainer.style.borderRight = "1px solid gray";
+        SearchCardContainer.appendChild(SearchContainer);
+      } else if (window.screen.availWidth < 1024 + 64) {
+        LeftContainer.style.border = "0px solid";
+      }
+      handleResetSelection();
+      if (document.body.clientWidth < body_limit) {
+        hideDetails();
+        return;
+      }
+      hideDetails(false);
+    };
+  </script>
+</body>
+
+</html>

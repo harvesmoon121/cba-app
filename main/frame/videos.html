@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+    <title>Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- <link rel="stylesheet" href="stylesheet.css"> -->
+
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    /* font */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    label,
+    a,
+    input,
+    button,
+    div {
+      font-family: "Roboto", sans-serif !important;
+    }
+
+    .bi-play-circle-fill::before {
+      content: "\f4f2";
+      background-color: #ffffff;
+      border-radius: 60px;
+      padding: 4px;
+      opacity: 0.85;
+      box-shadow: 0.4px 0.4px 2px 2px rgb(44, 44, 44);
+    }
+
+    .iconCon {
+      width: 64px;
+    }
+
+    .sideIcon {
+      font-size: 24px;
+    }
+
+    .sideIconBlt {
+      font-size: 32px;
+      color: white;
+    }
+
+    /* Home Event Card */
+    div.scroll-container {
+      background-color: transparent !important;
+      white-space: nowrap;
+      width: 95%;
+      height: 264px;
+      scroll-behavior: auto !important;
+    }
+
+    div.scroll-container .card {
+      display: inline-block;
+
+      -webkit-user-select: none;
+      /* Safari */
+      -ms-user-select: none;
+      /* IE 10 and IE 11 */
+      user-select: none;
+      /* Standard syntax */
+    }
+
+    .card-img-top {
+      /* border-radius: 4px 4px 0 0; */
+      border-radius: 8px;
+      width: 100% !important;
+      height: 180px !important;
+      padding: 0px !important;
+      background-color: white !important;
+      margin: 8px;
+      -webkit-user-drag: none;
+    }
+
+    .card {
+      width: 320px !important;
+      height: auto !important;
+      padding: 0px;
+      /* margin: 2px 4px; */
+      margin-top: 2px;
+      margin-right: 4px;
+      background-color: transparent !important;
+      /* border-radius: 12px; */
+      /* background-color: #2f3036; */
+    }
+
+    .card:hover {
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 0px;
+      padding-left: 8px;
+      /* height: 85px; */
+      width: 320px;
+      justify-content: start;
+      align-items: start;
+      /* border-radius: 12px; */
+      background-color: transparent;
+    }
+
+    .card-text1 {
+      color: rgb(230, 230, 230);
+      font-weight: 500;
+
+      max-height: 100px;
+      width: 300px;
+      word-wrap: break-word;
+      white-space: normal;
+      margin: 0;
+      padding: 0 !important;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+
+      font-size: 17px;
+    }
+
+    .card-text2 {
+      color: rgb(210, 210, 210);
+      font-weight: 500;
+
+      max-height: 100px;
+      width: 300px;
+      word-wrap: break-word;
+      white-space: normal;
+      margin: 0;
+      padding: 0 !important;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+
+      font-size: 12px;
+    }
+
+    /* Home Blt card */
+    div.blt-scroll-container {
+      background-color: transparent !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      white-space: nowrap;
+      width: 80%;
+      height: auto;
+      scroll-behavior: auto !important;
+      background: #454545;
+    }
+
+    div.blt-scroll-container .blt-card {
+      display: inline-block;
+    }
+
+    .blt-card {
+      width: auto !important;
+      height: 120px !important;
+      margin: 4px 0px;
+      border: 3px solid #4e4e4e;
+      border-radius: 12px;
+    }
+
+    .blt-card:hover {
+      cursor: pointer;
+    }
+
+    .blt-card-body {
+      padding: 4px 2px;
+      height: 144px;
+      width: auto;
+      background-color: transparent;
+    }
+
+    .blt-card-text1 {
+      color: white;
+      font-weight: 500;
+
+      max-height: 100px;
+      width: auto;
+      word-wrap: break-word;
+      white-space: normal;
+      margin: 0;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+
+      font-size: 15px;
+    }
+
+    .blt-card-text2 {
+      color: #c7c7c7;
+      /* font-weight: 100; */
+
+      max-height: 100px;
+      width: auto;
+      word-wrap: break-word;
+      white-space: normal;
+      margin: 0;
+      padding: 0;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+
+      font-size: 14px;
+    }
+
+    .blt-card-text3 {
+      color: white;
+      font-weight: 500;
+
+      max-height: 100px;
+      width: auto;
+      word-wrap: break-word;
+      white-space: normal;
+      margin: 0;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+
+      font-size: 12px;
+    }
+
+    /* Text */
+    .headText {
+      color: white;
+      font-weight: 400;
+    }
+
+    .txtbar {
+      display: none;
+    }
+
+    /* Home Container */
+    .mCon1 {
+      width: 85%;
+      padding: 12px;
+      border-radius: 24px;
+      height: 90% !important;
+    }
+
+    .mCon2 {
+      width: 25%;
+    }
+
+    .card img {
+      object-fit: cover;
+    }
+
+    .mtcon {
+      display: none;
+    }
+
+    .tempcon {
+      display: flex;
+      min-height: 100%;
+      height: 100%;
+      /* background: #000; */
+    }
+
+    html,
+    body {
+      height: 100vh;
+      margin: 0;
+      background-color: #0a0a0a !important;
+      /* background-color: #1b1b1d !important; */
+      /* background-color: #2c2c2e !important; */
+      /* background-color: #212529e0; */
+      /* background-color: #212529; */
+    }
+
+    /* width */
+    ::-webkit-scrollbar {
+      width: 10px;
+      background-color: transparent;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+      background-color: #000000e8;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+      background: #454545;
+      border-radius: 20px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #272727;
+    }
+
+    /* modal-vid */
+    div.tag-container {
+      background-color: transparent !important;
+      overflow-y: hidden;
+      overflow-x: auto;
+      scrollbar-width: 0;
+      white-space: nowrap;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      scroll-behavior: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+
+    .tag-container p {
+      display: inline-block;
+      padding: 4px;
+      margin-left: 4px;
+      border: 2px solid #4e4e4e;
+      border-radius: 12px;
+      -webkit-user-select: none;
+      /* Safari */
+      -ms-user-select: none;
+      /* IE 10 and IE 11 */
+      user-select: none;
+      /* Standard syntax */
+      font-size: 12px;
+    }
+
+    /* modal-flt */
+    div.flt-tag-container {
+      background-color: transparent !important;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      scroll-behavior: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+
+    .flt-tag-container p {
+      display: inline-block;
+      padding: 8px;
+      margin-left: 4px;
+      border: 2px solid #4e4e4e;
+      border-radius: 12px;
+      -webkit-user-select: none;
+      /* Safari */
+      -ms-user-select: none;
+      /* IE 10 and IE 11 */
+      user-select: none;
+    }
+
+    .flt-tag-container p.bg-primary {
+      border: 2px solid transparent;
+    }
+
+    /* vid suggestion */
+    #viddesc {
+      height: auto;
+      overflow: auto;
+    }
+
+    #viddesc2 {
+      background-color: rgb(33, 37, 41);
+      padding: 12px;
+      border-radius: 12px;
+      overflow: auto;
+      height: auto;
+    }
+
+    #vidrec {
+      height: auto;
+    }
+
+    .vidcard {
+      height: auto;
+      width: 100%;
+      padding-top: 12px;
+    }
+
+    .vidthcon {
+      width: 160px;
+      height: 120px;
+    }
+
+    .vidct {
+      width: auto;
+      max-width: calc(100% - 160px);
+    }
+
+    .vidth {
+      height: 90px;
+      width: 160px;
+      border-radius: 12px;
+    }
+
+    .vidtl {
+      color: white;
+      font-weight: 500;
+
+      max-height: 100px;
+      width: auto;
+      word-wrap: break-word;
+      white-space: normal;
+      margin: 0;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+
+      font-size: 18px;
+    }
+
+    .vidcon1 {
+      height: 99%;
+      width: 75%;
+    }
+
+    .vidht {
+      height: 100%;
+    }
+
+    .vidcon2 {
+      width: 25%;
+      background-color: #1b1b1d !important;
+      max-height: 100%;
+      overflow: auto;
+    }
+
+    .pointer {
+      cursor: pointer;
+    }
+
+    .searchbarcon {
+      width: 80%;
+    }
+
+    /* vidseacrh */
+
+    .vidsrccon {
+      width: 30%;
+      height: auto;
+      display: flex;
+      justify-content: center;
+      /* width: 160px;
+        height: 120px; */
+    }
+
+    .vidsrcct {
+      width: 75%;
+    }
+
+    .vidsrcmCon {
+      width: 75%;
+    }
+
+    .vidsrcbar {
+      width: 80%;
+    }
+
+    .vidsrc {
+      object-fit: cover;
+      max-width: 100%;
+      max-height: 243px !important;
+      width: 100% !important;
+      height: 243px;
+      border-radius: 12px;
+    }
+
+    .vidsrctl {
+      color: white;
+      font-weight: 500;
+
+      max-height: 100px;
+      width: auto;
+      word-wrap: break-word;
+      white-space: normal;
+      margin: 0;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+
+      font-size: 18px;
+    }
+
+    .vidsrcdesc {
+      color: white;
+      font-weight: 500;
+
+      max-height: 100px;
+      width: auto;
+      word-wrap: break-word;
+      white-space: normal;
+      margin: 0;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+
+      font-size: 15px;
+    }
+
+    .vidsrcext {
+      color: rgb(201, 201, 201);
+      font-weight: 500;
+
+      max-height: 100px;
+      width: auto;
+      word-wrap: break-word;
+      white-space: normal;
+      margin: 0;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+
+      font-size: 14px;
+    }
+
+    .headerContainer {
+      width: 100%;
+      box-shadow: inset 0em 0.02em 0.02em 0 rgba(255, 255, 255, 0.5),
+        inset -0em -0.06em 0.06em 0 rgba(54, 43, 43, 0.5);
+      padding-bottom: 5px;
+    }
+
+    @media only screen and (max-width: 1440px) {
+      .mCon1 {
+        width: 100%;
+        padding: 0px;
+        border-radius: 24px;
+      }
+
+      .mCon2 {
+        width: 100%;
+      }
+
+      div.blt-scroll-container {
+        background-color: transparent !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        white-space: nowrap;
+        width: 95%;
+        height: 150px;
+        scroll-behavior: auto !important;
+        background: #454545;
+      }
+
+      .blt-card {
+        width: 300px !important;
+        height: 144px !important;
+        margin: 0px 4px;
+      }
+
+      .blt-card-body {
+        padding: 8px 4px;
+        height: 144px;
+        width: 300px;
+      }
+
+      .vidcon1 {
+        height: 50%;
+        width: 100%;
+      }
+
+      .vidcon2 {
+        width: 100%;
+        background-color: #1b1b1d !important;
+      }
+
+      .searchbarcon {
+        width: 70%;
+      }
+
+      .vidsrc {
+        object-fit: cover;
+        max-width: 100%;
+        max-height: 216px !important;
+        width: 100% !important;
+        height: 216px;
+        border-radius: 12px;
+      }
+    }
+
+    @media only screen and (max-width: 1024px) {
+      .vidsrccon {
+        width: 35%;
+        height: auto;
+        /* width: 160px;
+        height: 120px; */
+      }
+
+      .vidsrcct {
+        width: 65%;
+      }
+
+      .vidsrcmCon {
+        width: 85%;
+      }
+
+      .vidsrcbar {
+        width: 90%;
+      }
+
+      .vidsrc {
+        object-fit: cover;
+        max-width: 100%;
+        max-height: 196px !important;
+        width: 100% !important;
+        height: 196px;
+        border-radius: 12px;
+      }
+
+      .vidcard {
+        padding-top: 20px;
+      }
+    }
+
+    @media only screen and (max-width: 800px) {
+      .vidsrccon {
+        width: 40%;
+        height: auto;
+        /* width: 160px;
+        height: 120px; */
+      }
+
+      .vidsrcct {
+        width: 60%;
+      }
+
+      .vidsrcmCon {
+        width: 95%;
+      }
+
+      .vidsrcbar {
+        width: 100%;
+      }
+
+      ::-webkit-scrollbar {
+        display: none;
+        background-color: transparent;
+        width: 0px;
+      }
+
+      .vidcard {
+        padding-top: 16px;
+      }
+    }
+
+    @media only screen and (max-width: 600px) {
+      .searchbarcon {
+        width: 90%;
+      }
+
+      .vidsrcdesc {
+        display: none;
+      }
+
+      .vidsrcct {
+        width: 60%;
+        padding: 0 !important;
+      }
+
+      .vidsrc {
+        object-fit: cover;
+        max-width: 100%;
+        max-height: 126px !important;
+        width: 100% !important;
+        height: 126px;
+        border-radius: 12px;
+      }
+
+      .vidcard {
+        padding-top: 2px;
+      }
+    }
+
+    @media only screen and (max-width: 480px) {
+      .vidsrc {
+        object-fit: cover;
+        max-width: 100%;
+        max-height: 108px !important;
+        width: 100% !important;
+        height: 108px;
+        border-radius: 12px;
+      }
+    }
+  </style>
+
+
+<body class="cnav p-0 m-0">
+    <div class="h-100 w-100">
+        <div class="mtcon">
+            <div class="h-100 w-100">
+                <!-- home body -->
+                <div class="d-flex justify-content-center pt-3 px-3">
+                    <!-- <div style="position: absolute;display: block;float: left; left: 16px;">
+                        <h4 class="headText d-inline">Module</h4>
+                    </div> -->
+                    <div class="p-1 searchbarcon">
+                        <form class="input-group has-validation" onsubmit="return false">
+                            <input type="text" class="form-control d-inline p-2 m-0 text-white " id="srcbar"
+                                style="border-radius: 12px 0 0 12px;font-size: 18px;height: 50px !important; background-color: transparent;border: 1px solid #929292; border-right-color: transparent;"
+                                onchange="document.getElementById('vidsrcbar').value = this.value">
+                            <span id="openFilterBtn0"
+                                class="d-flex justify-content-center align-items-center p-1 px-2 bg-transparent pointer"
+                                onclick="openFilter();"
+                                style="height: 50px !important;border-top: 1px solid #929292;border-bottom: 1px solid #929292;">
+                                <i class="bi bi-sliders sideIcon pointer p-1 d-inline text-white"></i>
+                            </span>
+                            <button class="d-flex justify-content-center align-items-center p-1 px-2 bg-primary pointer"
+                                id="SearchVidBtn0"
+                                style="border-radius: 0 12px 12px 0;height: 50px !important;border: 1px solid #929292;">
+                                <i class="bi bi-search sideIcon pointer p-1 d-inline text-white"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="d-flex flex-row justify-content-center" id="mBody1">
+                    <!-- Bulletin -->
+                    <div class="mCon2" style="display: none;">
+                        <h4 class="headText pt-3 px-3 ">Bulletin</h4>
+                        <div id="btlist" class="d-flex justify-content-center">
+                            <div class="blt-scroll-container x-scroll d-flex flex-column " id="btlistcon">
+                                <!-- <div class="blt-card">
+                                <div class="blt-card-body d-flex flex-row border border-secondary rounded-3 ">
+                                    <div class="w-25 d-flex justify-content-center align-content-center align-items-center ">
+                                        <i class="bi bi-megaphone sideIconBlt"></i>
+                                    </div>
+                                    <div class="w-75">
+                                        <p class="blt-card-text1 pt-2 ">Ann Title adds asdas sadsad asdas adasd adas</p>
+                                        <p class="blt-card-text2 pt-2 ">Some quick example text to build on the card title and make up the bulk
+                                            of the card's content aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.</p>
+                                        <p class="blt-card-text3 pt-2 ">April 21 2024 5:25 PM</p>
+                                    </div>
+                                </div>
+                            </div> -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Event -->
+                    <div class="mCon1 h-100 p-0" id="tagList">
+                        <h4 class="headText pt-3 px-3 ">Upcoming Event</h4>
+                        <div id="list" class="d-flex justify-content-center">
+                            <div class="scroll-container x-scroll" id="listcon">
+                                <!-- <div class="card">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Ph5CgswLKSCdiW1N2yfrE2Cxr2-yRGtbxpmfty0xaw&s"
+                                    class="card-img-top" alt="...">
+                                <div class="card-body flex-column ">
+                                    <p class="card-text1 pt-2 ">Some quick example text to build on the card title and make up the bulk
+                                        of
+                                        the
+                                        card's content.</p>
+                                    <p class="card-text2 pt-2 ">April 21 2024 5:25 PM</p>
+                                </div>
+                            </div> -->
+                                <!-- <div class="d-flex justify-content-center align-items-center w-100" style="height: 264px;">
+                                <div class="d-flex flex-column justify-content-center align-items-center">
+                                    <div class="d-flex flex-row justify-content-center align-items-center">
+                                        <i class="bi bi-circle text-white " style="font-size: 40px;">
+                                        </i><i class="bi bi-circle text-white " style="font-size: 40px;"></i>
+                                        <i class="bi bi-circle text-white " style="font-size: 40px;"></i>
+                                    </div>
+                                    <p class="text-white" style="font-size: 18px;">No Upcoming Event Available</h1>
+                                </div>
+                            </div> -->
+                            </div>
+                        </div>
+                        <h4 class="headText pt-3 px-3 ">Latest Bit and Tips</h4>
+                        <div id="list" class="d-flex justify-content-center">
+                            <div class="scroll-container x-scroll" id="btcon">
+                                <!-- <div class="card">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Ph5CgswLKSCdiW1N2yfrE2Cxr2-yRGtbxpmfty0xaw&s"
+                                    class="card-img-top" alt="...">
+                                <div class="card-body flex-column ">
+                                    <p class="card-text1 pt-2 ">Some quick example text to build on the card title and make up the bulk
+                                        of
+                                        the
+                                        card's content.</p>
+                                    <p class="card-text2 pt-2 ">April 21 2024 5:25 PM</p>
+                                </div>
+                            </div> -->
+                            </div>
+                        </div>
+                        <h4 class="headText pt-3 px-3 ">Latest Videos</h4>
+                        <div id="list" class="d-flex justify-content-center">
+                            <div class="scroll-container x-scroll" id="vwcon">
+                                <!-- <div class="card">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Ph5CgswLKSCdiW1N2yfrE2Cxr2-yRGtbxpmfty0xaw&s"
+                                    class="card-img-top" alt="...">
+                                <div class="card-body flex-column ">
+                                    <p class="card-text1 pt-2 ">Some quick example text to build on the card title and make up the bulk
+                                        of
+                                        the
+                                        card's content.</p>
+                                    <p class="card-text2 pt-2 ">April 21 2024 5:25 PM</p>
+                                </div>
+                            </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="tempcon" style="display: none;">
+            <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+                <div class="d-flex justify-content-center">
+                    <div class="spinner-border text-light " style="width: 5rem; height: 5rem;font-size: 32px;"
+                        role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal" id="vidModal" tabindex="-1">
+            <div class="modal-dialog modal-fullscreen bg-dark">
+                <div class="modal-content" style="z-index: 3000;">
+                    <!-- <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div> -->
+                    <div class="modal-body h-100 w-100 m-0 p-0 " id="vidModalBody"
+                        style="background-color: #1b1b1d !important;" id="modalFlframe">
+                        <!-- <iframe src="" id="docFrame" class="h-100 w-100 " frameborder="0" autoplay controls
+                        controlsList="nodownload" allowfullscreen></iframe> -->
+                        <div class="d-flex flex-row  h-100 w-100 bg-black " style="display: none;" id="vidcon">
+                            <div class="vidcon1 bg-black ">
+                                <div class="bg-transparent "
+                                    style="position: fixed; top: 10px; left: 10px; z-index: 3000;cursor: pointer;"
+                                    data-bs-dismiss="modal" onclick="closVidModal();">
+                                    <i class="bi bi-x-circle-fill "
+                                        style="font-size: 28px;color: rgb(160, 160, 160);"></i>
+                                </div>
+                                <video class="vidht w-100 m-0 bg-black p-0 text-white " frameborder="0" controls
+                                    controlsList="nodownload" allowfullscreen id="vidSrc" src="" frameborder="0"
+                                    oncontextmenu="return false;" autoplay></video>
+
+                            </div>
+                            <div class="vidcon2 h-100 text-white p-0 m-0 ">
+                                <div id="viddesc" class=" pt-3 px-3">
+                                    <h4 class="vidTitle pb-2" id="vidtitle">Title here</h4>
+                                    <div id="viddesc2" class="p-3">
+                                        <div class="d-flex m-0 pe-2 pb-2 justify-content-between">
+                                            <div class="d-flex align-content-center">
+                                                <p id="vidCount" style="margin: auto;">views: 0</p>
+                                            </div>
+                                            <div id="viddocidCon" style="gap: 10px;display: flex;justify-content: center; align-items: center;">
+                                                <i class="bi bi-heart sideIcon" id="viddocid" value="" style="font-size: 24px;"></i>
+                                                <iframe id="vidShare" style="height: 32px;width: 32px;" src="" frameborder="0"></iframe>
+                                            </div>
+                                        </div>
+                                        <div class="w-100 d-flex flex-row align-content-center ">
+                                            <div class="d-flex m-0 pe-2 ">
+                                                <p class="d-flex  align-items-center ">Categories:</p>
+                                            </div>
+                                            <div id="vidtag" class="tag-container x-scroll m-0 p-0" id="vidtag">
+                                                <p> tag here </p>
+                                            </div>
+                                        </div>
+                                        <p>Description:</p>
+                                        <div class="w-100" style="overflow-wrap: break-word;">
+                                            <p class="break" id="vidInfo">
+                                                desc here
+                                            </p>
+                                            <p class="break" id="vidDate">
+                                                date here
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="vidrec" class="pt-3 px-3 ">
+                                    <div class="vidcard d-flex align-items-center pointer">
+                                        <div class="vidthcon d-inline-block pe-2 ">
+                                            <div class=" h-100 w-100  d-flex align-items-center ">
+                                                <img class="vidth bg-black " src="">
+                                            </div>
+                                        </div>
+                                        <div class="vidct d-inline-block">
+                                            <h4 class="vidtl pt-3">Title here</h4>
+                                            <div id="vidtag" class="tag-container x-scroll m-0 p-0 pt-2">
+                                                <p> tag here </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="tempconModal h-100 w-100 "
+                                style="display: none;background-color: #1b1b1d !important;">
+                                <div class="bg-transparent "
+                                    style="position: fixed; top: 10px; left: 10px; z-index: 1000;cursor: pointer;"
+                                    data-bs-dismiss="modal">
+                                    <i class="bi bi-x-circle-fill "
+                                        style="font-size: 28px;color: rgb(160, 160, 160);"></i>
+                                </div>
+                                <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+                                    <div class="d-flex justify-content-center">
+                                        <div class="spinner-border text-light "
+                                            style="width: 5rem; height: 5rem;font-size: 32px;" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- <div class="modal-footer border border-0"
+                        style="background-color: #1b1b1d !important; padding: 8px !important;">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal"
+                            onclick="stopvideo();">Close</button>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="annModal" tabindex="-1">
+            <div
+                class="modal-dialog modal-lg modal-fullscreen-lg-down bg-transparent modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content rounded rounded-3 ">
+                    <!-- <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div> -->
+                    <div class="modal-body h-100 w-100 m-0 p-0 " style="background-color: #1b1b1d !important;"
+                        id="modalFlframe">
+                        <!-- <iframe src="" id="docFrame" class="h-100 w-100 " frameborder="0" autoplay controls
+                        controlsList="nodownload" allowfullscreen></iframe> -->
+                        <div class="d-flex flex-row  h-100 w-100 " style="background-color: #1b1b1d !important;"
+                            id="vidcon">
+                            <div class="w-100 annCon" style="display: none !important;flex-direction: column;">
+                                <div id="annHD" class="w-100 d-flex justify-content-center">
+                                    <img src="" height="300" width="300" alt="">
+                                </div>
+                                <div class="text-white px-4 pt-4 pb-2" id="annDesc">
+                                    <h4 id="annTitle">Title Here</h4>
+                                    <p id="annDT">Date Here</p>
+                                    <br>
+                                    <p id="annCT">Desc Here</p>
+                                </div>
+                            </div>
+                            <div class="tempconAnn h-100 w-100 "
+                                style="display: none;background-color: #1b1b1d !important;z-index: 3000;">
+                                <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+                                    <div class="d-flex justify-content-center align-items-center"
+                                        style="height: 300px;">
+                                        <div class="spinner-border text-light "
+                                            style="width: 5rem; height: 5rem;font-size: 32px;" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer border border-0"
+                        style="background-color: #1b1b1d !important; padding: 8px !important;">
+                        <button id="annModalClose" type="button" class="btn btn-primary"
+                            data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="fltModal" tabindex="-1">
+            <div
+                class="modal-dialog modal-lg modal-fullscreen-lg-down bg-transparent modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content rounded rounded-3 ">
+                    <!-- <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div> -->
+                    <div class="modal-body h-100 w-100 m-0 p-0 " style="background-color: #1b1b1d !important;"
+                        id="modalFlframe">
+                        <!-- <iframe src="" id="docFrame" class="h-100 w-100 " frameborder="0" autoplay controls
+                        controlsList="nodownload" allowfullscreen></iframe> -->
+                        <div class="d-flex flex-row  h-100 w-100 " style="background-color: #1b1b1d !important;"
+                            id="fltcon">
+                            <div class="w-100 fltCon" style="display: block !important;flex-direction: column;">
+                                <!-- <div id="fltHD" class="w-100 d-flex justify-content-center">
+                                    <img src="../image/logo4.png" alt="">
+                                </div> -->
+                                <div class="text-white px-4 pt-4 pb-2" id="fltList">
+                                    <div class="d-flex flex-column ">
+                                        <h4 id="annTitle">Sort By:</h4>
+                                        <div class="d-block flt-tag-container p-0 ps-2 pt-2 ">
+                                            <p id="slr1" class="bg-primary" onclick="setSlr(this.id)">Date</p>
+                                            <p id="slr2" onclick="setSlr(this.id)">View Count</p>
+                                            <p id="slr3" onclick="setSlr(this.id)">Title</p>
+                                        </div>
+                                    </div>
+
+                                    <br>
+
+                                    <div class="d-flex flex-column ">
+                                        <h4 id="annTitle">Sort Type:</h4>
+                                        <div class="d-block flt-tag-container p-0 ps-2 pt-2 ">
+                                            <p id="sty1" class="bg-primary" onclick="setSty(this.id)">Descending</p>
+                                            <p id="sty2" onclick="setSty(this.id)">Ascending</p>
+                                        </div>
+                                    </div>
+
+                                    <br>
+
+                                    <div class="d-flex flex-column">
+                                        <h4 id="annTitle">Categories:</h4>
+                                        <div class="d-block flt-tag-container p-0 ps-2 pt-2 " id="tagListFlt">
+                                            <!-- <p id="date" onclick="selFlr(this.id)">Date</p> -->
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex flex-column">
+                                        <h4 class="text-white-50" style="font-size: 12px;">*Keyword Deep Searching will
+                                            not be available when you select a Categories due to search limitation.</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tempconFlt h-100 w-100 "
+                                style="display: none;background-color: #1b1b1d !important;z-index: 3000;">
+                                <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+                                    <div class="d-flex justify-content-center align-items-center"
+                                        style="height: 300px;">
+                                        <div class="spinner-border text-light "
+                                            style="width: 5rem; height: 5rem;font-size: 32px;" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer border border-0"
+                        style="background-color: #1b1b1d !important; padding: 8px !important;">
+                        <button id="annModalClose" type="button" class="btn btn-primary"
+                            data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="vidsearchcon" style="display: none;">
+            <!-- search body -->
+            <div class="h-100 w-100">
+                <div>
+                    <div class="d-flex justify-content-center pt-3 px-3">
+                        <div class="p-1 searchbarcon">
+                            <div class="input-group has-validation">
+                                <input type="text" class="form-control d-inline p-2 m-0 text-white " id="vidsrcbar"
+                                    style="border-radius: 12px 0 0 12px;font-size: 18px;height: 50px !important;border: 1px solid #929292; background-color: transparent; border-right-color: transparent;">
+                                <span id="openFilterBtn"
+                                    class="d-flex justify-content-center align-items-center p-1 px-2 bg-transparent pointer"
+                                    style="height: 50px !important;border-top: 1px solid #929292;border-bottom: 1px solid #929292;">
+                                    <i class="bi bi-sliders sideIcon pointer p-1 d-inline text-white"></i>
+                                </span>
+                                <span id="SearchVidBtn"
+                                    class="d-flex justify-content-center align-items-center p-1 px-2 bg-primary pointer"
+                                    style="border-radius: 0 12px 12px 0;height: 50px !important;border: 1px solid #929292;">
+                                    <i class="bi bi-search sideIcon pointer p-1 d-inline text-white"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 d-flex justify-content-center ">
+                        <div class="vidsrcbar">
+                            <h4 class="headText pt-3 ps-3 pe-1 pointer" style="display: inline-block;"
+                                onclick="handleBack();">
+                                Views
+                            </h4>
+                            <h4 class="headText px-1" style="display: inline-block;">
+                                >
+                            </h4>
+                            <h4 class="headText px-1" id="grpath" style="display: inline-block;">
+                                Search
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="fdCon1 w-100 p-0 m-0 ">
+                        <div class="d-flex align-items-center  flex-column w-100 ">
+                            <!-- <div class="foldercard pointer" id="idhere" onclick="func()">
+                                <div class="d-flex align-items-center folderbody"><i
+                                        class="bi bi-filetype-xlsx text-white" style="font-size: 40px;"></i>
+                                    <h4 class="foldername">excel</h4>
+                                </div>
+                            </div> -->
+                            <div class="vidsrcmCon pb-2 " id="vidsrcList">
+                                <!-- <div class="vidcard d-flex pointer pt-4">
+                                    <div class="vidsrccon d-inline-block pe-2 ">
+                                        <div class=" h-100 w-100  d-flex align-items-center ">
+                                            <img class="vidsrc bg-black "
+                                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Everest_North_Face_toward_Base_Camp_Tibet_Luca_Galuzzi_2006.jpg/1920px-Everest_North_Face_toward_Base_Camp_Tibet_Luca_Galuzzi_2006.jpg">
+                                        </div>
+                                    </div>
+                                    <div class="vidsrcct h-100  d-inline-block text-white text-start px-2 ">
+                                        <h3 class="vidsrctl pt-3">Title here</h3>
+                                        <p class="vidsrcext py-1 "> Views: 1000 - Apr 29 2024 5:00 pm </p>
+                                        <div id="vidtag" class="tag-container x-scroll m-0 p-0 pt-1 text-white ">
+                                            <p> tag here </p>
+                                        </div>
+                                        <p class="vidsrcdesc"> Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                            Cum aliquid
+                                            praesentium iure doloribus asperiores, esse commodi atque dolorem
+                                            perferendis optio dicta. Eos ipsam eligendi fugiat reprehenderit quas
+                                            voluptates animi sapiente.</p>
+                                    </div>
+                                </div> -->
+                            </div>
+                            <div id="vidSrcTemp" style="display: inline-block; height: 150px; width: 100%;">
+                                <div class="h-100 w-100 " style="background-color: #0a0a0a !important;z-index: 3000;">
+                                    <div class="d-flex h-100 w-100 justify-content-center align-items-center ">
+                                        <div class="d-flex justify-content-center align-items-center"
+                                            style="height: 300px;">
+                                            <div class="spinner-border text-light "
+                                                style="width: 5rem; height: 5rem;font-size: 32px;" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="position-fixed top-0 start-50 translate-middle-x" style="z-index: 2000 !important">
+        <div id="toast" class="toast px-1 py-2  " class="toast hide" role="alert" aria-live="assertive"
+            aria-atomic="true" data-bs-autohide="false" style="background-color: #202020;border-radius: 16px;">
+            <div class="toast-header bg-transparent text-white m-1  "
+                style="width: auto !important; border-bottom: 0.5px solid rgb(138, 138, 138) !important;">
+                <svg class="bd-placeholder-img rounded me-2" width="20" height="20">
+                    <rect id="tsttype" width="100%" height="100%" fill="#007aff"></rect>
+                </svg>
+                <strong class="me-auto text-white" id="tsttitle">title</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+            <div class="toast-body text-white m-1  " id="tstbody"
+                style="padding: 4px !important;width: auto !important;text-wrap: wrap;white-space: normal;">
+                body
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+    integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+    crossorigin="anonymous"></script>
+<!-- <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@latest/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@latest/dist/ionicons/ionicons.js"></script> -->
+<script src="../js/mobilelikescroller.js"></script>
+
+<script>
+    //hamburger btn
+    let modalst = false;
+    // window.onclick = e => {
+    //     // console.log(e.target);  // to get the element
+    //     if ($('#fltModal').hasClass('show')) {
+    //         if (e.target.classList.contains("bg-primary")) {
+    //             e.target.classList.remove("bg-primary");
+
+    //         } else {
+    //             e.target.classList.add("bg-primary");
+
+    //         }
+    //     }
+
+    // }
+
+
+    function manageToast(id, type, tl, body) {
+        let tsttype = document.getElementById("tsttype");
+        let tsttitle = document.getElementById("tsttitle");
+        let tstbody = document.getElementById("tstbody");
+
+        let myAlert = document.getElementById(id);//select id of toast
+        let bsAlert = new bootstrap.Toast(myAlert);//inizialize it
+
+        if (type) {
+            tsttype.setAttribute("fill", "#198754");
+        } else {
+            tsttype.setAttribute("fill", "#dc3545");
+        }
+
+        tsttitle.innerHTML = tl;
+        tstbody.innerHTML = body;
+
+        bsAlert.show();//show it
+    }
+
+    function handleBack() {
+        let vidsearchcon = document.querySelector('.vidsearchcon');
+        let maincon = document.querySelector('.mtcon');
+        let tempcon = document.querySelector('.tempcon');
+
+        tempcon.style.display = "none";
+        maincon.style.display = "flex";
+        vidsearchcon.style.display = "none";
+    }
+    let srcIndex = 0;
+
+    function closVidModal() {
+        let vidModal = new bootstrap.Modal(document.getElementById('vidModal'));
+        vidModal.hide();
+        vidTimer = 0;
+    }
+    function stopvideo() {
+        let vid = document.querySelectorAll("video");
+        vidTimer = 0;
+        vid.forEach(video => {
+            video.pause();
+            video.currentTime = 0;
+        });
+    }
+    $("#vidModal").on('hide.bs.modal', function () {
+        stopvideo();
+        console.log("Modal Close");
+        modalst = false;
+        $("#vidModal").hide();
+        // let vidModal = new bootstrap.Modal(document.getElementById('vidModal'));
+        // vidModal.hide();
+        // setTimeout(() => {
+        //     let backdp = document.querySelectorAll(".modal-backdrop");
+        //     backdp.forEach(element => {
+        //         element.remove();
+        //     });
+        // }, 100);
+
+    });
+    $("#annModal").on('hide.bs.modal', function () {
+        stopvideo();
+        console.log("Modal Close");
+        modalst = false;
+        $("#annModal").hide();
+
+        // let vidModal = new bootstrap.Modal(document.getElementById('vidModal'));
+        // vidModal.hide();
+        // setTimeout(() => {
+        //     let backdp = document.querySelectorAll(".modal-backdrop");
+        //     backdp.forEach(element => {
+        //         element.remove();
+        //     });
+        // }, 100);
+
+
+    });
+
+
+
+</script>
+<script type="module">
+    import * as module from "../controller.js";
+
+    let isNavOpen;
+    let sortBy = "Date";
+    let sortType = "desc"
+    let selFilter = [];
+    let filterST = false;
+    let isSrcLoad = false;
+    let vidType = "";
+
+    function setSlr(id) {
+        let slr1 = document.getElementById("slr1");
+        let slr2 = document.getElementById("slr2");
+        let slr3 = document.getElementById("slr3");
+        if (id == "slr1") {
+            sortBy = "Date";
+            slr1.classList.add("bg-primary");
+            slr2.classList.remove("bg-primary");
+            slr3.classList.remove("bg-primary");
+        } else if (id == "slr2") {
+            sortBy = "viewCount";
+            slr1.classList.remove("bg-primary");
+            slr2.classList.add("bg-primary");
+            slr3.classList.remove("bg-primary");
+        } else if (id == "slr3") {
+            sortBy = "Title";
+            slr1.classList.remove("bg-primary");
+            slr2.classList.remove("bg-primary");
+            slr3.classList.add("bg-primary");
+        }
+    }
+    function setSty(id) {
+        if (id == "sty1") {
+            sortType = "desc";
+            let thisDiv = document.getElementById("sty1");
+            let prevDiv = document.getElementById("sty2");
+            thisDiv.classList.add("bg-primary");
+            prevDiv.classList.remove("bg-primary");
+        } else {
+            sortType = "asc";
+            let thisDiv = document.getElementById("sty2");
+            let prevDiv = document.getElementById("sty1");
+            thisDiv.classList.add("bg-primary");
+            prevDiv.classList.remove("bg-primary");
+        }
+    }
+    function selFlr(id) {
+        let thisDiv = document.getElementById(id);
+
+        if (thisDiv.classList.contains("bg-primary")) {
+            thisDiv.classList.remove("bg-primary");
+            selFilter = selFilter.filter(d => d !== id);
+
+        } else {
+            if (selFilter.length < 30) {
+                thisDiv.classList.add("bg-primary");
+                selFilter.push(id);
+            } else {
+                manageToast("toast", false, "Categories Selection Limit", "Up to 30 Caterories can only be select.");
+            }
+        }
+
+        console.log("selFilter: ", selFilter);
+    }
+
+    async function searchVid() {
+        isSrcLoad = false;
+        srcIndex = 0;
+        let vidsearchcon = document.querySelector('.vidsearchcon');
+        let maincon = document.querySelector('.mtcon');
+        let tempcon = document.querySelector('.tempcon');
+
+        let mainDiv = document.getElementById("vidsrcList");
+        mainDiv.innerHTML = "";
+
+        tempcon.style.display = "flex";
+        maincon.style.display = "none";
+        vidsearchcon.style.display = "none";
+
+        let vidsrcbar = document.getElementById("vidsrcbar");
+        let srcval = vidsrcbar.value;
+        console.log("Filter: ", sortBy, " ", selFilter, " ", sortType, " ", srcIndex, " ", srcval);
+        localStorage.setItem("resetSrch", true);
+        let getData = await module.SearchVid(sortBy, selFilter, sortType, srcIndex, srcval);
+
+        tempcon.style.display = "none";
+        maincon.style.display = "none";
+        vidsearchcon.style.display = "flex";
+        isSrcLoad = true;
+
+        let vidsrcList = document.documentElement;
+        window.addEventListener("scroll", async (event) => {
+            console.log("object: ", document.documentElement.clientHeight + vidsrcList.scrollTop, " / ", document.documentElement.scrollHeight);
+            if ((document.documentElement.clientHeight + vidsrcList.scrollTop) >= (document.documentElement.scrollHeight - 150) && isSrcLoad) {
+                console.log("near bottom");
+                isSrcLoad = false;
+                let getCH = document.getElementById("vidsrcList").childElementCount;
+                srcIndex = getCH;
+                console.log("srcIndex: ", srcIndex);
+                let searchbar = document.getElementById("vidsrcbar");
+                let searchbarVal = vidsrcbar.value;
+                let getData = await module.SearchVid(sortBy, selFilter, sortType, srcIndex, searchbarVal);
+                isSrcLoad = true;
+            }
+        });
+    }
+    async function openFilter() {
+        if (!filterST) {
+            filterST = true;
+            let fltModal = new bootstrap.Modal(document.getElementById('fltModal'));
+            fltModal.show();
+
+            let fltCon = document.querySelector('.fltCon');
+            fltCon.style.display = "none";
+            let tempconFlt = document.querySelector('.tempconFlt');
+            tempconFlt.style.display = "flex";
+            let getData;
+            let mainDiv = document.getElementById("tagListFlt");
+
+            if (!(mainDiv.children.length > 0)) {
+                getData = await module.GetTags();
+                getData.forEach(data => {
+                    console.log("tag: ", data.name)
+                    let node_1 = document.createElement('P');
+                    node_1.setAttribute('id', data.name);
+                    // node_1.setAttribute('onclick', 'selFlr(this.id)');
+                    node_1.addEventListener("click", (e) => selFlr(data.name));
+
+                    let node_2 = document.createTextNode((new String(data.name)));
+                    node_1.appendChild(node_2);
+
+                    let mainDiv = document.getElementById("tagListFlt");
+                    mainDiv.appendChild(node_1);
+                });
+            }
+
+            fltCon.style.display = "flex";
+            tempconFlt.style.display = "none";
+
+
+            filterST = false;
+        }
+
+    }
+
+    window.addEventListener("load", async () => {
+        let tempcon = document.querySelector('.tempcon');
+        let mtcon = document.querySelector('.mtcon');
+
+        tempcon.style.display = "flex";
+        if (window.screen.availWidth < 600) {
+            isNavOpen = false;
+        } else {
+            isNavOpen = JSON.parse(localStorage.getItem("navStatus"));
+            console.log("getStatus: ", isNavOpen);
+        }
+        let vidcon = document.getElementById('vidcon');
+        if (vidcon && window.screen.availWidth <= 1600) {
+            vidcon.classList.value = "d-flex flex-column  h-100 w-100 bg-black";
+        } else if (vidcon) {
+            vidcon.classList.value = "d-flex flex-row  h-100 w-100 bg-black";
+        }
+
+        await module.GetRandomTag();
+        await module.getUserData();
+        mtcon.style.display = "flex";
+        tempcon.style.display = "none";
+        localStorage.setItem("dir", "videos");
+        await module.checkuserValidity();
+
+        document.getElementById("openFilterBtn").addEventListener("click", (e) => openFilter());
+        document.getElementById("openFilterBtn0").addEventListener("click", (e) => openFilter());
+        document.getElementById("SearchVidBtn0").addEventListener("click", (e) => searchVid());
+        document.getElementById("SearchVidBtn").addEventListener("click", (e) => searchVid());
+
+    });
+    window.addEventListener("resize", () => {
+        let vidcon = document.getElementById('vidcon');
+        if (vidcon && window.screen.availWidth <= 1440) {
+            vidcon.classList.value = "d-flex flex-column  h-100 w-100 bg-black";
+        } else if (vidcon) {
+            vidcon.classList.value = "d-flex flex-row  h-100 w-100 bg-black";
+        }
+    });
+
+</script>
+
+</html>

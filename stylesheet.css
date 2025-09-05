@@ -1,0 +1,62 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background-color: #1b1b1d !important;
+}
+
+/* Nav */
+#Nav{
+  height: 50px;
+}
+.cnav {
+  width: 0px;
+  position: fixed;
+  z-index: 500;
+  display: none;
+  height: 50px;
+}
+
+.iconCon {
+  width: 64px;
+}
+
+.sideIcon {
+  font-size: 24px;
+}
+
+.sideIconBlt {
+  font-size: 32px;
+  color: white;
+}
+
+.subnav {
+  width: 64px;
+}
+
+.mainbody {
+  padding-left: 0px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: white;
+}
+#mainBody{
+  height: 100%;
+  padding-top: 50px;
+}
+#mainframe {
+  overflow: hidden;
+}
+
+.navItemsA {
+  display: flex;
+}
+
+.navItemsB {
+  display: none;
+}
+
+.nav-item {
+  padding: 8px 0px;
+}
